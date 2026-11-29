@@ -99,7 +99,7 @@ describe('AuthContext', () => {
 
   it('useAuth fuera de AuthProvider lanza error claro', () => {
     expect(() => renderHook(() => useAuth())).toThrow(
-      'useAuth debe usarse dentro de AuthProvider',
+      'useAuth must be used within an AuthProvider',
     )
   })
 })
