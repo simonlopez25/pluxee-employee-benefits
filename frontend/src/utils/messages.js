@@ -1,1 +1,0 @@
-export const EMAIL_TAKEN_MESSAGE = 'Ya existe un empleado con ese correo electrónico'
