@@ -34,7 +34,6 @@ export function BenefitBalanceRow({ benefit, packageAssigned }) {
         <div className="benefit-balance-row__header">
           <div className="benefit-balance-row__info">
             <span className="benefit-balance-row__name">{benefit.benefit_name}</span>
-            {/* Descripción simulada, ya que el backend no la devuelve en este endpoint */}
             <span className="benefit-balance-row__desc">
               {benefit.is_basic ? 'Beneficio básico' : 'Beneficio flexible'}
             </span>
