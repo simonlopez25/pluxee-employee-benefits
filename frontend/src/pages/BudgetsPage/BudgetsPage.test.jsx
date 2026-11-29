@@ -141,7 +141,6 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
 
 describe('formatCurrency utility', () => {
   it('formats numbers with 2 decimal places and EUR symbol', () => {
-    // toLocaleString uses non-breaking space (U+00A0) before currency symbol
     expect(formatCurrency(15000)).toBe('15.000,00\u00A0\u20AC')
     expect(formatCurrency(15000.5)).toBe('15.000,50\u00A0\u20AC')
     expect(formatCurrency('15000')).toBe('15.000,00\u00A0\u20AC')
@@ -156,7 +155,6 @@ describe('formatCurrency utility', () => {
   })
 
   it('can format as decimal without currency symbol', () => {
-    // decimal style doesn't include thousands separator by default
     expect(formatCurrency(1000, { style: 'decimal' })).toBe('1000,00')
   })
 })

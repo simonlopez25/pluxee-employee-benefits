@@ -23,7 +23,6 @@ export function PackagesSection() {
   const [modalApiError, setModalApiError] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
 
-  // Al montar el componente: pedimos paquetes, departamentos y beneficios a la vez
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -44,7 +43,6 @@ export function PackagesSection() {
     loadData()
   }, [])
 
-  // El paquete solo trae department_id: buscamos su nombre en la lista
   const getDepartmentName = (departmentId) => {
     const department = departments.find((item) => item.id === departmentId)
     return department ? department.name : `Departamento ${departmentId}`
@@ -62,7 +60,6 @@ export function PackagesSection() {
     }
   }
 
-  // Envía el formulario al backend; si va bien, añade el paquete a la lista
   const handleCreatePackage = async (packageData) => {
     setIsSubmitting(true)
     setModalApiError(null)
@@ -72,7 +69,6 @@ export function PackagesSection() {
       setSuccessMessage(`Paquete "${newPackage.name}" creado`)
       setIsModalOpen(false)
     } catch (error) {
-      // Ej. 409: ya existe un paquete con ese nombre en este departamento
       setModalApiError(error.message)
     } finally {
       setIsSubmitting(false)

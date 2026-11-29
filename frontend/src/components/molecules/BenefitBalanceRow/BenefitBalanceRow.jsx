@@ -15,13 +15,9 @@ const getIconNameByBenefitName = (name = '') => {
 export function BenefitBalanceRow({ benefit, packageAssigned }) {
   const iconName = getIconNameByBenefitName(benefit.benefit_name)
 
-  // El backend devuelve available y consumed por beneficio.
-  // El assigned (total) es del paquete.
   const consumed = Number(benefit.consumed)
   const available = Number(benefit.available)
 
-  // La barra se calcula sobre el total del paquete (packageAssigned)
-  // para reflejar el consumo proporcional dentro de ese paquete.
   const ratio = packageAssigned > 0 ? Math.min(consumed / packageAssigned, 1) : 0
 
   return (

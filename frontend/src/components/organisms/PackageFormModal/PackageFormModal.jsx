@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
-// Reutilizamos los estilos del modal de beneficios para que se vean iguales
 import '../BenefitFormModal/BenefitFormModal.css'
 import './PackageFormModal.css'
 
@@ -20,7 +19,6 @@ export function PackageFormModal({
   const [selectedBenefitIds, setSelectedBenefitIds] = useState([])
   const [validationError, setValidationError] = useState('')
 
-  // Marca o desmarca un beneficio de la lista
   const toggleBenefit = (benefitId) => {
     if (selectedBenefitIds.includes(benefitId)) {
       setSelectedBenefitIds(selectedBenefitIds.filter((id) => id !== benefitId))
@@ -29,7 +27,6 @@ export function PackageFormModal({
     }
   }
 
-  // 1 beneficio = MONO, 2 o más = MULTI (la misma regla que el backend)
   const packageTypeLabel =
     selectedBenefitIds.length === 1 ? 'Monobeneficio' : 'Multibeneficio'
 
@@ -37,7 +34,6 @@ export function PackageFormModal({
     event.preventDefault()
     const trimmedName = name.trim()
 
-    // Validación temprana: avisamos antes de llamar al backend
     if (!trimmedName) {
       setValidationError('El nombre del paquete es obligatorio')
       return
@@ -60,7 +56,6 @@ export function PackageFormModal({
     }
 
     setValidationError('')
-    // Mismos nombres de campo que espera PackageCreate en el backend
     onSubmit({
       name: trimmedName,
       description: description.trim() || null,
