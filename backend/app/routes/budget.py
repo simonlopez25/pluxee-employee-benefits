@@ -87,7 +87,7 @@ def upsert_global_budget(
     _= Depends(require_admin),
 ) -> GlobalBudgetResponse:
     row = budget_service.upsert_global_budget(db, payload.period, payload.total_amount)
-    return budget_service._global_budget_response(db, row)
+    return budget_service.global_budget_response(db, row)
 
 
 @router.put(
@@ -106,7 +106,7 @@ def upsert_department_budget(
     row = budget_service.upsert_department_budget(
         db, department_id, payload.period, payload.allocated_amount
     )
-    return budget_service._department_budget_detail(db, row)
+    return budget_service.department_budget_detail(db, row)
 
 
 @router.put(

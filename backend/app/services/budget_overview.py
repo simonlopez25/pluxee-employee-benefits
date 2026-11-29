@@ -7,9 +7,9 @@ from sqlalchemy.orm import Session
 
 from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import MonthlyBudgetOverview
-from app.services.budget_allocation import get_global_budget_response
+from app.services.budget_allocation import getglobal_budget_response
 from app.services.budget_queries import (
-    _department_budget_detail,
+    department_budget_detail,
     first_day,
 )
 
@@ -39,7 +39,7 @@ def get_monthly_budget_overview(db: Session, period: date) -> MonthlyBudgetOverv
     allocated_total = sum((d.amount for d in department_budgets), ZERO)
 
     departments_detail = [
-        _department_budget_detail(db, db_row) for db_row in department_budgets
+        department_budget_detail(db, db_row) for db_row in department_budgets
     ]
 
     return MonthlyBudgetOverview(
