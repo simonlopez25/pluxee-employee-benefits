@@ -16,6 +16,7 @@ import { EmployeesListHeader } from './EmployeesListHeader'
 import { EmployeeTable } from './EmployeeTable'
 import { EmployeeCardSkeleton } from './EmployeeCardSkeleton'
 import { EmployeesEmptyState } from './EmployeesEmptyState'
+import { EMAIL_TAKEN_MESSAGE } from '../../utils/messages'
 import './EmployeesPage.css'
 
 export function EmployeesPage() {
@@ -127,7 +128,7 @@ export function EmployeesPage() {
     } catch (error) {
       setModalApiError(
         error.status === 409
-          ? 'Ya existe un empleado con ese correo electrónico'
+          ? EMAIL_TAKEN_MESSAGE
           : error.message || 'Error al dar de alta al empleado',
       )
     } finally {
@@ -148,7 +149,7 @@ export function EmployeesPage() {
     } catch (error) {
       setModalApiError(
         error.status === 409
-          ? 'Ya existe un empleado con ese correo electrónico'
+          ? EMAIL_TAKEN_MESSAGE
           : error.message || 'Error al actualizar el empleado',
       )
     } finally {
