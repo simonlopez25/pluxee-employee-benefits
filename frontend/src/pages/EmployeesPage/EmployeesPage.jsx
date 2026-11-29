@@ -16,6 +16,7 @@ import { EmployeesListHeader } from './EmployeesListHeader'
 import { EmployeeTable } from './EmployeeTable'
 import { EmployeeCardSkeleton } from './EmployeeCardSkeleton'
 import { EmployeesEmptyState } from './EmployeesEmptyState'
+import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import './EmployeesPage.css'
 
 export function EmployeesPage() {
@@ -70,14 +71,7 @@ export function EmployeesPage() {
     }
   }, [refreshTrigger])
 
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const handleOpenEditModal = (employee) => {
     setEditingEmployee(employee)

@@ -11,6 +11,7 @@ import {
 import { getMonthlyBudgets } from '../../../services/budgetService'
 import { mergeDepartmentsWithBudgets } from '../../../utils/departments'
 import { firstDayOfMonth } from '../../../utils/dates'
+import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
 import './GroupsSection.css'
 
 export function GroupsSection() {
@@ -60,14 +61,7 @@ export function GroupsSection() {
     }
   }, [refreshTrigger])
 
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const handleOpenCreateModal = () => {
     setEditingDepartment(null)

@@ -15,6 +15,7 @@ import {
   saveDepartmentBudget,
   saveGlobalBudget,
 } from '../../services/budgetService'
+import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import './BudgetsPage.css'
 
 export function BudgetsPage() {
@@ -72,14 +73,7 @@ export function BudgetsPage() {
     }
   }, [selectedPeriod, refreshTrigger])
 
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const mergedDepartments = useMemo(() => {
     if (!activeDepartments || activeDepartments.length === 0) {

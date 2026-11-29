@@ -10,6 +10,7 @@ import {
   toggleBenefitStatus,
   updateBenefit,
 } from '../../../services/benefitService'
+import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
 import './BenefitsCatalogSection.css'
 
 export function BenefitsCatalogSection() {
@@ -53,14 +54,7 @@ export function BenefitsCatalogSection() {
     }
   }, [refreshTrigger])
 
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const counts = useMemo(() => {
     return {
