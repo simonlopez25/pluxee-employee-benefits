@@ -11,8 +11,6 @@ import {
 import { getMonthlyBudgets } from '../../../services/budgetService'
 import './GroupsSection.css'
 
-const NAME_TAKEN_MESSAGE = 'Ya existe un departamento con ese nombre.'
-
 const getCurrentMonthFirstDay = () => {
   const now = new Date()
   const year = now.getFullYear()
@@ -131,11 +129,7 @@ export function GroupsSection() {
       setIsLoading(true)
       setRefreshTrigger((prev) => prev + 1)
     } catch (error) {
-      setModalApiError(
-        error.status === 409
-          ? NAME_TAKEN_MESSAGE
-          : error.message || 'Error al guardar el departamento',
-      )
+      setModalApiError(error.message || 'Error al guardar el departamento')
     } finally {
       setIsSubmitting(false)
     }
