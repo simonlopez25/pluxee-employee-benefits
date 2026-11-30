@@ -46,13 +46,13 @@ _ERROR_VALIDATION = {
     "content": {
         "application/json": {
             "example": {
-                "error": {
-                    "code": "validation_error",
-                    "message": "Datos no válidos",
-                    "details": [
-                        {"msg": "Value error, El nombre no puede estar vacío"}
-                    ],
-                }
+                "detail": [
+                    {
+                        "type": "value_error",
+                        "loc": ["body", "name"],
+                        "msg": "El nombre no puede estar vacío",
+                    }
+                ]
             }
         }
     },

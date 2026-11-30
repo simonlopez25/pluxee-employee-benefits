@@ -46,11 +46,13 @@ _ERROR_VALIDATION = {
     "content": {
         "application/json": {
             "example": {
-                "error": {
-                    "code": "validation_error",
-                    "message": "Datos no válidos",
-                    "details": [{"msg": "Value error, amount no puede ser negativo"}],
-                }
+                "detail": [
+                    {
+                        "type": "value_error",
+                        "loc": ["body", "amount"],
+                        "msg": "amount no puede ser negativo",
+                    }
+                ]
             }
         }
     },
