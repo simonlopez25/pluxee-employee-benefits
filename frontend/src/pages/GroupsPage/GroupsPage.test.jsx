@@ -1,29 +1,5 @@
 import { describe, expect, it } from 'vitest'
-
-const getCurrentMonthFirstDay = (date = new Date()) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  return `${year}-${month}-01`
-}
-
-const mergeDepartmentsWithBudgets = (departmentsList, monthlyBudgetsData) => {
-  const budgetItems = Array.isArray(monthlyBudgetsData?.departments)
-    ? monthlyBudgetsData.departments
-    : []
-
-  const budgetByDepartmentId = new Map()
-  for (const item of budgetItems) {
-    const deptId = item.department_id ?? item.departmentId
-    if (deptId !== undefined && deptId !== null) {
-      budgetByDepartmentId.set(Number(deptId), item)
-    }
-  }
-
-  return (departmentsList || []).map((dept) => ({
-    ...dept,
-    monthlyBudget: budgetByDepartmentId.get(Number(dept.id)) ?? null,
-  }))
-}
+import { mergeDepartmentsWithBudgets } from '../../utils/departments'
 
 const formatEmployeeLabel = (count = 0) => {
   const safeCount = Number(count) || 0
@@ -62,10 +38,6 @@ describe('GroupsPage data & summary helpers', () => {
       packages: [{ id: 13, name: 'Guardería' }],
     },
   ]
-
-  it('formats current month first day as YYYY-MM-01', () => {
-    expect(getCurrentMonthFirstDay(new Date('2026-11-23'))).toBe('2026-11-01')
-  })
 
   it('merges monthly budgets by department_id and falls back to null when missing', () => {
     const monthlyOverview = {

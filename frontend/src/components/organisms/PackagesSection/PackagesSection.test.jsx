@@ -10,7 +10,6 @@ import {
 } from '../../../services/packageService'
 import { ApiError } from '../../../services/http'
 
-// Sustituimos los services por funciones falsas: el test no llama al backend
 vi.mock('../../../services/packageService', () => ({
   getPackages: vi.fn(),
   getActiveDepartments: vi.fn(),
@@ -47,7 +46,6 @@ afterEach(() => {
   cleanup()
 })
 
-// Rellena el formulario del modal con un paquete monobeneficio de Comida
 async function fillMonoPackageForm(user) {
   await user.type(screen.getByLabelText(/Nombre del paquete/), 'Solo comida')
   await user.type(screen.getByLabelText(/Importe por empleado/), '50')

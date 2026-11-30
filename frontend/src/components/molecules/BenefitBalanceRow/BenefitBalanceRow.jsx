@@ -1,5 +1,5 @@
-import { Icon } from '../../atoms/Icon'
-import { ProgressBar } from '../ProgressBar'
+import { Icon } from '../../atoms/Icon/Icon'
+import { ProgressBar } from '../ProgressBar/ProgressBar'
 import './BenefitBalanceRow.css'
 
 const getIconNameByBenefitName = (name = '') => {
@@ -15,13 +15,9 @@ const getIconNameByBenefitName = (name = '') => {
 export function BenefitBalanceRow({ benefit, packageAssigned }) {
   const iconName = getIconNameByBenefitName(benefit.benefit_name)
 
-  // El backend devuelve available y consumed por beneficio.
-  // El assigned (total) es del paquete.
   const consumed = Number(benefit.consumed)
   const available = Number(benefit.available)
 
-  // La barra se calcula sobre el total del paquete (packageAssigned)
-  // para reflejar el consumo proporcional dentro de ese paquete.
   const ratio = packageAssigned > 0 ? Math.min(consumed / packageAssigned, 1) : 0
 
   return (
@@ -34,7 +30,6 @@ export function BenefitBalanceRow({ benefit, packageAssigned }) {
         <div className="benefit-balance-row__header">
           <div className="benefit-balance-row__info">
             <span className="benefit-balance-row__name">{benefit.benefit_name}</span>
-            {/* Descripción simulada, ya que el backend no la devuelve en este endpoint */}
             <span className="benefit-balance-row__desc">
               {benefit.is_basic ? 'Beneficio básico' : 'Beneficio flexible'}
             </span>
