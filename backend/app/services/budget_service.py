@@ -21,8 +21,8 @@ from app.services.budget_allocation import (
 )
 from app.services.budget_overview import get_monthly_budget_overview
 from app.services.budget_queries import (
-    _department_budget_detail,
-    _global_budget_response,
+    department_budget_detail,
+    global_budget_response,
     first_day,
 )
 
@@ -30,9 +30,9 @@ __all__ = [
     "first_day",
     "upsert_global_budget",
     "get_global_budget_response",
-    "_global_budget_response",
+    "global_budget_response",
     "upsert_department_budget",
-    "_department_budget_detail",
+    "department_budget_detail",
     "get_department_budget",
     "upsert_benefit_references",
     "get_monthly_budget_overview",

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -10,6 +10,7 @@ from app.models.department import Department
 from app.models.package import Package
 from app.models.package_benefit import PackageBenefit
 from app.schemas.package import PackageCreate
+from app.services._persistence import ensure_name_is_available
 
 PACKAGE_NOT_FOUND = "Paquete no encontrado"
 DEPARTMENT_NOT_FOUND = "Departamento no encontrado o inactivo"
@@ -34,20 +35,17 @@ def _get_active_benefits_or_404(db: Session, benefit_ids: list[int]) -> list[Ben
         raise NotFoundError(BENEFIT_NOT_FOUND)
     return benefits
 
-def _ensure_name_is_available(db: Session, name: str, department_id: int) -> None:
-    statement = select(Package.id).where(
-        func.lower(Package.name) == name.lower(),
-        Package.department_id == department_id,
-    )
-    if db.scalar(statement) is not None:
-        raise ConflictError(NAME_ALREADY_EXISTS)
-
 
 def create_package(db: Session, payload: PackageCreate) -> dict:
     _get_active_department_or_404(db, payload.department_id)
     benefits = _get_active_benefits_or_404(db, payload.benefit_ids)
-    _ensure_name_is_available(db, payload.name, payload.department_id)
-
+    ensure_name_is_available(
+        db,
+        Package,
+        payload.name,
+        message=NAME_ALREADY_EXISTS,
+        extra_filters=(Package.department_id == payload.department_id,),
+    )
     package = Package(
         name=payload.name,
         description=payload.description,
