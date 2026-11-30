@@ -21,7 +21,7 @@ router = APIRouter(tags=["benefits"])
 
 _ERROR_NOT_FOUND = error_not_found("404 - Beneficio no encontrado", "Beneficio no encontrado")
 _ERROR_CONFLICT = error_conflict("409 - Nombre duplicado", "Ya existe un beneficio con ese nombre")
-_ERROR_VALIDATION = error_validation(message="Value error, El nombre no puede estar vacío")
+_ERROR_VALIDATION = error_validation(loc=["body", "name"], msg="El nombre no puede estar vacío")
 
 BenefitIdPath = Annotated[int, Path(description="Id del beneficio")]
 

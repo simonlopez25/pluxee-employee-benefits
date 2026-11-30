@@ -23,12 +23,26 @@ def error_conflict(description: str, message: str) -> dict:
     }
 
 
-def error_validation(description: str = "422 - Datos no válidos", message: str = "Value error, Datos no válidos") -> dict:
+def error_validation(
+    *,
+    loc: list[str],
+    msg: str,
+    error_type: str = "value_error",
+    description: str = "422 - Datos no válidos",
+) -> dict:
     return {
         "description": description,
         "content": {
             "application/json": {
-                "example": {"detail": [{"msg": message}]}
+                "example": {
+                    "detail": [
+                        {
+                            "type": error_type,
+                            "loc": loc,
+                            "msg": msg,
+                        }
+                    ]
+                }
             }
         },
     }

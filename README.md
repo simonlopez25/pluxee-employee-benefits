@@ -233,7 +233,7 @@ Migraciones de base de datos con **Alembic**: ver [backend/README.md](backend/RE
 
 ## Metodología UI y Frontend
 
-El frontend sigue **Atomic Design** organizado en carpetas modulares por componente (cada componente agrupa su `.jsx`, su `.css` y su `index.js`).
+El frontend sigue **Atomic Design** organizado en carpetas modulares por componente (cada componente agrupa su `.jsx` y su `.css`; las importaciones apuntan al archivo, sin barriles `index.js`).
 
 Ver detalle en [frontend/src/components/README.md](frontend/src/components/README.md).
 

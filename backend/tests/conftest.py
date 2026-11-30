@@ -25,9 +25,10 @@ def _env_value(path: Path, key: str) -> str:
 
 
 if not TEST_ENV_FILE.is_file():
+    project_id = os.environ.get("NEON_PROJECT_ID", "fancy-glitter-51900277")
     raise pytest.UsageError(
         "backend/.env.test not found: run 'neon env pull --project-id "
-        "fancy-glitter-51900277 --branch tests --file backend/.env.test' "
+        f"{project_id} --branch tests --file backend/.env.test' "
         "from the repository root"
     )
 

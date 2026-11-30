@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from collections import defaultdict
+from datetime import date
 from decimal import Decimal
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -56,6 +57,28 @@ def _consumed_amount(db: Session, department_id: int, period: date) -> Decimal:
     )
 
 
+def consumed_by_department(
+    db: Session, department_ids: list[int], period: date
+) -> dict[int, Decimal]:
+    if not department_ids:
+        return {}
+    start, end = _month_range(period)
+    rows = db.execute(
+        select(User.department_id, func.coalesce(func.sum(ExpenseAllocation.amount), 0))
+        .join(EmployeeAssignment, EmployeeAssignment.id == ExpenseAllocation.employee_assignment_id)
+        .join(User, User.id == EmployeeAssignment.user_id)
+        .join(Expense, Expense.id == ExpenseAllocation.expense_id)
+        .where(
+            Expense.status == "APPROVED",
+            Expense.expense_date >= start,
+            Expense.expense_date < end,
+            User.department_id.in_(department_ids),
+        )
+        .group_by(User.department_id)
+    ).all()
+    return {department_id: amount or ZERO for department_id, amount in rows}
+
+
 def _benefit_references(db: Session, department_budget_id: int) -> list[BenefitReferenceItem]:
     rows = db.execute(
         select(BenefitBudgetReference, Benefit)
@@ -71,6 +94,29 @@ def _benefit_references(db: Session, department_budget_id: int) -> list[BenefitR
         )
         for row in rows
     ]
+
+
+def benefit_references_by_budget(
+    db: Session, department_budget_ids: list[int]
+) -> dict[int, list[BenefitReferenceItem]]:
+    if not department_budget_ids:
+        return {}
+    rows = db.execute(
+        select(BenefitBudgetReference, Benefit)
+        .join(Benefit, Benefit.id == BenefitBudgetReference.benefit_id)
+        .where(BenefitBudgetReference.department_budget_id.in_(department_budget_ids))
+        .order_by(Benefit.name)
+    ).all()
+    result: dict[int, list[BenefitReferenceItem]] = defaultdict(list)
+    for row in rows:
+        result[row.BenefitBudgetReference.department_budget_id].append(
+            BenefitReferenceItem(
+                benefit_id=row.BenefitBudgetReference.benefit_id,
+                benefit_name=row.Benefit.name,
+                indicative_amount=row.BenefitBudgetReference.indicative_amount,
+            )
+        )
+    return result
 
 
 def global_budget_response(db: Session, row: GlobalBudget) -> GlobalBudgetResponse:
@@ -91,13 +137,13 @@ def global_budget_response(db: Session, row: GlobalBudget) -> GlobalBudgetRespon
     )
 
 
-def department_budget_detail(
-    db: Session, department_budget: DepartmentBudget
+def department_budget_response(
+    department_budget: DepartmentBudget,
+    department: Department | None,
+    period: date,
+    consumed: Decimal,
+    benefit_references: list[BenefitReferenceItem],
 ) -> DepartmentBudgetResponse:
-    department = db.get(Department, department_budget.department_id)
-    global_budget = db.get(GlobalBudget, department_budget.global_budget_id)
-    period = global_budget.period
-    consumed = _consumed_amount(db, department_budget.department_id, period)
     allocated = department_budget.amount
     available = allocated - consumed
     usage = (consumed / allocated * 100) if allocated > 0 else 0.0
@@ -110,5 +156,21 @@ def department_budget_detail(
         consumed_amount=consumed,
         available_amount=available,
         usage_percentage=round(usage, 2),
-        benefit_references=_benefit_references(db, department_budget.id),
+        benefit_references=benefit_references,
+    )
+
+
+def department_budget_detail(
+    db: Session, department_budget: DepartmentBudget
+) -> DepartmentBudgetResponse:
+    department = db.get(Department, department_budget.department_id)
+    global_budget = db.get(GlobalBudget, department_budget.global_budget_id)
+    period = global_budget.period
+    consumed = _consumed_amount(db, department_budget.department_id, period)
+    return department_budget_response(
+        department_budget,
+        department,
+        period,
+        consumed,
+        _benefit_references(db, department_budget.id),
     )

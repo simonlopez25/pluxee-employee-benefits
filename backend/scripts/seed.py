@@ -33,7 +33,9 @@ EXPECTED_COUNTS: dict[str, int] = {
     "benefit_budget_references": 0,
 }
 
-LUCIA_SQL = """
+LUCIA_EMAIL = "lucia.garcia@pluxee.test"
+
+LUCIA_SQL = f"""
 WITH restante_paquete AS (
     SELECT ea.id, ea.user_id, ea.package_id,
            ea.assigned_amount - COALESCE(SUM(al.amount)
@@ -48,7 +50,7 @@ SELECT b.name AS benefit, SUM(rp.remaining) AS balance
 FROM restante_paquete rp
 JOIN package_benefits pb ON pb.package_id = rp.package_id
 JOIN benefits b          ON b.id = pb.benefit_id
-WHERE rp.user_id = (SELECT id FROM users WHERE email = 'lucia.garcia@pluxee.test')
+WHERE rp.user_id = (SELECT id FROM users WHERE email = '{LUCIA_EMAIL}')
 GROUP BY b.name
 ORDER BY b.name
 """

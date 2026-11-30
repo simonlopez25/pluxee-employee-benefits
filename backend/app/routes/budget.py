@@ -26,7 +26,7 @@ _ERROR_CONFLICT = error_conflict(
     "No se puede reducir el presupuesto global a 5000.00: ya se repartieron 8000.00 entre los departamentos de 2026-11-01. Importe mínimo válido: 8000.00.",
 )
 _ERROR_NOT_FOUND = error_not_found("404 - Recurso no encontrado", "Departamento 42 no encontrado")
-_ERROR_VALIDATION = error_validation(message="Value error, amount no puede ser negativo")
+_ERROR_VALIDATION = error_validation(loc=["body", "amount"], msg="amount no puede ser negativo")
 
 PeriodQuery = Annotated[
     date | None,

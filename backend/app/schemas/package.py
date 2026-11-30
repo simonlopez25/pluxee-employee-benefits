@@ -3,6 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from pydantic import BaseModel, Field, computed_field, field_validator
+
 NAME_MAX_LENGTH = 100
 
 
@@ -37,19 +38,20 @@ class PackageCreate(BaseModel):
         return value
 
 class PackageBenefitItem(BaseModel):
-        id: int = Field(description="Id del beneficio")
-        name: str = Field(description="Nombre del beneficio")
+    id: int = Field(description="Id del beneficio")
+    name: str = Field(description="Nombre del beneficio")
+
 
 class PackageResponse(BaseModel):
-        id: int = Field(description="Identificador del paquete")
-        name: str = Field(description="Nombre del paquete")
-        description: str | None = Field(description="Descripción del paquete")
-        default_amount: Decimal = Field(description="Importe mensual por empleado")
-        department_id: int = Field(description="Departamento al que pertenece")
-        is_active: bool = Field(description="Paquete activo")
-        benefits: list[PackageBenefitItem] = Field(description="Beneficios cubiertos")
+    id: int = Field(description="Identificador del paquete")
+    name: str = Field(description="Nombre del paquete")
+    description: str | None = Field(description="Descripción del paquete")
+    default_amount: Decimal = Field(description="Importe mensual por empleado")
+    department_id: int = Field(description="Departamento al que pertenece")
+    is_active: bool = Field(description="Paquete activo")
+    benefits: list[PackageBenefitItem] = Field(description="Beneficios cubiertos")
 
-        @computed_field
-        @property
-        def package_type(self) -> str:
-            return "MONO" if len(self.benefits) == 1 else "MULTI"
+    @computed_field
+    @property
+    def package_type(self) -> str:
+        return "MONO" if len(self.benefits) == 1 else "MULTI"
