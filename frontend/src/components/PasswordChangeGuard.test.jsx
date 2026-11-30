@@ -35,7 +35,6 @@ describe('PasswordChangeGuard', () => {
         </Routes>
       </MemoryRouter>,
     )
-    // La redirección replace() hace que el contenido de /admin no se muestre
     expect(screen.queryByText('Admin')).not.toBeInTheDocument()
     expect(screen.getByText('Cambio')).toBeInTheDocument()
   })

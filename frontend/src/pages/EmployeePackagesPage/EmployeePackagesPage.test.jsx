@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EmployeePackagesPage } from './EmployeePackagesPage'
 import { getMyBalance } from '../../services/balanceService'
 
-// Sustituimos el service por una función falsa: el test no llama al backend
 vi.mock('../../services/balanceService', () => ({ getMyBalance: vi.fn() }))
 
 const COMIDA = {
@@ -21,7 +20,6 @@ const TRANSPORTE = {
   available: '70.00',
 }
 
-// 100 € combo comida+transporte, 50 € mono comida, 30 € gastados en transporte
 const BALANCE = {
   period: '2026-11-01',
   assigned_total: '150.00',

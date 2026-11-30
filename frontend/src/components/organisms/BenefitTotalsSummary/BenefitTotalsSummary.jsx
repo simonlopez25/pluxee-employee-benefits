@@ -6,8 +6,6 @@ const formatEuros = (value) =>
     maximumFractionDigits: 2,
   })} €`
 
-// Máximo que el empleado puede gastar hoy en cada beneficio (backend: by_benefit).
-// Los importes se solapan si hay paquetes multibeneficio, por eso no se suman.
 export function BenefitTotalsSummary({ benefits = [] }) {
   if (benefits.length === 0) return null
 

@@ -1,5 +1,5 @@
-import { BenefitTotalsSummary } from '../../components/organisms/BenefitTotalsSummary'
-import { PackageBalanceCard } from '../../components/organisms/PackageBalanceCard'
+import { BenefitTotalsSummary } from '../../components/organisms/BenefitTotalsSummary/BenefitTotalsSummary'
+import { PackageBalanceCard } from '../../components/organisms/PackageBalanceCard/PackageBalanceCard'
 import { useMyBalance } from '../../hooks/useMyBalance'
 import './EmployeePackagesPage.css'
 

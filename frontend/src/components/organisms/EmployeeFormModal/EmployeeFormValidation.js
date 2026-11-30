@@ -6,7 +6,6 @@ export const ROLE_OPTIONS = [
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const MIN_TEMPORARY_PASSWORD_LENGTH = 10
 
-// Helper compartido: valida fullName y email (usado en create y edit)
 function validateNameAndEmail(fullName, email) {
   const trimmedFullName = fullName.trim()
   const trimmedEmail = email.trim().toLowerCase()
