@@ -12,8 +12,8 @@ from app.routes import api_router
 def create_app() -> FastAPI:
     app = FastAPI(
         title="Pluxee Employee Benefits API",
-        version="0.1.0",
-        docs_url="/docs",
+        version=settings.app_version,
+        docs_url="/docs" if settings.docs_enabled else None,
         description="API del catálogo de beneficios para empleados (HU-09).",
         openapi_tags=[
             {
@@ -47,8 +47,8 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "PUT", "PATCH"],
-        allow_headers=["Accept", "Authorization", "Content-Type"],
+        allow_methods=settings.cors_methods,
+        allow_headers=settings.cors_headers,
     )
 
     app.include_router(api_router)
