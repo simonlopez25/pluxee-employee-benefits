@@ -53,7 +53,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(api_router)
-    
+
     @app.exception_handler(AppError)
     async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
         return JSONResponse(

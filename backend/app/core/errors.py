@@ -23,6 +23,7 @@ class ConflictError(AppError):
     def __init__(self, message: str = "resource conflict") -> None:
         super().__init__(message, status_code=409, code="conflict")
 
+
 _VALIDATION_MESSAGES = {
     "missing": "es obligatorio",
     "string_type": "debe ser texto",

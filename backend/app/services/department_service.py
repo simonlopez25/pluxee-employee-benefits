@@ -89,6 +89,7 @@ def create_department(db: Session, data: DepartmentCreate) -> Department:
     department = Department(name=data.name, currency=data.currency)
     return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
+
 def update_department(
     db: Session, department_id: int, data: DepartmentUpdate
 ) -> Department:
