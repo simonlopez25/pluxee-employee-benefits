@@ -1,9 +1,7 @@
-"""Baseline con el DDL del DER aprobado (14 tablas)."""
 from collections.abc import Sequence
 
 from alembic import op
 
-# revision identifiers, used by Alembic.
 revision: str = '4957b7117a5c'
 down_revision: str | Sequence[str] | None = None
 branch_labels: str | Sequence[str] | None = None
@@ -11,7 +9,6 @@ depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
-    """Crea las 14 tablas en orden de dependencia."""
     op.execute("""
         CREATE TABLE departments (
             id          SERIAL       PRIMARY KEY,
@@ -263,7 +260,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """Elimina las 14 tablas en orden inverso (RESTRICT lo exige)."""
     op.execute("DROP TABLE audit_logs;")
     op.execute("DROP TABLE expense_history;")
     op.execute("DROP TABLE attachments;")
