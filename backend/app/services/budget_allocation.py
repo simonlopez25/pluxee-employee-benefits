@@ -141,7 +141,6 @@ def upsert_benefit_references(
     references: list,
 ) -> DepartmentBudgetResponse:
     from app.models import Benefit, BenefitBudgetReference
-    from app.schemas.budget import BenefitReferenceItemIn
 
     period = first_day(period)
 
