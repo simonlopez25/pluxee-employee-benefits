@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { formatEmployeeLabel, formatPackagesSummary } from './DepartmentCard'
+import { formatEmployeeLabel, formatPackagesSummary } from './departmentCardFormatters'
 
-describe('DepartmentCard helpers', () => {
+describe('departmentCardFormatters', () => {
   it('formats employee counts with singular and plural', () => {
     expect(formatEmployeeLabel(0)).toBe('0 empleados')
     expect(formatEmployeeLabel(1)).toBe('1 empleado')
