@@ -47,7 +47,7 @@ def list_packages(
     is_active: Annotated[bool | None, Query(description="Filtra por estado")] = None,
     user=Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> list[dict]:
+) -> list[PackageResponse]:
     return package_service.list_packages(db, department_id=department_id, is_active=is_active)
 
 
@@ -57,7 +57,7 @@ def list_packages(
     summary="Obtiene un paquete",
     responses={404: _ERROR_NOT_FOUND},
 )
-def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: Session = Depends(get_db)) -> PackageResponse:
     return package_service.get_package(db, package_id)
 
 
@@ -68,6 +68,6 @@ def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: S
     summary="Crea un paquete",
     responses={404: _ERROR_NOT_FOUND, 409: _ERROR_CONFLICT},
 )
-def create_package(payload: PackageCreate, admin=Depends(require_admin), db: Session = Depends(get_db)) -> dict:
+def create_package(payload: PackageCreate, admin=Depends(require_admin), db: Session = Depends(get_db)) -> PackageResponse:
     return package_service.create_package(db, payload)
 

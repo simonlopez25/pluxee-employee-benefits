@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections import defaultdict
+from decimal import Decimal
+
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -9,7 +12,7 @@ from app.models.benefit import Benefit
 from app.models.department import Department
 from app.models.package import Package
 from app.models.package_benefit import PackageBenefit
-from app.schemas.package import PackageCreate
+from app.schemas.package import PackageBenefitItem, PackageCreate, PackageResponse
 
 PACKAGE_NOT_FOUND = "Paquete no encontrado"
 DEPARTMENT_NOT_FOUND = "Departamento no encontrado o inactivo"
@@ -34,6 +37,7 @@ def _get_active_benefits_or_404(db: Session, benefit_ids: list[int]) -> list[Ben
         raise NotFoundError(BENEFIT_NOT_FOUND)
     return benefits
 
+
 def _ensure_name_is_available(db: Session, name: str, department_id: int) -> None:
     statement = select(Package.id).where(
         func.lower(Package.name) == name.lower(),
@@ -43,7 +47,7 @@ def _ensure_name_is_available(db: Session, name: str, department_id: int) -> Non
         raise ConflictError(NAME_ALREADY_EXISTS)
 
 
-def create_package(db: Session, payload: PackageCreate) -> dict:
+def create_package(db: Session, payload: PackageCreate) -> PackageResponse:
     _get_active_department_or_404(db, payload.department_id)
     benefits = _get_active_benefits_or_404(db, payload.benefit_ids)
     _ensure_name_is_available(db, payload.name, payload.department_id)
@@ -64,35 +68,47 @@ def create_package(db: Session, payload: PackageCreate) -> dict:
         db.rollback()
         raise ConflictError(NAME_ALREADY_EXISTS) from None
     db.refresh(package)
-    return _to_response(package, benefits)
-
-def _to_response(package: Package, benefits: list[Benefit]) -> dict:
-    return {
-        "id": package.id,
-        "name": package.name,
-        "description": package.description,
-        "default_amount": package.default_amount,
-        "department_id": package.department_id,
-        "is_active": package.is_active,
-        "benefits": [{"id": benefit.id, "name": benefit.name} for benefit in benefits],
-    }
+    return _package_response(package, benefits)
 
 
-def _get_package_benefits(db: Session, package_id: int) -> list[Benefit]:
-    statement = (
-        select(Benefit)
-        .join(PackageBenefit, PackageBenefit.benefit_id == Benefit.id)
-        .where(PackageBenefit.package_id == package_id)
-        .order_by(Benefit.id)
+def _package_response(package: Package, benefits: list[Benefit]) -> PackageResponse:
+    return PackageResponse(
+        id=package.id,
+        name=package.name,
+        description=package.description,
+        default_amount=package.default_amount,
+        department_id=package.department_id,
+        is_active=package.is_active,
+        benefits=[
+            PackageBenefitItem(id=benefit.id, name=benefit.name)
+            for benefit in benefits
+        ],
     )
-    return list(db.scalars(statement).all())
 
 
-def get_package(db: Session, package_id: int) -> dict:
+def _load_benefits_by_package(
+    db: Session, package_ids: list[int]
+) -> dict[int, list[Benefit]]:
+    if not package_ids:
+        return {}
+    rows = db.execute(
+        select(PackageBenefit.package_id, Benefit)
+        .join(Benefit, Benefit.id == PackageBenefit.benefit_id)
+        .where(PackageBenefit.package_id.in_(package_ids))
+        .order_by(Benefit.id)
+    ).all()
+    result: dict[int, list[Benefit]] = defaultdict(list)
+    for package_id, benefit in rows:
+        result[package_id].append(benefit)
+    return result
+
+
+def get_package(db: Session, package_id: int) -> PackageResponse:
     package = db.get(Package, package_id)
     if package is None:
         raise NotFoundError(PACKAGE_NOT_FOUND)
-    return _to_response(package, _get_package_benefits(db, package.id))
+    benefits = _load_benefits_by_package(db, [package.id]).get(package.id, [])
+    return _package_response(package, benefits)
 
 
 def list_packages(
@@ -100,7 +116,7 @@ def list_packages(
     *,
     department_id: int | None = None,
     is_active: bool | None = None,
-) -> list[dict]:
+) -> list[PackageResponse]:
     statement = select(Package)
     if department_id is not None:
         statement = statement.where(Package.department_id == department_id)
@@ -108,5 +124,13 @@ def list_packages(
         statement = statement.where(Package.is_active == is_active)
     statement = statement.order_by(Package.id)
 
-    packages = db.scalars(statement).all()
-    return [_to_response(package, _get_package_benefits(db, package.id)) for package in packages]
+    packages = list(db.scalars(statement).all())
+    benefits_by_package = _load_benefits_by_package(
+        db, [package.id for package in packages]
+    )
+    return [
+        _package_response(
+            package, benefits_by_package.get(package.id, [])
+        )
+        for package in packages
+    ]

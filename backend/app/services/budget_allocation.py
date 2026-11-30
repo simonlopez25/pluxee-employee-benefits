@@ -10,9 +10,9 @@ from app.core.errors import ConflictError, NotFoundError
 from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import DepartmentBudgetResponse, GlobalBudgetResponse
 from app.services.budget_queries import (
-    _department_budget_detail,
-    _global_budget_response,
+    department_budget_detail,
     first_day,
+    global_budget_response,
 )
 
 ZERO = Decimal("0")
@@ -58,7 +58,7 @@ def get_global_budget_response(db: Session, period: date) -> GlobalBudgetRespons
     row = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if row is None:
         return None
-    return _global_budget_response(db, row)
+    return global_budget_response(db, row)
 
 
 def upsert_department_budget(
@@ -193,4 +193,4 @@ def upsert_benefit_references(
     db.commit()
     for row in rows:
         db.refresh(row)
-    return _department_budget_detail(db, department_budget)
+    return department_budget_detail(db, department_budget)
