@@ -3,12 +3,12 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './DepartmentCard.css'
 
-const formatEmployeeLabel = (count = 0) => {
+export const formatEmployeeLabel = (count = 0) => {
   const safeCount = Number(count) || 0
   return `${safeCount} ${safeCount === 1 ? 'empleado' : 'empleados'}`
 }
 
-const formatPackagesSummary = (packages = []) => {
+export const formatPackagesSummary = (packages = []) => {
   if (!Array.isArray(packages) || packages.length === 0) {
     return { visibleNames: [], extraCount: 0, isEmpty: true }
   }
