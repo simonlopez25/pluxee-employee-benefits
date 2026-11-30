@@ -33,7 +33,8 @@ components/
 │   │   └── BenefitCard.css
 │   ├── DepartmentCard/
 │   │   ├── DepartmentCard.jsx
-│   │   └── DepartmentCard.css
+│   │   ├── DepartmentCard.css
+│   │   └── departmentCardFormatters.js
 │   ├── FilterTabs/
 │   │   ├── FilterTabs.jsx
 │   │   └── FilterTabs.css
