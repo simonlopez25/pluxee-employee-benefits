@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%; /* En la referencia son círculos perfectos */
+  border-radius: 50%;
   background-color: #f4f5f8;
   color: #221c46;
   flex-shrink: 0;
@@ -60,7 +60,7 @@
 
 .benefit-balance-row__amounts {
   text-align: right;
-  padding-top: 2px; /* Alineación óptica con el título */
+  padding-top: 2px;
 }
 
 .benefit-balance-row__available {

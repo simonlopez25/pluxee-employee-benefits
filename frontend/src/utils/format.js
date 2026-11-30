@@ -1,7 +1,4 @@
-export const formatCurrency = (
-  amount: number | string,
-  options: { currency?: string; style?: 'currency' | 'decimal' } = {}
-): string => {
+export const formatCurrency = (amount, options = {}) => {
   const num = typeof amount === 'string' ? Number(amount) : amount
   const { currency = 'EUR', style = 'currency' } = options
 

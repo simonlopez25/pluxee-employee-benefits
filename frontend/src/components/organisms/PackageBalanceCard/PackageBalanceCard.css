@@ -2,7 +2,7 @@
   background: #ffffff;
   border: 1px solid #eef0f4;
   border-radius: 20px;
-  padding: 24px 32px; /* Reducimos un poco el padding vertical */
+  padding: 24px 32px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
 }
 
@@ -17,7 +17,7 @@
 
 .package-balance-card__title {
   margin: 0 0 4px 0;
-  font-size: 20px; /* Un poco más pequeño */
+  font-size: 20px;
   font-weight: 700;
   color: #221c46;
 }

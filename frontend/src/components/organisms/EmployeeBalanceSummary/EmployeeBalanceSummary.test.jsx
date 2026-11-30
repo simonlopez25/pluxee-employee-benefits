@@ -2,7 +2,6 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { EmployeeBalanceSummary } from './EmployeeBalanceSummary'
 
-// Ejemplo del cliente: 100 € combo + 60 € mono comida, 90 € gastados
 const BALANCE = {
   assigned_total: '160.00',
   approved_total: '60.00',

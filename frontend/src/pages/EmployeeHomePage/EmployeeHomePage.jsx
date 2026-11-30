@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import './EmployeeHomePage.css'
 import { useAuth } from '../../context/AuthContext'
-import { EmployeeBalanceSummary } from '../../components/organisms/EmployeeBalanceSummary'
-import { Icon } from '../../components/atoms/Icon'
+import { EmployeeBalanceSummary } from '../../components/organisms/EmployeeBalanceSummary/EmployeeBalanceSummary'
+import { Icon } from '../../components/atoms/Icon/Icon'
 import { useMyBalance } from '../../hooks/useMyBalance'
 
 export function EmployeeHomePage() {

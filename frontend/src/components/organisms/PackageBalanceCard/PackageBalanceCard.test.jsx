@@ -2,7 +2,6 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { PackageBalanceCard } from './PackageBalanceCard'
 
-// Paquete multibeneficio de 100 € con 30 € gastados (20 aprobados y 10 pendientes)
 const COMBO_PACKAGE = {
   package_id: 1,
   package_name: 'Comida y transporte',
