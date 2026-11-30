@@ -95,9 +95,5 @@ class Settings(BaseSettings):
             return self.app_database_url
         return self._to_engine_url(raw)
 
-    @property
-    def cors_origin_list(self) -> list[str]:
-        return self.cors_origins
-
 
 settings = Settings()

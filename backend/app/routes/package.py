@@ -45,7 +45,7 @@ PackageIdPath = Annotated[int, Path(description="Id del paquete")]
 def list_packages(
     department_id: Annotated[int | None, Query(description="Filtra por departamento")] = None,
     is_active: Annotated[bool | None, Query(description="Filtra por estado")] = None,
-    user=Depends(get_current_user),
+    _=Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> list[PackageResponse]:
     return package_service.list_packages(db, department_id=department_id, is_active=is_active)
@@ -57,7 +57,7 @@ def list_packages(
     summary="Obtiene un paquete",
     responses={404: _ERROR_NOT_FOUND},
 )
-def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: Session = Depends(get_db)) -> PackageResponse:
+def get_package(package_id: PackageIdPath, _=Depends(get_current_user), db: Session = Depends(get_db)) -> PackageResponse:
     return package_service.get_package(db, package_id)
 
 

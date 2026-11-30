@@ -51,7 +51,7 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origin_list,
+        allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=settings.cors_methods,
         allow_headers=settings.cors_headers,
@@ -87,7 +87,10 @@ def create_app() -> FastAPI:
         return JSONResponse(
             status_code=500,
             content={
-                "error": {"code": "internal_error", "message": "Error interno del servidor"}
+                "error": {
+                    "code": "internal_error",
+                    "message": "Error interno del servidor",
+                }
             },
         )
 
