@@ -45,7 +45,15 @@ _ERROR_VALIDATION = {
     "description": "422 - Datos no válidos",
     "content": {
         "application/json": {
-            "example": {"detail": [{"msg": "Value error, amount no puede ser negativo"}]}
+            "example": {
+                "detail": [
+                    {
+                        "type": "value_error",
+                        "loc": ["body", "amount"],
+                        "msg": "amount no puede ser negativo",
+                    }
+                ]
+            }
         }
     },
 }

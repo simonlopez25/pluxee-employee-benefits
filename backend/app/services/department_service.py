@@ -3,6 +3,7 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.constants import UserRole
 from app.core.errors import NotFoundError
 from app.models.department import Department
 from app.models.package import Package
@@ -35,7 +36,7 @@ def list_departments(
         select(User.department_id, func.count(User.id))
         .where(
             User.department_id.in_(dept_ids),
-            User.role == "EMPLOYEE",
+            User.role == UserRole.EMPLOYEE.value,
             User.is_active.is_(True),
         )
         .group_by(User.department_id)

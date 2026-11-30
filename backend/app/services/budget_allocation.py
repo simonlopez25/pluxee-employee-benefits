@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from sqlalchemy import delete, func, select
@@ -11,8 +11,8 @@ from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import DepartmentBudgetResponse, GlobalBudgetResponse
 from app.services.budget_queries import (
     department_budget_detail,
-    global_budget_response,
     first_day,
+    global_budget_response,
 )
 
 ZERO = Decimal("0")
@@ -27,7 +27,7 @@ def upsert_global_budget(
         row = GlobalBudget(
             period=period,
             amount=total_amount,
-            updated_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(UTC),
         )
         db.add(row)
         db.commit()
@@ -47,7 +47,7 @@ def upsert_global_budget(
             f"Importe mínimo válido: {allocated}."
         )
     row.amount = total_amount
-    row.updated_at = datetime.now(timezone.utc)
+    row.updated_at = datetime.now(UTC)
     db.commit()
     db.refresh(row)
     return row
@@ -141,7 +141,6 @@ def upsert_benefit_references(
     references: list,
 ) -> DepartmentBudgetResponse:
     from app.models import Benefit, BenefitBudgetReference
-    from app.schemas.budget import BenefitReferenceItemIn
 
     period = first_day(period)
 

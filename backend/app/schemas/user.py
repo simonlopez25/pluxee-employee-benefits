@@ -4,7 +4,10 @@ import re
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.core.constants import UserRole
+
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+ROLE_PATTERN = f"^({'|'.join(role.value for role in UserRole)})$"
 
 
 class ChangePasswordRequest(BaseModel):
@@ -13,7 +16,7 @@ class ChangePasswordRequest(BaseModel):
     confirm_password: str = Field(min_length=1, max_length=128)
 
     @model_validator(mode="after")
-    def _validate(self) -> "ChangePasswordRequest":
+    def _validate(self) -> ChangePasswordRequest:
         if self.new_password != self.confirm_password:
             raise ValueError("La nueva contraseña y la confirmación no coinciden")
         if self.new_password == self.current_password:
@@ -64,7 +67,7 @@ class UserUpdateRequest(BaseModel):
     )
     role: str | None = Field(
         default=None,
-        pattern="^(ADMIN|EMPLOYEE)$",
+        pattern=ROLE_PATTERN,
         description="Rol del empleado: ADMIN o EMPLOYEE",
     )
 
