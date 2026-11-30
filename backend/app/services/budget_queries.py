@@ -73,7 +73,7 @@ def _benefit_references(db: Session, department_budget_id: int) -> list[BenefitR
     ]
 
 
-def _global_budget_response(db: Session, row: GlobalBudget) -> GlobalBudgetResponse:
+def global_budget_response(db: Session, row: GlobalBudget) -> GlobalBudgetResponse:
     allocated = db.scalar(
         select(func.coalesce(func.sum(DepartmentBudget.amount), 0)).where(
             DepartmentBudget.global_budget_id == row.id
@@ -91,7 +91,7 @@ def _global_budget_response(db: Session, row: GlobalBudget) -> GlobalBudgetRespo
     )
 
 
-def _department_budget_detail(
+def department_budget_detail(
     db: Session, department_budget: DepartmentBudget
 ) -> DepartmentBudgetResponse:
     department = db.get(Department, department_budget.department_id)
