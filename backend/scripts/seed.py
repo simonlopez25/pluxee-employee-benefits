@@ -35,7 +35,7 @@ EXPECTED_COUNTS: dict[str, int] = {
 
 LUCIA_EMAIL = "lucia.garcia@pluxee.test"
 
-LUCIA_SQL = f"""
+LUCIA_SQL = """
 WITH restante_paquete AS (
     SELECT ea.id, ea.user_id, ea.package_id,
            ea.assigned_amount - COALESCE(SUM(al.amount)
@@ -50,7 +50,7 @@ SELECT b.name AS benefit, SUM(rp.remaining) AS balance
 FROM restante_paquete rp
 JOIN package_benefits pb ON pb.package_id = rp.package_id
 JOIN benefits b          ON b.id = pb.benefit_id
-WHERE rp.user_id = (SELECT id FROM users WHERE email = '{LUCIA_EMAIL}')
+WHERE rp.user_id = (SELECT id FROM users WHERE email = %(email)s)
 GROUP BY b.name
 ORDER BY b.name
 """
@@ -102,7 +102,10 @@ def check_counts(conn: psycopg.Connection) -> bool:
 
 def check_lucia(conn: psycopg.Connection) -> bool:
     print("\n[3/3] Lucia's balance (query B)")
-    real = {row[0]: Decimal(str(row[1])) for row in conn.execute(LUCIA_SQL)}
+    real = {
+        row[0]: Decimal(str(row[1]))
+        for row in conn.execute(LUCIA_SQL, {"email": LUCIA_EMAIL})
+    }
     all_ok = True
     for benefit, expected in EXPECTED_LUCIA.items():
         got = real.get(benefit)
