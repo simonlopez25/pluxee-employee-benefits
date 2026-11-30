@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.constants import UserRole
 from app.core.errors import AppError, ConflictError, NotFoundError
 from app.core.security import hash_password, verify_password
 from app.models.department import Department
@@ -58,7 +59,7 @@ def create_employee(db: Session, payload: UserCreate) -> UserPublic:
         full_name=payload.full_name.strip(),
         password_hash=hash_password(payload.temporary_password),
         department_id=payload.department_id,
-        role="EMPLOYEE",
+        role=UserRole.EMPLOYEE.value,
         is_active=True,
         must_change_password=True,
     )
@@ -132,7 +133,7 @@ def deactivate_employee(
         )
 
     user.is_active = False
-    user.deactivated_at = datetime.now(timezone.utc)
+    user.deactivated_at = datetime.now(UTC)
     db.commit()
     db.refresh(user)
     return UserPublic.model_validate(user)
@@ -154,7 +155,7 @@ def _get_user_or_404(db: Session, user_id: int) -> User:
 def _validate_role_change(
     current_user: User, user_id: int, new_role: str
 ) -> None:
-    if current_user.id == user_id and new_role != "ADMIN":
+    if current_user.id == user_id and new_role != UserRole.ADMIN.value:
         raise AppError(
             SELF_ROLE_DOWNGRADE,
             status_code=400,
@@ -167,7 +168,7 @@ def _validate_and_normalize_role_department(
 ) -> dict:
     final_role = update_data.get("role", user.role)
 
-    if final_role == "ADMIN":
+    if final_role == UserRole.ADMIN.value:
         if "department_id" in update_data and update_data["department_id"] is not None:
             raise AppError(
                 ADMIN_DEPARTMENT_NOT_ALLOWED,

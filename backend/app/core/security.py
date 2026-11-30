@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import bcrypt
 import jwt
@@ -9,6 +9,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.constants import UserRole
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.models.user import User
@@ -17,9 +18,9 @@ _bearer = HTTPBearer(auto_error=False)
 
 
 def hash_password(plain: str) -> str:
-    return bcrypt.hashpw(plain.encode("utf-8"), bcrypt.gensalt(rounds=12)).decode(
-        "utf-8"
-    )
+    return bcrypt.hashpw(
+        plain.encode("utf-8"), bcrypt.gensalt(rounds=settings.bcrypt_rounds)
+    ).decode("utf-8")
 
 
 def verify_password(plain: str, hashed: str) -> bool:
@@ -30,7 +31,7 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 
 def create_access_token(user_id: int, role: str) -> str:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": str(user_id),
         "role": role,
@@ -40,14 +41,16 @@ def create_access_token(user_id: int, role: str) -> str:
         ),
     }
     return jwt.encode(
-        payload, settings.jwt_secret, algorithm=settings.jwt_algorithm
+        payload, settings.jwt_secret.get_secret_value(), algorithm=settings.jwt_algorithm
     )
 
 
 def _decode_token(token: str) -> dict:
     try:
         return jwt.decode(
-            token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
+            token,
+            settings.jwt_secret.get_secret_value(),
+            algorithms=[settings.jwt_algorithm],
         )
     except jwt.ExpiredSignatureError as exc:
         raise AppError(
@@ -89,7 +92,7 @@ def get_current_user(
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
-    if user.role != "ADMIN":
+    if user.role != UserRole.ADMIN.value:
         raise AppError(
             "No tienes permisos para esta acción",
             status_code=403,

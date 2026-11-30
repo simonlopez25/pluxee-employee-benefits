@@ -11,3 +11,6 @@ bcrypt==5.0.0
 # tests
 pytest==9.2.0
 httpx==0.28.1
+
+# lint
+ruff==0.8.6
