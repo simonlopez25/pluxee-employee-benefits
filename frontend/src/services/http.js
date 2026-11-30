@@ -89,10 +89,6 @@ export async function request(path, options = {}) {
   return body
 }
 
-export function getJson(path) {
-  return request(path)
-}
-
 export function postJson(path, data) {
   return request(path, {
     method: 'POST',
