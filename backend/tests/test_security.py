@@ -36,7 +36,11 @@ def test_decode_expired_token():
         "iat": int(now.timestamp()),
         "exp": int((now - timedelta(minutes=1)).timestamp()),
     }
-    token = jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+    token = jwt.encode(
+        payload,
+        settings.jwt_secret.get_secret_value(),
+        algorithm=settings.jwt_algorithm,
+    )
     with pytest.raises(AppError) as exc_info:
         _decode_token(token)
     assert exc_info.value.status_code == 401

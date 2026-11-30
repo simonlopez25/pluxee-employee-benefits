@@ -17,9 +17,9 @@ _bearer = HTTPBearer(auto_error=False)
 
 
 def hash_password(plain: str) -> str:
-    return bcrypt.hashpw(plain.encode("utf-8"), bcrypt.gensalt(rounds=12)).decode(
-        "utf-8"
-    )
+    return bcrypt.hashpw(
+        plain.encode("utf-8"), bcrypt.gensalt(rounds=settings.bcrypt_rounds)
+    ).decode("utf-8")
 
 
 def verify_password(plain: str, hashed: str) -> bool:
@@ -40,14 +40,16 @@ def create_access_token(user_id: int, role: str) -> str:
         ),
     }
     return jwt.encode(
-        payload, settings.jwt_secret, algorithm=settings.jwt_algorithm
+        payload, settings.jwt_secret.get_secret_value(), algorithm=settings.jwt_algorithm
     )
 
 
 def _decode_token(token: str) -> dict:
     try:
         return jwt.decode(
-            token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
+            token,
+            settings.jwt_secret.get_secret_value(),
+            algorithms=[settings.jwt_algorithm],
         )
     except jwt.ExpiredSignatureError as exc:
         raise AppError(

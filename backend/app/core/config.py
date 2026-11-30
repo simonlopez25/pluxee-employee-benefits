@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Annotated, Literal
 
-from pydantic import model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from sqlalchemy.engine import URL, make_url
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
+
+JwtAlgorithm = Literal["HS256", "HS384", "HS512"]
 
 
 class Settings(BaseSettings):
@@ -19,27 +22,44 @@ class Settings(BaseSettings):
     app_env: str
     host: str
     port: int
-    cors_origins: str
+    cors_origins: Annotated[list[str], NoDecode]
 
-    jwt_secret: str
-    jwt_algorithm: str
+    jwt_secret: SecretStr
+    jwt_algorithm: JwtAlgorithm
     jwt_expires_minutes: int
 
     database_url: str = ""
     database_url_unpooled: str = ""
 
-    db_host: str
-    db_port: int
-    db_user: str
-    db_password: str
-    db_name: str
+    db_host: str = ""
+    db_port: int = 0
+    db_user: str = ""
+    db_password: SecretStr = SecretStr("")
+    db_name: str = ""
+
+    api_prefix: str = "/api"
+    app_version: str = "0.1.0"
+    log_level: str = "INFO"
+    docs_enabled: bool = True
+    bcrypt_rounds: int = 12
+    cors_methods: list[str] = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+    cors_headers: list[str] = ["Accept", "Authorization", "Content-Type"]
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _split_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [origin.strip() for origin in value.split(",") if origin.strip()]
+        return value
 
     @model_validator(mode="after")
     def validate_settings(self) -> Settings:
-        if len(self.jwt_secret) < 32:
+        if len(self.jwt_secret.get_secret_value()) < 32:
             raise ValueError("JWT_SECRET must be at least 32 characters long")
         if self.jwt_expires_minutes < 1:
             raise ValueError("JWT_EXPIRES_MINUTES must be a positive number")
+        if self.bcrypt_rounds < 4:
+            raise ValueError("BCRYPT_ROUNDS must be at least 4")
         return self
 
     @staticmethod
@@ -58,7 +78,7 @@ class Settings(BaseSettings):
             return URL.create(
                 "postgresql+psycopg",
                 username=self.db_user,
-                password=self.db_password,
+                password=self.db_password.get_secret_value(),
                 host=self.db_host,
                 port=self.db_port,
                 database=self.db_name,
@@ -77,7 +97,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        return self.cors_origins
 
 
 settings = Settings()
