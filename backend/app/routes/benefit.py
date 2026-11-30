@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.benefit import Benefit
+from app.routes._responses import error_conflict, error_not_found, error_validation
 from app.schemas.benefit import (
     BenefitCreate,
     BenefitResponse,
@@ -15,7 +16,6 @@ from app.schemas.benefit import (
     BenefitUpdate,
 )
 from app.services import benefit_service
-from app.routes._responses import error_conflict, error_not_found, error_validation
 
 router = APIRouter(tags=["benefits"])
 
