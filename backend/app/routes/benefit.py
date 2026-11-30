@@ -45,7 +45,15 @@ _ERROR_VALIDATION = {
     "description": "422 - Datos no válidos",
     "content": {
         "application/json": {
-            "example": {"detail": [{"msg": "Value error, El nombre no puede estar vacío"}]}
+            "example": {
+                "error": {
+                    "code": "validation_error",
+                    "message": "Datos no válidos",
+                    "details": [
+                        {"msg": "Value error, El nombre no puede estar vacío"}
+                    ],
+                }
+            }
         }
     },
 }
