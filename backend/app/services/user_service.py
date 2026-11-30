@@ -31,7 +31,7 @@ def change_password(
 ) -> UserPublic:
     if not verify_password(data.current_password, user.password_hash):
         raise AppError(
-           INVALID_CURRENT_PASSWORD,
+            INVALID_CURRENT_PASSWORD,
             status_code=400,
             code="invalid_current_password",
         )
@@ -147,7 +147,7 @@ def list_users(db: Session) -> list[UserPublic]:
 def _get_user_or_404(db: Session, user_id: int) -> User:
     user = db.get(User, user_id)
     if user is None:
-       raise NotFoundError(EMPLOYEE_NOT_FOUND)
+        raise NotFoundError(EMPLOYEE_NOT_FOUND)
     return user
 
 
@@ -156,7 +156,7 @@ def _validate_role_change(
 ) -> None:
     if current_user.id == user_id and new_role != "ADMIN":
         raise AppError(
-           SELF_ROLE_DOWNGRADE,
+            SELF_ROLE_DOWNGRADE,
             status_code=400,
             code="self_role_downgrade",
         )
