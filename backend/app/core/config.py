@@ -60,6 +60,23 @@ class Settings(BaseSettings):
             raise ValueError("JWT_EXPIRES_MINUTES must be a positive number")
         if self.bcrypt_rounds < 4:
             raise ValueError("BCRYPT_ROUNDS must be at least 4")
+        if not self.database_url.strip():
+            missing = [
+                name
+                for name, value in (
+                    ("DB_HOST", self.db_host),
+                    ("DB_USER", self.db_user),
+                    ("DB_NAME", self.db_name),
+                )
+                if not value
+            ]
+            if self.db_port <= 0:
+                missing.append("DB_PORT")
+            if missing:
+                raise ValueError(
+                    "Database is not configured: set DATABASE_URL or "
+                    + ", ".join(missing)
+                )
         return self
 
     @staticmethod
