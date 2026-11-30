@@ -4,82 +4,65 @@ Estructura de UI basada en la metodología [Atomic Design](https://atomicdesign.
 
 ## Organización por Carpetas
 
-Cada componente se aloja en su propia carpeta que agrupa su lógica JSX, sus estilos CSS dedicados y un archivo barril `index.js` para simplificar importaciones:
+Cada componente se aloja en su propia carpeta que agrupa su lógica JSX y sus estilos CSS dedicados:
 
 ```
 components/
 ├── atoms/
 │   ├── Badge/
 │   │   ├── Badge.jsx
-│   │   ├── Badge.css
-│   │   └── index.js
+│   │   └── Badge.css
 │   ├── Button/
 │   │   ├── Button.jsx
-│   │   ├── Button.css
-│   │   └── index.js
+│   │   └── Button.css
 │   └── Icon/
 │       ├── Icon.jsx
-│       ├── Icon.css
-│       └── index.js
+│       └── Icon.css
 ├── molecules/
 │   ├── BenefitCard/
 │   │   ├── BenefitCard.jsx
-│   │   ├── BenefitCard.css
-│   │   └── index.js
+│   │   └── BenefitCard.css
 │   ├── FilterTabs/
 │   │   ├── FilterTabs.jsx
-│   │   ├── FilterTabs.css
-│   │   └── index.js
+│   │   └── FilterTabs.css
 │   ├── MonthSelector/
 │   │   ├── MonthSelector.jsx
-│   │   ├── MonthSelector.css
-│   │   └── index.js
+│   │   └── MonthSelector.css
 │   └── ProgressBar/
 │       ├── ProgressBar.jsx
-│       ├── ProgressBar.css
-│       └── index.js
+│       └── ProgressBar.css
 ├── organisms/
 │   ├── AdminSidebar/
 │   │   ├── AdminSidebar.jsx
-│   │   ├── AdminSidebar.css
-│   │   └── index.js
+│   │   └── AdminSidebar.css
 │   ├── BenefitFormModal/
 │   │   ├── BenefitFormModal.jsx
-│   │   ├── BenefitFormModal.css
-│   │   └── index.js
+│   │   └── BenefitFormModal.css
 │   ├── BenefitsCatalogSection/
 │   │   ├── BenefitsCatalogSection.jsx
-│   │   ├── BenefitsCatalogSection.css
-│   │   └── index.js
+│   │   └── BenefitsCatalogSection.css
 │   ├── DeactivateConfirmModal/
 │   │   ├── DeactivateConfirmModal.jsx
-│   │   ├── DeactivateConfirmModal.css
-│   │   └── index.js
+│   │   └── DeactivateConfirmModal.css
 │   ├── DepartmentBudgetModal/
 │   │   ├── DepartmentBudgetModal.jsx
-│   │   ├── DepartmentBudgetModal.css
-│   │   └── index.js
+│   │   └── DepartmentBudgetModal.css
 │   ├── DepartmentBudgetsTable/
 │   │   ├── DepartmentBudgetsTable.jsx
-│   │   ├── DepartmentBudgetsTable.css
-│   │   └── index.js
+│   │   └── DepartmentBudgetsTable.css
 │   ├── EmployeeFormModal/
 │   │   ├── EmployeeFormModal.jsx
-│   │   ├── EmployeeFormModal.css
-│   │   └── index.js
+│   │   └── EmployeeFormModal.css
 │   ├── GlobalBudgetModal/
 │   │   ├── GlobalBudgetModal.jsx
-│   │   ├── GlobalBudgetModal.css
-│   │   └── index.js
+│   │   └── GlobalBudgetModal.css
 │   └── GlobalBudgetSummary/
 │       ├── GlobalBudgetSummary.jsx
-│       ├── GlobalBudgetSummary.css
-│       └── index.js
+│       └── GlobalBudgetSummary.css
 └── templates/
     └── AdminLayout/
         ├── AdminLayout.jsx
-        ├── AdminLayout.css
-        └── index.js
+        └── AdminLayout.css
 ```
 
 ## Niveles
