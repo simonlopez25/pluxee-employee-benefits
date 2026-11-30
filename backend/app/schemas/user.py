@@ -4,7 +4,10 @@ import re
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.core.constants import UserRole
+
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+ROLE_PATTERN = f"^({'|'.join(role.value for role in UserRole)})$"
 
 
 class ChangePasswordRequest(BaseModel):
@@ -64,7 +67,7 @@ class UserUpdateRequest(BaseModel):
     )
     role: str | None = Field(
         default=None,
-        pattern="^(ADMIN|EMPLOYEE)$",
+        pattern=ROLE_PATTERN,
         description="Rol del empleado: ADMIN o EMPLOYEE",
     )
 

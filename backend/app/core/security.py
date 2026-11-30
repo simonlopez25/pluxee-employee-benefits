@@ -9,6 +9,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.constants import UserRole
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.models.user import User
@@ -91,7 +92,7 @@ def get_current_user(
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
-    if user.role != "ADMIN":
+    if user.role != UserRole.ADMIN.value:
         raise AppError(
             "No tienes permisos para esta acción",
             status_code=403,
