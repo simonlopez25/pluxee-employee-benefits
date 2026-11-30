@@ -66,6 +66,7 @@ class Settings(BaseSettings):
                 for name, value in (
                     ("DB_HOST", self.db_host),
                     ("DB_USER", self.db_user),
+                    ("DB_PASSWORD", self.db_password.get_secret_value()),
                     ("DB_NAME", self.db_name),
                 )
                 if not value
