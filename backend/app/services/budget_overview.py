@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 
 from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import MonthlyBudgetOverview
-from app.services.budget_allocation import getglobal_budget_response
 from app.services.budget_queries import (
     department_budget_detail,
     first_day,

@@ -53,7 +53,7 @@ def upsert_global_budget(
     return row
 
 
-def getglobal_budget_response(db: Session, period: date) -> GlobalBudgetResponse | None:
+def get_global_budget_response(db: Session, period: date) -> GlobalBudgetResponse | None:
     period = first_day(period)
     row = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if row is None:
