@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.constants import UserRole
-from app.core.errors import ConflictError, NotFoundError
+from app.core.errors import NotFoundError
 from app.models.department import Department
 from app.models.package import Package
 from app.models.user import User
@@ -15,6 +14,7 @@ from app.schemas.department import (
     DepartmentPackageSummary,
     DepartmentUpdate,
 )
+from app.services._persistence import ensure_name_is_available, save_or_conflict
 
 NAME_TAKEN_MESSAGE = "Ya existe un departamento con ese nombre."
 
@@ -86,36 +86,23 @@ def get_department(db: Session, department_id: int) -> Department:
 
 
 def create_department(db: Session, data: DepartmentCreate) -> Department:
-    _ensure_name_is_available(db, data.name)
+    ensure_name_is_available(db, Department, data.name, message=NAME_TAKEN_MESSAGE)
     department = Department(name=data.name, currency=data.currency)
-    return _save(db, department)
+    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
 
 def update_department(
     db: Session, department_id: int, data: DepartmentUpdate
 ) -> Department:
     department = get_department(db, department_id)
-    _ensure_name_is_available(db, data.name, ignored_id=department_id)
+    ensure_name_is_available(
+        db,
+        Department,
+        data.name,
+        message=NAME_TAKEN_MESSAGE,
+        exclude_id=department_id,
+    )
     department.name = data.name
     department.currency = data.currency
-    return _save(db, department)
+    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
-
-def _ensure_name_is_available(
-    db: Session, name: str, ignored_id: int | None = None
-) -> None:
-    statement = select(Department.id).where(func.lower(Department.name) == name.lower())
-    existing_id = db.scalars(statement).first()
-    if existing_id is not None and existing_id != ignored_id:
-        raise ConflictError(NAME_TAKEN_MESSAGE)
-
-
-def _save(db: Session, department: Department) -> Department:
-    try:
-        db.add(department)
-        db.commit()
-    except IntegrityError as error:
-        db.rollback()
-        raise ConflictError(NAME_TAKEN_MESSAGE) from error
-    db.refresh(department)
-    return department

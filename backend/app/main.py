@@ -3,13 +3,12 @@ from __future__ import annotations
 import logging
 
 from fastapi import FastAPI, Request
-from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
-from app.core.errors import AppError
+from app.core.errors import AppError, translate_validation_errors
 from app.routes import api_router
 
 logger = logging.getLogger(__name__)
@@ -72,13 +71,7 @@ def create_app() -> FastAPI:
     ) -> JSONResponse:
         return JSONResponse(
             status_code=422,
-            content={
-                "error": {
-                    "code": "validation_error",
-                    "message": "Datos no válidos",
-                    "details": jsonable_encoder(exc.errors()),
-                }
-            },
+            content={"detail": translate_validation_errors(list(exc.errors()))},
         )
 
     @app.exception_handler(Exception)
