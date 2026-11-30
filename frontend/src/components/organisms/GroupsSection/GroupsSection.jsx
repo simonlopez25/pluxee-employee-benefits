@@ -9,35 +9,9 @@ import {
   updateDepartment,
 } from '../../../services/departmentService'
 import { getMonthlyBudgets } from '../../../services/budgetService'
+import { mergeDepartmentsWithBudgets } from '../../../utils/departments'
+import { firstDayOfMonth } from '../../../utils/dates'
 import './GroupsSection.css'
-
-const NAME_TAKEN_MESSAGE = 'Ya existe un departamento con ese nombre.'
-
-const getCurrentMonthFirstDay = () => {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  return `${year}-${month}-01`
-}
-
-const mergeDepartmentsWithBudgets = (departmentsList, monthlyBudgetsData) => {
-  const budgetItems = Array.isArray(monthlyBudgetsData?.departments)
-    ? monthlyBudgetsData.departments
-    : []
-
-  const budgetByDepartmentId = new Map()
-  for (const item of budgetItems) {
-    const deptId = item.department_id ?? item.departmentId
-    if (deptId !== undefined && deptId !== null) {
-      budgetByDepartmentId.set(Number(deptId), item)
-    }
-  }
-
-  return departmentsList.map((dept) => ({
-    ...dept,
-    monthlyBudget: budgetByDepartmentId.get(Number(dept.id)) ?? null,
-  }))
-}
 
 export function GroupsSection() {
   const [departments, setDepartments] = useState([])
@@ -59,7 +33,7 @@ export function GroupsSection() {
         let monthlyBudgetsData = null
 
         try {
-          monthlyBudgetsData = await getMonthlyBudgets(getCurrentMonthFirstDay())
+          monthlyBudgetsData = await getMonthlyBudgets(firstDayOfMonth())
         } catch {
           monthlyBudgetsData = null
         }
@@ -131,11 +105,7 @@ export function GroupsSection() {
       setIsLoading(true)
       setRefreshTrigger((prev) => prev + 1)
     } catch (error) {
-      setModalApiError(
-        error.status === 409
-          ? NAME_TAKEN_MESSAGE
-          : error.message || 'Error al guardar el departamento',
-      )
+      setModalApiError(error.message || 'Error al guardar el departamento')
     } finally {
       setIsSubmitting(false)
     }
