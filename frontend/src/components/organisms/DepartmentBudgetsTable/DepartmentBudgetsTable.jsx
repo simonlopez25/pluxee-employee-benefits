@@ -1,7 +1,7 @@
-import { Badge } from '../../atoms/Badge'
-import { Button } from '../../atoms/Button'
-import { Icon } from '../../atoms/Icon'
-import { ProgressBar } from '../../molecules/ProgressBar'
+import { Badge } from '../../atoms/Badge/Badge'
+import { Button } from '../../atoms/Button/Button'
+import { Icon } from '../../atoms/Icon/Icon'
+import { ProgressBar } from '../../molecules/ProgressBar/ProgressBar'
 import { formatCurrency } from '../../../utils/format'
 import './DepartmentBudgetsTable.css'
 
@@ -22,14 +22,14 @@ export function DepartmentBudgetsTable({ departments = [], onEditDepartment }) {
     <div className="deptTableCard">
       <div className="deptTableHeaderRow">
         <h2 className="deptTableTitle">Presupuestos por Departamento</h2>
-        <span className="deptTableCountBadge">{departments.length} grupos</span>
+        <span className="deptTableCountBadge">{departments.length} departamentos</span>
       </div>
 
       <div className="deptTableResponsiveWrapper">
         <table className="deptTable">
           <thead>
             <tr>
-              <th className="deptTh">Grupo</th>
+              <th className="deptTh">Departamento</th>
               <th className="deptTh">Asignado</th>
               <th className="deptTh">Disponible</th>
               <th className="deptTh">Consumido</th>

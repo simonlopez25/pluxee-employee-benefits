@@ -1,13 +1,13 @@
-"""Montaje de todos los routers bajo el prefijo /api."""
-
 from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.routes import auth, benefit, budget, department, health, package, users
+from app.core.config import settings
+from app.routes import auth, balance, benefit, budget, department, health, package, users
 
-api_router = APIRouter(prefix="/api")
+api_router = APIRouter(prefix=settings.api_prefix)
 api_router.include_router(auth.router)
+api_router.include_router(balance.router)
 api_router.include_router(benefit.router)
 api_router.include_router(budget.router)
 api_router.include_router(department.router)

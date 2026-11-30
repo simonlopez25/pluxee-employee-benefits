@@ -1,7 +1,6 @@
-"""Vista general mensual de presupuestos."""
-
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -9,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import MonthlyBudgetOverview
-from app.services.budget_allocation import get_global_budget_response
 from app.services.budget_queries import (
-    _department_budget_detail,
+    benefit_references_by_budget,
+    consumed_by_department,
+    department_budget_response,
     first_day,
 )
 
@@ -19,7 +19,6 @@ ZERO = Decimal("0")
 
 
 def get_monthly_budget_overview(db: Session, period: date) -> MonthlyBudgetOverview:
-    """Resumen del mes; sin global devuelve ceros en vez de error 500."""
     period = first_day(period)
 
     global_budget = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
@@ -32,18 +31,39 @@ def get_monthly_budget_overview(db: Session, period: date) -> MonthlyBudgetOverv
             departments=[],
         )
 
-    # Presupuestos departamentales del mes, ordenados por nombre.
-    department_budgets = db.execute(
-        select(DepartmentBudget)
-        .join(Department, Department.id == DepartmentBudget.department_id)
-        .where(DepartmentBudget.global_budget_id == global_budget.id)
-        .order_by(Department.name)
-    ).scalars().all()
+    department_budgets = list(
+        db.execute(
+            select(DepartmentBudget)
+            .join(Department, Department.id == DepartmentBudget.department_id)
+            .where(DepartmentBudget.global_budget_id == global_budget.id)
+            .order_by(Department.name)
+        ).scalars().all()
+    )
 
-    allocated_total = sum((d.amount for d in department_budgets), ZERO)
+    allocated_total = sum((row.amount for row in department_budgets), ZERO)
+
+    department_ids = [row.department_id for row in department_budgets]
+    consumed_map = consumed_by_department(db, department_ids, period)
+    references_map = benefit_references_by_budget(
+        db, [row.id for row in department_budgets]
+    )
+
+    departments_by_id = {
+        department.id: department
+        for department in db.scalars(
+            select(Department).where(Department.id.in_(department_ids))
+        )
+    }
 
     departments_detail = [
-        _department_budget_detail(db, db_row) for db_row in department_budgets
+        department_budget_response(
+            row,
+            departments_by_id.get(row.department_id),
+            period,
+            consumed_map.get(row.department_id, ZERO),
+            references_map.get(row.id, []),
+        )
+        for row in department_budgets
     ]
 
     return MonthlyBudgetOverview(

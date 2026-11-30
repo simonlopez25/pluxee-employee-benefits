@@ -1,43 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Button } from '../../atoms/Button'
-import { Icon } from '../../atoms/Icon'
-import { DepartmentCard } from '../../molecules/DepartmentCard'
-import { DepartmentFormModal } from '../DepartmentFormModal'
+import { Button } from '../../atoms/Button/Button'
+import { Icon } from '../../atoms/Icon/Icon'
+import { DepartmentCard } from '../../molecules/DepartmentCard/DepartmentCard'
+import { DepartmentFormModal } from '../DepartmentFormModal/DepartmentFormModal'
 import {
   createDepartment,
   getDepartments,
   updateDepartment,
 } from '../../../services/departmentService'
 import { getMonthlyBudgets } from '../../../services/budgetService'
+import { mergeDepartmentsWithBudgets } from '../../../utils/departments'
+import { firstDayOfMonth } from '../../../utils/dates'
 import './GroupsSection.css'
-
-const NAME_TAKEN_MESSAGE = 'Ya existe un grupo con ese nombre.'
-
-const getCurrentMonthFirstDay = () => {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  return `${year}-${month}-01`
-}
-
-const mergeDepartmentsWithBudgets = (departmentsList, monthlyBudgetsData) => {
-  const budgetItems = Array.isArray(monthlyBudgetsData?.departments)
-    ? monthlyBudgetsData.departments
-    : []
-
-  const budgetByDepartmentId = new Map()
-  for (const item of budgetItems) {
-    const deptId = item.department_id ?? item.departmentId
-    if (deptId !== undefined && deptId !== null) {
-      budgetByDepartmentId.set(Number(deptId), item)
-    }
-  }
-
-  return departmentsList.map((dept) => ({
-    ...dept,
-    monthlyBudget: budgetByDepartmentId.get(Number(dept.id)) ?? null,
-  }))
-}
 
 export function GroupsSection() {
   const [departments, setDepartments] = useState([])
@@ -59,7 +33,7 @@ export function GroupsSection() {
         let monthlyBudgetsData = null
 
         try {
-          monthlyBudgetsData = await getMonthlyBudgets(getCurrentMonthFirstDay())
+          monthlyBudgetsData = await getMonthlyBudgets(firstDayOfMonth())
         } catch {
           monthlyBudgetsData = null
         }
@@ -70,7 +44,7 @@ export function GroupsSection() {
         }
       } catch (error) {
         if (!isCancelled) {
-          setErrorMessage(error.message || 'Error al cargar los grupos')
+          setErrorMessage(error.message || 'Error al cargar los departamentos')
         }
       } finally {
         if (!isCancelled) {
@@ -121,21 +95,17 @@ export function GroupsSection() {
     try {
       if (editingDepartment) {
         await updateDepartment(editingDepartment.id, formData)
-        setSuccessMessage('Grupo actualizado correctamente')
+        setSuccessMessage('Departamento actualizado correctamente')
       } else {
         await createDepartment(formData)
-        setSuccessMessage('Grupo creado con éxito')
+        setSuccessMessage('Departamento creado con éxito')
       }
       setIsModalOpen(false)
       setEditingDepartment(null)
       setIsLoading(true)
       setRefreshTrigger((prev) => prev + 1)
     } catch (error) {
-      setModalApiError(
-        error.status === 409
-          ? NAME_TAKEN_MESSAGE
-          : error.message || 'Error al guardar el grupo',
-      )
+      setModalApiError(error.message || 'Error al guardar el departamento')
     } finally {
       setIsSubmitting(false)
     }
@@ -150,9 +120,9 @@ export function GroupsSection() {
     <section className="groupsSection">
       <header className="groupsHeader">
         <div className="groupsHeaderContent">
-          <h1 className="groupsTitle">Grupos</h1>
+          <h1 className="groupsTitle">Departamentos</h1>
           <p className="groupsSubtitle">
-            Organiza a la plantilla por equipos para asignar paquetes y presupuestos.
+            Organiza la plantilla por departamentos para asignar paquetes y presupuestos.
           </p>
         </div>
 
@@ -163,7 +133,7 @@ export function GroupsSection() {
             onClick={handleOpenCreateModal}
             icon={<Icon name="plus" size={18} />}
           >
-            Nuevo grupo
+            Nuevo departamento
           </Button>
         </div>
       </header>
@@ -204,7 +174,7 @@ export function GroupsSection() {
       {!isLoading && departments.length > 0 && (
         <div className="groupsListHeader">
           <span className="groupsCountBadge">
-            {departments.length} {departments.length === 1 ? 'grupo' : 'grupos'}
+            {departments.length} {departments.length === 1 ? 'departamento' : 'departamentos'}
           </span>
         </div>
       )}
@@ -235,9 +205,9 @@ export function GroupsSection() {
           <div className="groupsEmptyIconWrapper">
             <Icon name="groups" size={32} />
           </div>
-          <h3 className="groupsEmptyTitle">No hay grupos registrados</h3>
+          <h3 className="groupsEmptyTitle">No hay departamentos registrados</h3>
           <p className="groupsEmptySubtitle">
-            Empieza creando el primer grupo para estructurar la plantilla.
+            Empieza creando el primer departamento para estructurar la plantilla.
           </p>
           <Button
             variant="secondary"
@@ -245,7 +215,7 @@ export function GroupsSection() {
             onClick={handleOpenCreateModal}
             icon={<Icon name="plus" size={16} />}
           >
-            Nuevo grupo
+            Nuevo departamento
           </Button>
         </div>
       )}

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { AdminLayout } from '../../components/templates/AdminLayout'
+import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { useAuth } from '../../context/AuthContext'
-import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal'
-import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal'
+import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal/EmployeeFormModal'
+import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal/DeactivateConfirmModal'
 import {
   createUser,
   deactivateUser,
@@ -125,11 +125,7 @@ export function EmployeesPage() {
       setEditingEmployee(null)
       setRefreshTrigger((prev) => prev + 1)
     } catch (error) {
-      setModalApiError(
-        error.status === 409
-          ? 'Ya existe un empleado con ese correo electrónico'
-          : error.message || 'Error al dar de alta al empleado',
-      )
+      setModalApiError(error.message || 'Error al dar de alta al empleado')
     } finally {
       setIsSubmitting(false)
     }
@@ -146,11 +142,7 @@ export function EmployeesPage() {
       setIsLoading(true)
       setRefreshTrigger((prev) => prev + 1)
     } catch (error) {
-      setModalApiError(
-        error.status === 409
-          ? 'Ya existe un empleado con ese correo electrónico'
-          : error.message || 'Error al actualizar el empleado',
-      )
+      setModalApiError(error.message || 'Error al actualizar el empleado')
     } finally {
       setIsSubmitting(false)
     }

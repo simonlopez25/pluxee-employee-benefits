@@ -6,7 +6,6 @@ export const ROLE_OPTIONS = [
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const MIN_TEMPORARY_PASSWORD_LENGTH = 10
 
-// Helper compartido: valida fullName y email (usado en create y edit)
 function validateNameAndEmail(fullName, email) {
   const trimmedFullName = fullName.trim()
   const trimmedEmail = email.trim().toLowerCase()
@@ -45,7 +44,7 @@ export const validateCreateForm = ({
     }
   }
   if (!departmentId) {
-    return { field: 'department', message: 'Debe seleccionar un grupo para el empleado' }
+    return { field: 'department', message: 'Debe seleccionar un departamento para el empleado' }
   }
 
   return null
@@ -61,10 +60,10 @@ export const validateEditForm = ({
   if (nameEmailError) return nameEmailError
 
   if (departmentRequired && !departmentId) {
-    return { field: 'department', message: 'Debe seleccionar un grupo para el empleado' }
+    return { field: 'department', message: 'Debe seleccionar un departamento para el empleado' }
   }
   if (!departmentRequired && departmentId) {
-    return { field: 'department', message: 'Un administrador no puede tener grupo asignado' }
+    return { field: 'department', message: 'Un administrador no puede tener departamento asignado' }
   }
 
   return null

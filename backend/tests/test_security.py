@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
@@ -29,14 +29,18 @@ def test_create_and_decode_access_token():
 
 
 def test_decode_expired_token():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": "1",
         "role": "ADMIN",
         "iat": int(now.timestamp()),
         "exp": int((now - timedelta(minutes=1)).timestamp()),
     }
-    token = jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+    token = jwt.encode(
+        payload,
+        settings.jwt_secret.get_secret_value(),
+        algorithm=settings.jwt_algorithm,
+    )
     with pytest.raises(AppError) as exc_info:
         _decode_token(token)
     assert exc_info.value.status_code == 401

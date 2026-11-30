@@ -1,5 +1,3 @@
-"""Endpoints de los paquetes de beneficios: /api/packages."""
-
 from __future__ import annotations
 
 from typing import Annotated
@@ -14,7 +12,6 @@ from app.services import package_service
 
 router = APIRouter(tags=["packages"])
 
-# Errores documentados en Swagger (cuerpo real de la respuesta)
 _ERROR_NOT_FOUND = {
     "description": "404 - Paquete, departamento o beneficio no encontrado",
     "content": {
@@ -48,10 +45,9 @@ PackageIdPath = Annotated[int, Path(description="Id del paquete")]
 def list_packages(
     department_id: Annotated[int | None, Query(description="Filtra por departamento")] = None,
     is_active: Annotated[bool | None, Query(description="Filtra por estado")] = None,
-    user=Depends(get_current_user),
+    _=Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> list[dict]:
-    """Devuelve la lista de paquetes con sus beneficios."""
+) -> list[PackageResponse]:
     return package_service.list_packages(db, department_id=department_id, is_active=is_active)
 
 
@@ -61,8 +57,7 @@ def list_packages(
     summary="Obtiene un paquete",
     responses={404: _ERROR_NOT_FOUND},
 )
-def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
-    """Devuelve un paquete por su id."""
+def get_package(package_id: PackageIdPath, _=Depends(get_current_user), db: Session = Depends(get_db)) -> PackageResponse:
     return package_service.get_package(db, package_id)
 
 
@@ -73,7 +68,6 @@ def get_package(package_id: PackageIdPath, user=Depends(get_current_user), db: S
     summary="Crea un paquete",
     responses={404: _ERROR_NOT_FOUND, 409: _ERROR_CONFLICT},
 )
-def create_package(payload: PackageCreate, admin=Depends(require_admin), db: Session = Depends(get_db)) -> dict:
-    """Crea un paquete mono o multibeneficio para un departamento (solo ADMIN)."""
+def create_package(payload: PackageCreate, admin=Depends(require_admin), db: Session = Depends(get_db)) -> PackageResponse:
     return package_service.create_package(db, payload)
 

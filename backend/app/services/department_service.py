@@ -1,12 +1,10 @@
-"""Lógica de negocio de departamentos."""
-
 from __future__ import annotations
 
 from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.errors import ConflictError, NotFoundError
+from app.core.constants import UserRole
+from app.core.errors import NotFoundError
 from app.models.department import Department
 from app.models.package import Package
 from app.models.user import User
@@ -16,6 +14,7 @@ from app.schemas.department import (
     DepartmentPackageSummary,
     DepartmentUpdate,
 )
+from app.services._persistence import ensure_name_is_available, save_or_conflict
 
 NAME_TAKEN_MESSAGE = "Ya existe un departamento con ese nombre."
 
@@ -23,7 +22,6 @@ NAME_TAKEN_MESSAGE = "Ya existe un departamento con ese nombre."
 def list_departments(
     db: Session, *, is_active: bool | None = None
 ) -> list[DepartmentListResponse]:
-    """Devuelve los departamentos ordenados por nombre, con empleados y paquetes activos."""
     statement = select(Department).order_by(Department.name)
     if is_active is not None:
         statement = statement.where(Department.is_active == is_active)
@@ -34,12 +32,11 @@ def list_departments(
 
     dept_ids = [dept.id for dept in departments]
 
-    # Empleados activos agrupados por departamento
     employee_counts_rows = db.execute(
         select(User.department_id, func.count(User.id))
         .where(
             User.department_id.in_(dept_ids),
-            User.role == "EMPLOYEE",
+            User.role == UserRole.EMPLOYEE.value,
             User.is_active.is_(True),
         )
         .group_by(User.department_id)
@@ -50,7 +47,6 @@ def list_departments(
         if dept_id is not None
     }
 
-    # Paquetes activos agrupados por departamento en Python
     active_package_rows = db.execute(
         select(Package.id, Package.name, Package.department_id)
         .where(
@@ -83,7 +79,6 @@ def list_departments(
 
 
 def get_department(db: Session, department_id: int) -> Department:
-    """Devuelve un departamento o lanza 404 si no existe."""
     department = db.get(Department, department_id)
     if department is None:
         raise NotFoundError("El departamento no existe.")
@@ -91,40 +86,23 @@ def get_department(db: Session, department_id: int) -> Department:
 
 
 def create_department(db: Session, data: DepartmentCreate) -> Department:
-    """Crea un departamento con nombre único."""
-    _ensure_name_is_available(db, data.name)
+    ensure_name_is_available(db, Department, data.name, message=NAME_TAKEN_MESSAGE)
     department = Department(name=data.name, currency=data.currency)
-    return _save(db, department)
+    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
 
 def update_department(
     db: Session, department_id: int, data: DepartmentUpdate
 ) -> Department:
-    """Edita el nombre y la divisa de un departamento."""
     department = get_department(db, department_id)
-    _ensure_name_is_available(db, data.name, ignored_id=department_id)
+    ensure_name_is_available(
+        db,
+        Department,
+        data.name,
+        message=NAME_TAKEN_MESSAGE,
+        exclude_id=department_id,
+    )
     department.name = data.name
     department.currency = data.currency
-    return _save(db, department)
+    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
-
-def _ensure_name_is_available(
-    db: Session, name: str, ignored_id: int | None = None
-) -> None:
-    """Lanza 409 si otro departamento ya usa ese nombre, sin distinguir mayúsculas."""
-    statement = select(Department.id).where(func.lower(Department.name) == name.lower())
-    existing_id = db.scalars(statement).first()
-    if existing_id is not None and existing_id != ignored_id:
-        raise ConflictError(NAME_TAKEN_MESSAGE)
-
-
-def _save(db: Session, department: Department) -> Department:
-    """Guarda el departamento; la restricción única de la BD es la última defensa."""
-    try:
-        db.add(department)
-        db.commit()
-    except IntegrityError as error:
-        db.rollback()
-        raise ConflictError(NAME_TAKEN_MESSAGE) from error
-    db.refresh(department)
-    return department

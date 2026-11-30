@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.constants import UserRole
 from app.core.errors import AppError, ConflictError, NotFoundError
 from app.core.security import hash_password, verify_password
 from app.models.department import Department
@@ -13,13 +14,25 @@ from app.models.user import User
 from app.schemas.auth import UserPublic
 from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest
 
+INVALID_CURRENT_PASSWORD = "La contraseña actual no es correcta"
+EMAIL_ALREADY_EXISTS = "Ya existe un usuario con ese correo electrónico"
+DEPARTMENT_NOT_FOUND = "El departamento no existe"
+DEPARTMENT_NOT_FOUND_OR_INACTIVE = "El departamento no existe o está inactivo"
+EMPLOYEE_INACTIVE = "No se puede editar un empleado desactivado"
+SELF_DEACTIVATION = "No puedes desactivarte a ti mismo"
+ALREADY_DEACTIVATED = "El empleado ya está desactivado"
+EMPLOYEE_NOT_FOUND = "El empleado no existe"
+SELF_ROLE_DOWNGRADE = "Un administrador no puede degradar su propio rol"
+ADMIN_DEPARTMENT_NOT_ALLOWED = "Un administrador no puede tener un departamento asignado"
+DEPARTMENT_REQUIRED = "Un empleado debe tener un departamento asignado"
+
 
 def change_password(
     db: Session, user: User, data: ChangePasswordRequest
 ) -> UserPublic:
     if not verify_password(data.current_password, user.password_hash):
         raise AppError(
-            "La contraseña actual no es correcta",
+            INVALID_CURRENT_PASSWORD,
             status_code=400,
             code="invalid_current_password",
         )
@@ -32,22 +45,21 @@ def change_password(
 
 
 def create_employee(db: Session, payload: UserCreate) -> UserPublic:
-    """Da de alta a un empleado: grupo obligatorio, contraseña temporal y cambio forzado."""
     if (
         db.scalar(select(User.id).where(User.email == payload.email)) is not None
     ):
-        raise ConflictError("Ya existe un usuario con ese correo electrónico")
+        raise ConflictError(EMAIL_ALREADY_EXISTS)
 
     department = db.get(Department, payload.department_id)
     if department is None or not department.is_active:
-        raise NotFoundError("El departamento no existe o está inactivo")
+        raise NotFoundError(DEPARTMENT_NOT_FOUND_OR_INACTIVE)
 
     user = User(
         email=payload.email,
         full_name=payload.full_name.strip(),
         password_hash=hash_password(payload.temporary_password),
         department_id=payload.department_id,
-        role="EMPLOYEE",
+        role=UserRole.EMPLOYEE.value,
         is_active=True,
         must_change_password=True,
     )
@@ -57,7 +69,7 @@ def create_employee(db: Session, payload: UserCreate) -> UserPublic:
     except IntegrityError as exc:
         db.rollback()
         raise ConflictError(
-            "Ya existe un usuario con ese correo electrónico"
+            EMAIL_ALREADY_EXISTS
         ) from exc
     db.refresh(user)
     return UserPublic.model_validate(user)
@@ -69,12 +81,11 @@ def update_employee(
     current_user: User,
     payload: UserUpdateRequest,
 ) -> UserPublic:
-    """Edita parcialmente un empleado (solo administrador)."""
     user = _get_user_or_404(db, user_id)
 
     if not user.is_active:
         raise AppError(
-            "No se puede editar un empleado dado de baja",
+            EMPLOYEE_INACTIVE,
             status_code=400,
             code="employee_inactive",
         )
@@ -105,32 +116,30 @@ def deactivate_employee(
     user_id: int,
     current_user: User,
 ) -> UserPublic:
-    """Da de baja lógica a un empleado (solo administrador)."""
     user = _get_user_or_404(db, user_id)
 
     if current_user.id == user_id:
         raise AppError(
-            "No puedes darte de baja a ti mismo",
+            SELF_DEACTIVATION,
             status_code=400,
             code="self_deactivation",
         )
 
     if not user.is_active:
         raise AppError(
-            "El empleado ya está dado de baja",
+            ALREADY_DEACTIVATED,
             status_code=400,
             code="already_deactivated",
         )
 
     user.is_active = False
-    user.deactivated_at = datetime.now(timezone.utc)
+    user.deactivated_at = datetime.now(UTC)
     db.commit()
     db.refresh(user)
     return UserPublic.model_validate(user)
 
 
 def list_users(db: Session) -> list[UserPublic]:
-    """Lista todos los usuarios (administradores y empleados) ordenados por identificador."""
     statement = select(User).order_by(User.id)
     users = list(db.scalars(statement).all())
     return [UserPublic.model_validate(user) for user in users]
@@ -139,16 +148,16 @@ def list_users(db: Session) -> list[UserPublic]:
 def _get_user_or_404(db: Session, user_id: int) -> User:
     user = db.get(User, user_id)
     if user is None:
-        raise NotFoundError("El empleado no existe")
+        raise NotFoundError(EMPLOYEE_NOT_FOUND)
     return user
 
 
 def _validate_role_change(
     current_user: User, user_id: int, new_role: str
 ) -> None:
-    if current_user.id == user_id and new_role != "ADMIN":
+    if current_user.id == user_id and new_role != UserRole.ADMIN.value:
         raise AppError(
-            "Un administrador no puede rebajar su propio rol",
+            SELF_ROLE_DOWNGRADE,
             status_code=400,
             code="self_role_downgrade",
         )
@@ -157,13 +166,12 @@ def _validate_role_change(
 def _validate_and_normalize_role_department(
     update_data: dict, user: User
 ) -> dict:
-    """Valida y normaliza la combinación final rol/departamento."""
     final_role = update_data.get("role", user.role)
 
-    if final_role == "ADMIN":
+    if final_role == UserRole.ADMIN.value:
         if "department_id" in update_data and update_data["department_id"] is not None:
             raise AppError(
-                "Un administrador no puede tener un departamento asignado",
+                ADMIN_DEPARTMENT_NOT_ALLOWED,
                 status_code=400,
                 code="admin_department_not_allowed",
             )
@@ -172,7 +180,7 @@ def _validate_and_normalize_role_department(
 
     if update_data.get("department_id", user.department_id) is None:
         raise AppError(
-            "Un empleado debe tener un departamento asignado",
+            DEPARTMENT_REQUIRED,
             status_code=400,
             code="department_required",
         )
@@ -187,10 +195,10 @@ def _ensure_email_is_available(
         User.id != exclude_id,
     )
     if db.scalar(statement) is not None:
-        raise ConflictError("Ya existe un usuario con ese correo electrónico")
+        raise ConflictError(EMAIL_ALREADY_EXISTS)
 
 
 def _ensure_department_exists(db: Session, department_id: int) -> None:
     department = db.get(Department, department_id)
     if department is None:
-        raise NotFoundError("El departamento no existe")
+        raise NotFoundError(DEPARTMENT_NOT_FOUND)
