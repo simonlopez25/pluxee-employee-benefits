@@ -1,24 +1,4 @@
-"""packages ligado a un departamento; se elimina department_assignments
-
-Derivado del feedback del cliente:
-
-- Un paquete va dirigido a UN grupo de empleados (departamento) y un
-  grupo puede tener varios paquetes: `packages.department_id NOT NULL`.
-- `department_assignments` resultaba redundante con `packages`, así que
-  desaparece. El presupuesto se deriva: department_id →
-  department_budgets(department_id) → global_budgets(period).
-- `employee_assignments` pasa a apuntar directamente al paquete
-  (UNIQUE (package_id, user_id): como mucho una asignación por paquete
-  y empleado).
-
-Migración de datos: los paquetes asignados a más de un departamento se
-duplican (una copia por departamento extra, con sufijo " (departamento)")
-y las asignaciones/gastos de esos departamentos se re-apuntan a la copia.
-
-Revision ID: 5f2c8a91e4d7
-Revises: 4957b7117a5c
-Create Date: 2026-11-20 10:15:00.000000
-"""
+"""packages.department_id NOT NULL; elimina department_assignments."""
 from collections.abc import Sequence
 
 from alembic import op

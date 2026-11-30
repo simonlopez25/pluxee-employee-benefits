@@ -1,11 +1,4 @@
-"""initial schema
-
-Revision ID: 4957b7117a5c
-Revises:
-Create Date: 2026-11-18 13:50:24.909264
-
-Baseline con el DDL del DER aprobado (14 tablas).
-"""
+"""Baseline con el DDL del DER aprobado (14 tablas)."""
 from collections.abc import Sequence
 
 from alembic import op

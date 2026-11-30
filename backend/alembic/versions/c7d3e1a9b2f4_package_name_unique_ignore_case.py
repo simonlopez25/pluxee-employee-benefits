@@ -1,14 +1,4 @@
-"""package name unique per department ignoring case
-
-La regla del servicio compara nombres sin distinguir mayúsculas
-(«Comida» = «comida»), pero el UNIQUE anterior sí las distinguía.
-Se sustituye por un índice único sobre (department_id, lower(name))
-para que la base de datos aplique la misma regla que el servicio.
-
-Revision ID: c7d3e1a9b2f4
-Revises: b4a7f2c9d1e5
-Create Date: 2026-11-24 12:30:00.000000
-"""
+"""Índice único de nombre de paquete por departamento ignorando mayúsculas."""
 from collections.abc import Sequence
 
 import sqlalchemy as sa

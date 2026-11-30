@@ -1,13 +1,4 @@
-"""budget references by benefit
-
-Añade la tabla benefit_budget_references (referencias informativas por
-beneficio sobre un presupuesto departamental) y la columna updated_at
-en global_budgets.
-
-Revision ID: b4a7f2c9d1e5
-Revises: 929f9e4a2a20
-Create Date: 2026-11-20 13:00:00.000000
-"""
+"""Tabla benefit_budget_references y columna updated_at en global_budgets."""
 from collections.abc import Sequence
 
 from alembic import op

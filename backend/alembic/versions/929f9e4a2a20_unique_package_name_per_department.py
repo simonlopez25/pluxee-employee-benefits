@@ -1,10 +1,4 @@
-"""unique package name per department
-
-Revision ID: 929f9e4a2a20
-Revises: 5f2c8a91e4d7
-Create Date: 2026-11-20 12:45:02.687503
-
-"""
+"""Restricción única de nombre de paquete por departamento."""
 from collections.abc import Sequence
 
 from alembic import op
