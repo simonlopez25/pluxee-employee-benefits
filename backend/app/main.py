@@ -19,7 +19,6 @@ def create_app() -> FastAPI:
         title="Pluxee Employee Benefits API",
         version=settings.app_version,
         docs_url="/docs" if settings.docs_enabled else None,
-        description="API del catálogo de beneficios para empleados (HU-09).",
         openapi_tags=[
             {
                 "name": "balance",
