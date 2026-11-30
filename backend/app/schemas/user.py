@@ -16,7 +16,7 @@ class ChangePasswordRequest(BaseModel):
     confirm_password: str = Field(min_length=1, max_length=128)
 
     @model_validator(mode="after")
-    def _validate(self) -> "ChangePasswordRequest":
+    def _validate(self) -> ChangePasswordRequest:
         if self.new_password != self.confirm_password:
             raise ValueError("La nueva contraseña y la confirmación no coinciden")
         if self.new_password == self.current_password:

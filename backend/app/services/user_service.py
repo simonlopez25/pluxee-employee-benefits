@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -133,7 +133,7 @@ def deactivate_employee(
         )
 
     user.is_active = False
-    user.deactivated_at = datetime.now(timezone.utc)
+    user.deactivated_at = datetime.now(UTC)
     db.commit()
     db.refresh(user)
     return UserPublic.model_validate(user)

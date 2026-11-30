@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
@@ -29,7 +29,7 @@ def test_create_and_decode_access_token():
 
 
 def test_decode_expired_token():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": "1",
         "role": "ADMIN",

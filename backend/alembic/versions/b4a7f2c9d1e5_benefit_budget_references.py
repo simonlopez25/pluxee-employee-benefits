@@ -8,16 +8,15 @@ Revision ID: b4a7f2c9d1e5
 Revises: 929f9e4a2a20
 Create Date: 2026-11-20 13:00:00.000000
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 from alembic import op
 
-
 # revision identifiers, used by Alembic.
 revision: str = 'b4a7f2c9d1e5'
-down_revision: Union[str, Sequence[str], None] = '929f9e4a2a20'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = '929f9e4a2a20'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:

@@ -3,6 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from pydantic import BaseModel, Field, computed_field, field_validator
+
 NAME_MAX_LENGTH = 100
 
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from sqlalchemy import delete, func, select
@@ -27,7 +27,7 @@ def upsert_global_budget(
         row = GlobalBudget(
             period=period,
             amount=total_amount,
-            updated_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(UTC),
         )
         db.add(row)
         db.commit()
@@ -47,7 +47,7 @@ def upsert_global_budget(
             f"Importe mínimo válido: {allocated}."
         )
     row.amount = total_amount
-    row.updated_at = datetime.now(timezone.utc)
+    row.updated_at = datetime.now(UTC)
     db.commit()
     db.refresh(row)
     return row
