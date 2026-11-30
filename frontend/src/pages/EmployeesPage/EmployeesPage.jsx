@@ -1,32 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { useAuth } from '../../context/AuthContext'
 import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal/EmployeeFormModal'
 import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal/DeactivateConfirmModal'
-import {
-  createUser,
-  deactivateUser,
-  getUsers,
-  updateUser,
-} from '../../services/userService'
-import { getDepartments } from '../../services/departmentService'
+import { createUser, deactivateUser, updateUser } from '../../services/userService'
+import { useAutoDismiss } from '../../hooks/useAutoDismiss'
+import { useEmployees } from '../../hooks/useEmployees'
 import { EmployeesHeader } from './EmployeesHeader'
 import { EmployeesAlerts } from './EmployeesAlerts'
 import { EmployeesListHeader } from './EmployeesListHeader'
 import { EmployeeTable } from './EmployeeTable'
 import { EmployeeCardSkeleton } from './EmployeeCardSkeleton'
 import { EmployeesEmptyState } from './EmployeesEmptyState'
-import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import './EmployeesPage.css'
 
 export function EmployeesPage() {
   const { user: currentUser } = useAuth()
-  const [employees, setEmployees] = useState([])
-  const [departments, setDepartments] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState(null)
+  const { employees, departments, isLoading, errorMessage, setErrorMessage, refetch } =
+    useEmployees()
   const [successMessage, setSuccessMessage] = useState(null)
-  const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [modalMode, setModalMode] = useState('edit')
@@ -37,39 +29,6 @@ export function EmployeesPage() {
   const [isDeactivateModalOpen, setIsDeactivateModalOpen] = useState(false)
   const [employeeToDeactivate, setEmployeeToDeactivate] = useState(null)
   const [isDeactivating, setIsDeactivating] = useState(false)
-
-  useEffect(() => {
-    let isCancelled = false
-    const loadEmployees = async () => {
-      try {
-        const [usersData, departmentsData] = await Promise.all([
-          getUsers(),
-          getDepartments(),
-        ])
-        if (!isCancelled) {
-          setEmployees(usersData)
-          setDepartments(departmentsData)
-          setErrorMessage(null)
-        }
-      } catch (error) {
-        if (!isCancelled) {
-          setErrorMessage(
-            error.message || 'Error al cargar la plantilla de empleados',
-          )
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadEmployees()
-
-    return () => {
-      isCancelled = true
-    }
-  }, [refreshTrigger])
 
   useAutoDismiss(successMessage, setSuccessMessage)
 
@@ -117,7 +76,7 @@ export function EmployeesPage() {
       )
       setIsModalOpen(false)
       setEditingEmployee(null)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
       setModalApiError(error.message || 'Error al dar de alta al empleado')
     } finally {
@@ -133,8 +92,7 @@ export function EmployeesPage() {
       setSuccessMessage('Empleado actualizado correctamente')
       setIsModalOpen(false)
       setEditingEmployee(null)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
       setModalApiError(error.message || 'Error al actualizar el empleado')
     } finally {
@@ -152,8 +110,7 @@ export function EmployeesPage() {
       setSuccessMessage('Empleado dado de baja correctamente')
       setIsDeactivateModalOpen(false)
       setEmployeeToDeactivate(null)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
       setErrorMessage(error.message || 'Error al dar de baja al empleado')
     } finally {
@@ -162,8 +119,7 @@ export function EmployeesPage() {
   }
 
   const handleRetry = () => {
-    setIsLoading(true)
-    setRefreshTrigger((prev) => prev + 1)
+    refetch()
   }
 
   const handleDismissSuccess = () => setSuccessMessage(null)
