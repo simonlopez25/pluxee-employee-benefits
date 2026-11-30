@@ -17,38 +17,16 @@ from app.schemas.budget import (
     MonthlyBudgetOverview,
 )
 from app.services import budget_service
+from app.routes._responses import error_conflict, error_not_found, error_validation
 
 router = APIRouter(tags=["budgets"])
 
-_ERROR_CONFLICT = {
-    "description": "409 - Conflicto de presupuesto (techo/suelo/global no creado)",
-    "content": {
-        "application/json": {
-            "example": {
-                "error": {
-                    "code": "conflict",
-                    "message": "No se puede reducir el presupuesto global a 5000.00: ya se repartieron 8000.00 entre los departamentos de 2026-11-01. Importe mínimo válido: 8000.00.",
-                }
-            }
-        }
-    },
-}
-_ERROR_NOT_FOUND = {
-    "description": "404 - Recurso no encontrado",
-    "content": {
-        "application/json": {
-            "example": {"error": {"code": "not_found", "message": "Departamento 42 no encontrado"}}
-        }
-    },
-}
-_ERROR_VALIDATION = {
-    "description": "422 - Datos no válidos",
-    "content": {
-        "application/json": {
-            "example": {"detail": [{"msg": "Value error, amount no puede ser negativo"}]}
-        }
-    },
-}
+_ERROR_CONFLICT = error_conflict(
+    "409 - Conflicto de presupuesto (techo/suelo/global no creado)",
+    "No se puede reducir el presupuesto global a 5000.00: ya se repartieron 8000.00 entre los departamentos de 2026-11-01. Importe mínimo válido: 8000.00.",
+)
+_ERROR_NOT_FOUND = error_not_found("404 - Recurso no encontrado", "Departamento 42 no encontrado")
+_ERROR_VALIDATION = error_validation(message="Value error, amount no puede ser negativo")
 
 PeriodQuery = Annotated[
     date | None,
