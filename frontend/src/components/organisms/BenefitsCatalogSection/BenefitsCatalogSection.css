@@ -22,14 +22,14 @@
   margin: 0 0 6px 0;
   font-size: var(--fs-4xl);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
   letter-spacing: -0.02em;
 }
 
 .catalogSubtitle {
   margin: 0;
   font-size: var(--fs-lg);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   line-height: 1.4;
 }
 
@@ -52,15 +52,15 @@
 }
 
 .catalogAlertSuccess {
-  background-color: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background-color: var(--colorSuccessBg);
+  border: 1px solid var(--colorSuccessBorder);
+  color: var(--colorSuccessText);
 }
 
 .catalogAlertError {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background-color: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
 }
 
 .catalogAlertIcon {
@@ -103,7 +103,7 @@
   margin: 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
 }
 
 .catalogFiltersWrapper {
@@ -130,8 +130,8 @@
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
-  background-color: #ffffff;
-  border: 2px dashed #e5e7eb;
+  background-color: var(--colorWhite);
+  border: 2px dashed var(--colorBorder);
   border-radius: 16px;
   text-align: center;
   margin-bottom: 32px;
@@ -141,8 +141,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background-color: #f4f5f8;
-  color: #6b7280;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,13 +153,13 @@
   margin: 0 0 6px 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .catalogEmptySubtitle {
   margin: 0 0 20px 0;
   font-size: var(--fs-base);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   max-width: 380px;
   line-height: 1.45;
 }
@@ -172,8 +172,8 @@
 }
 
 .catalogCardSkeleton {
-  background-color: #ffffff;
-  border: 1px solid #edf0f5;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
   border-radius: 16px;
   padding: 20px;
   min-height: 190px;
@@ -192,7 +192,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 
@@ -200,7 +200,7 @@
   width: 50px;
   height: 20px;
   border-radius: 9999px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 
@@ -208,7 +208,7 @@
   width: 60%;
   height: 18px;
   border-radius: 6px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 
@@ -216,7 +216,7 @@
   width: 85%;
   height: 14px;
   border-radius: 6px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 
@@ -225,7 +225,7 @@
   width: 100%;
   height: 32px;
   border-radius: 8px;
-  background-color: #f8f9fa;
+  background-color: var(--colorBg);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }
 

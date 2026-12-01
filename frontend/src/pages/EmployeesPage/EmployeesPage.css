@@ -29,14 +29,14 @@
   margin: 0;
   font-size: var(--fs-3xl);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
   letter-spacing: -0.01em;
 }
 
 .employeesSubtitle {
   margin: 0;
   font-size: var(--fs-base);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   line-height: 1.5;
 }
 
@@ -53,15 +53,15 @@
 }
 
 .employeesAlertSuccess {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background-color: var(--colorSuccessBg);
+  color: var(--colorSuccessText);
+  border: 1px solid var(--colorSuccessBorder);
 }
 
 .employeesAlertError {
-  background-color: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background-color: var(--colorDangerBg);
+  color: var(--colorDangerText);
+  border: 1px solid var(--colorDangerBorder);
 }
 
 .employeesAlertIcon {
@@ -107,8 +107,8 @@
   align-items: center;
   gap: 8px;
   padding: 4px 12px;
-  background-color: #221c46;
-  color: #ffffff;
+  background-color: var(--colorIndigo);
+  color: var(--colorWhite);
   border-radius: 9999px;
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
@@ -118,12 +118,12 @@
 .employeesCountNumber {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: #ffdc37;
+  color: var(--colorYellow);
 }
 
 .employeesCountLabel {
   font-size: var(--fs-md);
-  color: #e5e7eb;
+  color: var(--colorBorder);
 }
 
 .employeesLoadingGrid {
@@ -136,15 +136,15 @@
   width: 100%;
   max-width: 320px;
   padding: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--colorBorder);
   border-radius: 10px;
-  background-color: #f9fafb;
+  background-color: var(--colorSurfaceMuted);
 }
 
 .employeesSkeletonRow {
   height: 14px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--colorBorder) 25%, var(--colorSurfaceMuted) 50%, var(--colorBorder) 75%);
   background-size: 200% 100%;
   animation: employeesShimmer 1.4s infinite;
 }
@@ -160,7 +160,7 @@
 
 .employeesTableWrapper {
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--colorBorder);
   border-radius: 10px;
 }
 
@@ -172,15 +172,15 @@
 
 .employeesTableCell {
   padding: 12px 14px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--colorBorder);
   text-align: left;
   vertical-align: middle;
 }
 
 .employeesTable th {
-  background-color: #f9fafb;
+  background-color: var(--colorSurfaceMuted);
   font-weight: var(--fw-bold);
-  color: #374151;
+  color: var(--colorTextBody);
   text-transform: uppercase;
   font-size: var(--fs-xs);
   letter-spacing: 0.05em;
@@ -191,7 +191,7 @@
 }
 
 .employeesTableRow:hover {
-  background-color: #f9fafb;
+  background-color: var(--colorSurfaceMuted);
 }
 
 .employeesTableRow:last-child td {
@@ -200,11 +200,11 @@
 
 .employeesTableName {
   font-weight: var(--fw-semibold);
-  color: #111827;
+  color: var(--colorTextDark);
 }
 
 .employeesTableNone {
-  color: #9ca3af;
+  color: var(--colorTextMuted);
 }
 
 .employeesActionsGroup {
@@ -215,13 +215,13 @@
 
 .employeesActionsNote {
   font-size: var(--fs-sm);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   font-weight: var(--fw-medium);
 }
 
 .employeesActionsNone {
   font-size: var(--fs-sm);
-  color: #9ca3af;
+  color: var(--colorTextMuted);
 }
 
 .employeesEmptyState {
@@ -232,7 +232,7 @@
   gap: 12px;
   padding: 48px 24px;
   text-align: center;
-  color: #6b7280;
+  color: var(--colorTextSecondary);
 }
 
 .employeesEmptyIconWrapper {
@@ -242,15 +242,15 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background-color: #f3f4f6;
-  color: #9ca3af;
+  background-color: var(--colorSurfaceMuted);
+  color: var(--colorTextMuted);
 }
 
 .employeesEmptyTitle {
   margin: 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  color: #374151;
+  color: var(--colorTextBody);
 }
 
 .employeesEmptySubtitle {

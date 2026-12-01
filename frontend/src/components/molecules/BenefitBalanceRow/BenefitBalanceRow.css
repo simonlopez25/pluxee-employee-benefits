@@ -3,7 +3,7 @@
   align-items: flex-start;
   gap: 24px;
   padding: 24px 0;
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
 }
 
 .benefit-balance-row:last-child {
@@ -22,8 +22,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: #f4f5f8;
-  color: #221c46;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorIndigo);
   flex-shrink: 0;
 }
 
@@ -50,12 +50,12 @@
 .benefit-balance-row__name {
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .benefit-balance-row__desc {
   font-size: var(--fs-base);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
 }
 
 .benefit-balance-row__amounts {
@@ -66,7 +66,7 @@
 .benefit-balance-row__available {
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .benefit-balance-row__progress {

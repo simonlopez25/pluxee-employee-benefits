@@ -13,25 +13,25 @@
 }
 
 .badgeDefault {
-  background-color: #f1f3f7;
-  color: #4b5563;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextBody);
 }
 
 .badgeBasic {
-  background-color: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
+  background-color: var(--colorWarningBg);
+  color: var(--colorWarningText);
+  border: 1px solid var(--colorWarningBorder);
 }
 
 .badgeActive {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background-color: var(--colorSuccessBg);
+  color: var(--colorSuccessText);
+  border: 1px solid var(--colorSuccessBorder);
 }
 
 .badgeInactive {
-  background-color: #f3f4f6;
-  color: #6b7280;
-  border: 1px solid #e5e7eb;
+  background-color: var(--colorSurfaceMuted);
+  color: var(--colorTextSecondary);
+  border: 1px solid var(--colorBorder);
 }
 

@@ -21,7 +21,7 @@
 }
 
 .progressSvgBg {
-  fill: #eef0f4;
+  fill: var(--colorBorderSubtle);
 }
 
 .progressSvgFill {
@@ -29,15 +29,15 @@
 }
 
 .progressSvgFill.progressNormal {
-  fill: #221c46;
+  fill: var(--colorIndigo);
 }
 
 .progressSvgFill.progressWarning {
-  fill: #f59e0b;
+  fill: var(--colorWarning);
 }
 
 .progressSvgFill.progressDanger {
-  fill: #dc2626;
+  fill: var(--colorDanger);
 }
 
 .progressLabel {
@@ -49,15 +49,15 @@
 }
 
 .progressLabel.progressNormal {
-  color: #4b5563;
+  color: var(--colorTextBody);
 }
 
 .progressLabel.progressWarning {
-  color: #d97706;
+  color: var(--colorWarningText);
 }
 
 .progressLabel.progressDanger {
-  color: #dc2626;
+  color: var(--colorDanger);
 }
 
 .progressSvgBgInverted {
@@ -65,11 +65,11 @@
 }
 
 .progressSvgFillInverted {
-  fill: #00eb5e;
+  fill: var(--colorGreen);
   transition: width 0.3s ease;
 }
 
 .progressLabelInverted {
-  color: #00eb5e;
+  color: var(--colorGreen);
   font-weight: var(--fw-semibold);
 }

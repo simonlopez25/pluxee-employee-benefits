@@ -12,7 +12,7 @@
 }
 
 .deptModalContainer {
-  background-color: #ffffff;
+  background-color: var(--colorWhite);
   border-radius: 20px;
   width: 100%;
   max-width: 540px;
@@ -30,7 +30,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 24px 24px 16px;
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
 }
 
 .deptModalHeaderInfo {
@@ -41,13 +41,13 @@
   margin: 0 0 4px 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
 }
 
 .deptModalSubtitle {
   margin: 0;
   font-size: var(--fs-md);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   line-height: 1.4;
 }
 
@@ -59,15 +59,15 @@
   height: 32px;
   border-radius: 8px;
   border: none;
-  background-color: #f4f5f8;
-  color: #6b7280;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .deptModalCloseButton:hover {
-  background-color: #e5e7eb;
-  color: #1e1b3a;
+  background-color: var(--colorBorder);
+  color: var(--colorIndigoDeep);
 }
 
 .deptModalForm {
@@ -90,9 +90,9 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background-color: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
   font-size: var(--fs-md);
 }
 
@@ -105,11 +105,11 @@
 .deptModalLabel {
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .deptModalRequired {
-  color: #dc2626;
+  color: var(--colorDanger);
 }
 
 .deptModalInput {
@@ -117,9 +117,9 @@
   box-sizing: border-box;
   font-family: inherit;
   font-size: var(--fs-lg);
-  color: #1e1b3a;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  color: var(--colorIndigoDeep);
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderStrong);
   border-radius: 10px;
   padding: 10px 14px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -127,37 +127,37 @@
 }
 
 .deptModalInput:focus {
-  border-color: #221c46;
+  border-color: var(--colorIndigo);
   box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
 }
 
 .deptModalInputError {
-  border-color: #dc2626;
+  border-color: var(--colorDanger);
 }
 
 .deptModalInputError:focus {
-  border-color: #dc2626;
+  border-color: var(--colorDanger);
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
 .deptModalErrorMessage {
   font-size: var(--fs-sm);
-  color: #dc2626;
+  color: var(--colorDanger);
   font-weight: var(--fw-medium);
 }
 
 .deptModalHint {
   font-size: var(--fs-sm);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
 }
 
 .deptModalHint strong {
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .deptModalSectionDivider {
   height: 1px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   margin: 4px 0;
 }
 
@@ -171,7 +171,7 @@
   margin: 0;
   font-size: var(--fs-base);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
 }
 
 .deptModalNoticeBanner {
@@ -180,9 +180,9 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e40af;
+  background-color: var(--colorInfoBg);
+  border: 1px solid var(--colorInfoBorder);
+  color: var(--colorInfo);
 }
 
 .deptModalNoticeIcon {
@@ -217,7 +217,7 @@
 .deptReferenceLabel {
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: #4b5563;
+  color: var(--colorTextBody);
 }
 
 .deptReferenceInput {
@@ -225,9 +225,9 @@
   box-sizing: border-box;
   font-family: inherit;
   font-size: var(--fs-md);
-  color: #1e1b3a;
-  background-color: #fcfdfe;
-  border: 1px solid #d1d5db;
+  color: var(--colorIndigoDeep);
+  background-color: var(--colorSurfaceBare);
+  border: 1px solid var(--colorBorderStrong);
   border-radius: 8px;
   padding: 8px 10px;
   outline: none;
@@ -235,7 +235,7 @@
 }
 
 .deptReferenceInput:focus {
-  border-color: #221c46;
+  border-color: var(--colorIndigo);
   box-shadow: 0 0 0 2px rgba(34, 28, 70, 0.08);
 }
 
@@ -245,8 +245,8 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background-color: #fcfdfe;
-  border-top: 1px solid #f1f3f7;
+  background-color: var(--colorSurfaceBare);
+  border-top: 1px solid var(--colorSurfaceSoft);
 }
 
 @keyframes deptModalFadeIn {

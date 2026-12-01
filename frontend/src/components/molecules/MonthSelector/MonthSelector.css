@@ -7,8 +7,8 @@
 .monthSelectorControls {
   display: inline-flex;
   align-items: center;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorder);
   border-radius: 12px;
   padding: 4px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -22,15 +22,15 @@
   height: 32px;
   border: none;
   background-color: transparent;
-  color: #4b5563;
+  color: var(--colorTextBody);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .monthNavButton:hover {
-  background-color: #f3f4f6;
-  color: #1e1b3a;
+  background-color: var(--colorSurfaceMuted);
+  color: var(--colorIndigoDeep);
 }
 
 .monthDisplay {
@@ -43,13 +43,13 @@
 }
 
 .monthCalendarIcon {
-  color: #221c46;
+  color: var(--colorIndigo);
 }
 
 .monthLabel {
   font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
   white-space: nowrap;
 }
 

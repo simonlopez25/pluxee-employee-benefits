@@ -1,7 +1,7 @@
 .sidebarContainer {
   width: 256px;
-  background-color: #221c46;
-  color: #ffffff;
+  background-color: var(--colorIndigo);
+  color: var(--colorWhite);
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
@@ -25,8 +25,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #00eb5e;
-  color: #111827;
+  background-color: var(--colorGreen);
+  color: var(--colorTextDark);
   font-weight: var(--fw-extrabold);
   font-size: var(--fs-xl);
   display: flex;
@@ -44,24 +44,24 @@
 
 .sidebarBrandBold {
   font-weight: var(--fw-extrabold);
-  color: #ffffff;
+  color: var(--colorWhite);
 }
 
 .sidebarBrandDot {
   font-weight: var(--fw-extrabold);
-  color: #00eb5e;
+  color: var(--colorGreen);
 }
 
 .sidebarBrandRegular {
   font-weight: var(--fw-semibold);
-  color: #ffffff;
+  color: var(--colorWhite);
 }
 
 .sidebarSectionLabel {
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
-  color: #7b759e;
+  color: var(--colorSidebarLabel);
   padding: 0 12px;
   margin-bottom: 12px;
 }
@@ -91,22 +91,22 @@
 }
 
 .sidebarNavItem {
-  color: #b3aed0;
+  color: var(--colorSidebarNavItem);
 }
 
 .sidebarNavItem:hover {
   background-color: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: var(--colorWhite);
 }
 
 .sidebarNavItemActive {
-  background-color: #00eb5e;
-  color: #111827;
+  background-color: var(--colorGreen);
+  color: var(--colorTextDark);
   font-weight: var(--fw-bold);
 }
 
 .sidebarNavItemActive .sidebarNavIcon {
-  color: #111827;
+  color: var(--colorTextDark);
 }
 
 .sidebarNavIcon {
@@ -137,7 +137,7 @@
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: transparent;
-  color: #d1cde3;
+  color: var(--colorSidebarSwitch);
   font-size: var(--fs-md);
   font-weight: var(--fw-medium);
   cursor: pointer;
@@ -147,7 +147,7 @@
 
 .sidebarSwitchButton:hover {
   background-color: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: var(--colorWhite);
   border-color: rgba(255, 255, 255, 0.25);
 }
 
@@ -157,15 +157,15 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 14px;
-  background-color: #2b2454;
+  background-color: var(--colorIndigoDeep);
 }
 
 .sidebarUserAvatar {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background-color: #1a153a;
-  color: #ffffff;
+  background-color: var(--colorIndigoDeep);
+  color: var(--colorWhite);
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
   display: flex;
@@ -183,7 +183,7 @@
 .sidebarUserName {
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: #ffffff;
+  color: var(--colorWhite);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -191,7 +191,7 @@
 
 .sidebarUserRole {
   font-size: var(--fs-xs);
-  color: #8f8aa9;
+  color: var(--colorSidebarRole);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

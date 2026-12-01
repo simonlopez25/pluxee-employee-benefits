@@ -1,6 +1,6 @@
 .deptTableCard {
-  background-color: #ffffff;
-  border: 1px solid #eef0f4;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
   border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   overflow: hidden;
@@ -12,21 +12,21 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
 }
 
 .deptTableTitle {
   margin: 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: #221c46;
+  color: var(--colorIndigo);
 }
 
 .deptTableCountBadge {
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: #6b7280;
-  background-color: #f4f5f8;
+  color: var(--colorTextSecondary);
+  background-color: var(--colorSurfaceSoft);
   padding: 4px 10px;
   border-radius: 9999px;
 }
@@ -46,10 +46,10 @@
   padding: 14px 24px;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   text-transform: capitalize;
-  background-color: #fafbfc;
-  border-bottom: 1px solid #edf0f5;
+  background-color: var(--colorSurfaceBare);
+  border-bottom: 1px solid var(--colorBorderSubtle);
   white-space: nowrap;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .deptTr {
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
   transition: background-color 0.15s ease;
 }
 
@@ -72,13 +72,13 @@
 }
 
 .deptTr:hover {
-  background-color: #fbfcfe;
+  background-color: var(--colorSurfaceBare);
 }
 
 .deptTd {
   padding: 18px 24px;
   font-size: var(--fs-base);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
   vertical-align: middle;
 }
 
@@ -95,7 +95,7 @@
 .deptGroupName {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .deptUnassignedBadge {
@@ -116,9 +116,9 @@
   font-size: var(--fs-xs);
   padding: 2px 7px;
   border-radius: 6px;
-  background-color: #f3f4f8;
-  color: #4b5563;
-  border: 1px solid #e5e7eb;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextBody);
+  border: 1px solid var(--colorBorder);
 }
 
 .deptTdAmount {
@@ -128,11 +128,11 @@
 .deptAmountText {
   font-size: var(--fs-base);
   font-weight: var(--fw-medium);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .deptAmountNegative {
-  color: #dc2626;
+  color: var(--colorDanger);
   font-weight: var(--fw-semibold);
 }
 
@@ -151,15 +151,15 @@
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
-  background-color: #ffffff;
-  border: 2px dashed #e5e7eb;
+  background-color: var(--colorWhite);
+  border: 2px dashed var(--colorBorder);
   border-radius: 16px;
   text-align: center;
   margin-bottom: 32px;
 }
 
 .deptTableEmptyIcon {
-  color: #9ca3af;
+  color: var(--colorTextMuted);
   margin-bottom: 14px;
 }
 
@@ -167,12 +167,12 @@
   margin: 0 0 6px 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .deptTableEmptySubtitle {
   margin: 0;
   font-size: var(--fs-base);
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   max-width: 420px;
 }

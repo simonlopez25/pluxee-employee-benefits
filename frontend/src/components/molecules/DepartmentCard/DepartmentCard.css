@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #ffffff;
-  border: 1px solid #eef0f4;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
   border-radius: 16px;
   padding: 20px;
   min-height: 170px;
@@ -14,14 +14,14 @@
 .departmentCardActive:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(34, 28, 70, 0.08);
-  border-color: #dbe0ea;
+  border-color: var(--colorBorder);
 }
 
 .departmentCardInactive {
   opacity: 0.65;
-  background-color: #fafbfc;
+  background-color: var(--colorSurfaceBare);
   border-style: dashed;
-  border-color: #d1d5db;
+  border-color: var(--colorBorderStrong);
 }
 
 .departmentCardInactive:hover {
@@ -43,14 +43,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background-color: #f4f5f8;
-  color: #221c46;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorIndigo);
   flex-shrink: 0;
 }
 
 .departmentCardInactive .departmentCardIconWrapper {
-  background-color: #e5e7eb;
-  color: #6b7280;
+  background-color: var(--colorBorder);
+  color: var(--colorTextSecondary);
 }
 
 .departmentCardBadges {
@@ -70,12 +70,12 @@
   margin: 0;
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
   letter-spacing: -0.01em;
 }
 
 .departmentCardInactive .departmentCardTitle {
-  color: #4b5563;
+  color: var(--colorTextBody);
 }
 
 .departmentCardFooter {
@@ -84,14 +84,14 @@
   justify-content: flex-start;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid #f1f3f7;
+  border-top: 1px solid var(--colorSurfaceSoft);
 }
 
 
 .departmentCardMeta {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #f1f3f7;
+  border-top: 1px solid var(--colorSurfaceSoft);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -107,18 +107,18 @@
 }
 
 .departmentCardMetaLabel {
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   font-weight: var(--fw-medium);
   flex-shrink: 0;
 }
 
 .departmentCardMetaValue {
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
   font-weight: var(--fw-semibold);
   text-align: right;
   word-break: break-word;
 }
 
 .departmentCardInactive .departmentCardMetaValue {
-  color: #4b5563;
+  color: var(--colorTextBody);
 }
