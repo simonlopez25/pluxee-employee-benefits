@@ -38,7 +38,7 @@ export function AppRoutes() {
         <Route path="/change-password" element={<ChangePasswordRoute />} />
       </Route>
 
-      <Route element={<ProtectedRoute role="ADMIN" />}>
+      <Route element={<ProtectedRoute allowedRole="ADMIN" />}>
         <Route element={<PasswordChangeGuard />}>
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/employees" element={<EmployeesPage />} />
@@ -76,7 +76,7 @@ export function AppRoutes() {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role="EMPLOYEE" />}>
+      <Route element={<ProtectedRoute allowedRole="EMPLOYEE" />}>
         <Route element={<PasswordChangeGuard />}>
           <Route element={<EmployeeLayout />}>
             <Route path="/empleado" element={<EmployeeHomePage />} />
