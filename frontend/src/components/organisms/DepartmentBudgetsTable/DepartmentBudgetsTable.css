@@ -17,14 +17,14 @@
 
 .deptTableTitle {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
 .deptTableCountBadge {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: #6b7280;
   background-color: #f4f5f8;
   padding: 4px 10px;
@@ -44,8 +44,8 @@
 
 .deptTh {
   padding: 14px 24px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: #6b7280;
   text-transform: capitalize;
   background-color: #fafbfc;
@@ -77,7 +77,7 @@
 
 .deptTd {
   padding: 18px 24px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #1e1b3a;
   vertical-align: middle;
 }
@@ -93,14 +93,14 @@
 }
 
 .deptGroupName {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
   color: #1e1b3a;
 }
 
 .deptUnassignedBadge {
   align-self: flex-start;
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 .deptReferencesList {
@@ -113,7 +113,7 @@
 .deptReferencePill {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 7px;
   border-radius: 6px;
   background-color: #f3f4f8;
@@ -126,14 +126,14 @@
 }
 
 .deptAmountText {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
   color: #1e1b3a;
 }
 
 .deptAmountNegative {
   color: #dc2626;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .deptTdProgress {
@@ -165,14 +165,14 @@
 
 .deptTableEmptyTitle {
   margin: 0 0 6px 0;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
 .deptTableEmptySubtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
   max-width: 420px;
 }

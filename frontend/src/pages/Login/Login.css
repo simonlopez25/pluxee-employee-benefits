@@ -16,20 +16,20 @@
 
 .loginBrand {
   color: #221c46;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
 }
 
 .loginTitle {
   color: #221c46;
-  font-size: 24px;
+  font-size: var(--fs-3xl);
   margin: 8px 0 24px;
 }
 
 .loginForm label {
   display: block;
   color: #221c46;
-  font-size: 14px;
+  font-size: var(--fs-base);
   margin-bottom: 4px;
 }
 
@@ -42,7 +42,7 @@
   border-radius: 8px;
   background: #ffffff;
   color: #221c46;
-  font-size: 16px;
+  font-size: var(--fs-lg);
 }
 
 .loginError {
@@ -50,7 +50,7 @@
   background: #fef3f2;
   border-radius: 8px;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   margin: 0 0 16px;
 }
 
@@ -61,8 +61,8 @@
   border-radius: 8px;
   background: #221c46;
   color: #ffdc37;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
   cursor: pointer;
 }
 

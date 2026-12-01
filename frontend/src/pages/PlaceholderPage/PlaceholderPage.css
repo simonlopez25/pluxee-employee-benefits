@@ -13,15 +13,15 @@
 
 .placeholderPageTitle {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
   letter-spacing: -0.02em;
 }
 
 .placeholderPageSubtitle {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: #6b7280;
 }
 
@@ -40,14 +40,14 @@
 
 .placeholderCardHeading {
   margin: 0 0 8px 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #221c46;
 }
 
 .placeholderCardText {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
 }
 

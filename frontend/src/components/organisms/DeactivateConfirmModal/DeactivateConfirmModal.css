@@ -38,15 +38,15 @@
 
 .deactivateModalTitle {
   margin: 0 0 4px 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
   letter-spacing: -0.01em;
 }
 
 .deactivateModalSubtitle {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #6b7280;
   line-height: 1.4;
 }
@@ -99,7 +99,7 @@
 
 .deactivateModalAlertText {
   margin: 0 0 10px 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #92400e;
 }
 
@@ -107,7 +107,7 @@
   margin: 0;
   padding-left: 18px;
   color: #92400e;
-  font-size: 13px;
+  font-size: var(--fs-md);
   line-height: 1.5;
 }
 

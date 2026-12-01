@@ -8,14 +8,14 @@
 
 .benefit-totals__title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
 .benefit-totals__note {
   margin: 4px 0 16px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
 }
 
@@ -39,13 +39,13 @@
 }
 
 .benefit-totals__name {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
 .benefit-totals__amount {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }

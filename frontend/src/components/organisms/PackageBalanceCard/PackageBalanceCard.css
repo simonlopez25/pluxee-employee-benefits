@@ -17,14 +17,14 @@
 
 .package-balance-card__title {
   margin: 0 0 4px 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
 .package-balance-card__subtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
 }
 
@@ -36,13 +36,13 @@
 }
 
 .package-balance-card__total-label {
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #6b7280;
 }
 
 .package-balance-card__total-amount {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 

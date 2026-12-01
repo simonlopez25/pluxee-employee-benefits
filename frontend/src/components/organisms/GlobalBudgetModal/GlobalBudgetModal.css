@@ -38,14 +38,14 @@
 
 .globalModalTitle {
   margin: 0 0 4px 0;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
 .globalModalSubtitle {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #6b7280;
   line-height: 1.4;
 }
@@ -90,7 +90,7 @@
   background-color: #fee2e2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .globalModalFloorNotice {
@@ -101,7 +101,7 @@
   background-color: #f9fafb;
   border: 1px solid #eef0f4;
   border-radius: 12px;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #4b5563;
 }
 
@@ -117,7 +117,7 @@
 
 .globalModalFloorHint {
   margin: 4px 0 0 0;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #6b7280;
 }
 
@@ -128,8 +128,8 @@
 }
 
 .globalFormLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
@@ -141,7 +141,7 @@
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: #1e1b3a;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
@@ -166,9 +166,9 @@
 }
 
 .globalFormErrorMessage {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: #dc2626;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .globalModalFooter {

@@ -27,15 +27,15 @@
 
 .employeesTitle {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
   letter-spacing: -0.01em;
 }
 
 .employeesSubtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
   line-height: 1.5;
 }
@@ -47,7 +47,7 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   line-height: 1.5;
   margin-top: 8px;
 }
@@ -92,7 +92,7 @@
 .employeesRetryButton {
   margin-left: auto;
   padding: 4px 10px;
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .employeesListHeader {
@@ -110,19 +110,19 @@
   background-color: #221c46;
   color: #ffffff;
   border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.02em;
 }
 
 .employeesCountNumber {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
   color: #ffdc37;
 }
 
 .employeesCountLabel {
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #e5e7eb;
 }
 
@@ -167,7 +167,7 @@
 .employeesTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 
 .employeesTableCell {
@@ -179,10 +179,10 @@
 
 .employeesTable th {
   background-color: #f9fafb;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: #374151;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.05em;
 }
 
@@ -199,7 +199,7 @@
 }
 
 .employeesTableName {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   color: #111827;
 }
 
@@ -214,13 +214,13 @@
 }
 
 .employeesActionsNote {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: #6b7280;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .employeesActionsNone {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: #9ca3af;
 }
 
@@ -248,13 +248,13 @@
 
 .employeesEmptyTitle {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #374151;
 }
 
 .employeesEmptySubtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   line-height: 1.5;
 }

@@ -10,7 +10,7 @@
 .employee-home__header h1 {
   margin: 0;
   color: #221c46;
-  font-size: 1.75rem;
+  font-size: var(--fs-4xl);
 }
 
 .employee-home__subtitle {
@@ -63,8 +63,8 @@
   border-radius: 16px;
   color: #221c46;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   min-height: 72px;
 }

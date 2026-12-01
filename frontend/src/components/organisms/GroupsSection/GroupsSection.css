@@ -20,15 +20,15 @@
 
 .groupsTitle {
   margin: 0 0 6px 0;
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
   letter-spacing: -0.02em;
 }
 
 .groupsSubtitle {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: #6b7280;
   line-height: 1.4;
 }
@@ -47,7 +47,7 @@
   padding: 12px 18px;
   border-radius: 12px;
   margin-bottom: 20px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   animation: groupsAlertFadeIn 0.25s ease-out;
 }
 
@@ -69,7 +69,7 @@
 
 .groupsAlertText {
   flex: 1;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .groupsAlertDismiss {
@@ -97,8 +97,8 @@
 }
 
 .groupsCountBadge {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: #6b7280;
   background-color: #f4f5f8;
   padding: 4px 10px;
@@ -145,14 +145,14 @@
 
 .groupsEmptyTitle {
   margin: 0 0 6px 0;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
 .groupsEmptySubtitle {
   margin: 0 0 20px 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
   max-width: 380px;
   line-height: 1.45;

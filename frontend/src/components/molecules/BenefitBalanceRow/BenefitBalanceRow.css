@@ -48,13 +48,13 @@
 }
 
 .benefit-balance-row__name {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
 .benefit-balance-row__desc {
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: #6b7280;
 }
 
@@ -64,8 +64,8 @@
 }
 
 .benefit-balance-row__available {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 

@@ -27,8 +27,8 @@
   border-radius: 50%;
   background-color: #00eb5e;
   color: #111827;
-  font-weight: 800;
-  font-size: 18px;
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-xl);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,28 +38,28 @@
 .sidebarBrandTitle {
   display: flex;
   align-items: baseline;
-  font-size: 18px;
+  font-size: var(--fs-xl);
   letter-spacing: -0.02em;
 }
 
 .sidebarBrandBold {
-  font-weight: 800;
+  font-weight: var(--fw-extrabold);
   color: #ffffff;
 }
 
 .sidebarBrandDot {
-  font-weight: 800;
+  font-weight: var(--fw-extrabold);
   color: #00eb5e;
 }
 
 .sidebarBrandRegular {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   color: #ffffff;
 }
 
 .sidebarSectionLabel {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   color: #7b759e;
   padding: 0 12px;
@@ -81,8 +81,8 @@
   padding: 10px 14px;
   border-radius: 12px;
   border: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
   cursor: pointer;
   background-color: transparent;
   text-decoration: none;
@@ -102,7 +102,7 @@
 .sidebarNavItemActive {
   background-color: #00eb5e;
   color: #111827;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
 }
 
 .sidebarNavItemActive .sidebarNavIcon {
@@ -138,8 +138,8 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: transparent;
   color: #d1cde3;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
   cursor: pointer;
   transition: all 0.15s ease;
   justify-content: center;
@@ -166,8 +166,8 @@
   border-radius: 50%;
   background-color: #1a153a;
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -181,8 +181,8 @@
 }
 
 .sidebarUserName {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -190,7 +190,7 @@
 }
 
 .sidebarUserRole {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #8f8aa9;
   white-space: nowrap;
   overflow: hidden;

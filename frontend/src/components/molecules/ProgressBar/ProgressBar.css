@@ -41,8 +41,8 @@
 }
 
 .progressLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
   min-width: 44px;
   text-align: right;
   white-space: nowrap;
@@ -71,5 +71,5 @@
 
 .progressLabelInverted {
   color: #00eb5e;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }

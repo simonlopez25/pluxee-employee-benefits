@@ -16,7 +16,7 @@
 .employee-packages__header h1 {
   margin: 0;
   color: #221c46;
-  font-size: 1.75rem;
+  font-size: var(--fs-4xl);
 }
 
 .employee-packages__subtitle {

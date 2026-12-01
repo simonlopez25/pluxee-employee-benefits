@@ -47,13 +47,13 @@
 }
 
 .monthLabel {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
   white-space: nowrap;
 }
 
 .monthTodayButton {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   height: 34px;
 }

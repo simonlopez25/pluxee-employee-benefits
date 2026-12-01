@@ -68,8 +68,8 @@
 
 .departmentCardTitle {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
   letter-spacing: -0.01em;
 }
@@ -102,19 +102,19 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   line-height: 1.35;
 }
 
 .departmentCardMetaLabel {
   color: #6b7280;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   flex-shrink: 0;
 }
 
 .departmentCardMetaValue {
   color: #1e1b3a;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-align: right;
   word-break: break-word;
 }

@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 8px;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
@@ -23,19 +23,19 @@
 .buttonSm {
   height: 32px;
   padding: 0 12px;
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .buttonMd {
   height: 40px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 
 .buttonLg {
   height: 46px;
   padding: 0 20px;
-  font-size: 15px;
+  font-size: var(--fs-lg);
 }
 
 .buttonPrimary {

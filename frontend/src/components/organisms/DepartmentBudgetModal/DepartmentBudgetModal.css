@@ -39,14 +39,14 @@
 
 .deptModalTitle {
   margin: 0 0 4px 0;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
 .deptModalSubtitle {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #6b7280;
   line-height: 1.4;
 }
@@ -93,7 +93,7 @@
   background-color: #fee2e2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .deptModalField {
@@ -103,8 +103,8 @@
 }
 
 .deptModalLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
   color: #1e1b3a;
 }
 
@@ -116,7 +116,7 @@
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: #1e1b3a;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
@@ -141,13 +141,13 @@
 }
 
 .deptModalErrorMessage {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: #dc2626;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .deptModalHint {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: #6b7280;
 }
 
@@ -169,8 +169,8 @@
 
 .deptModalSectionTitle {
   margin: 0;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
   color: #221c46;
 }
 
@@ -192,7 +192,7 @@
 
 .deptModalNoticeText {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1.45;
 }
 
@@ -215,8 +215,8 @@
 }
 
 .deptReferenceLabel {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: #4b5563;
 }
 
@@ -224,7 +224,7 @@
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: #1e1b3a;
   background-color: #fcfdfe;
   border: 1px solid #d1d5db;
