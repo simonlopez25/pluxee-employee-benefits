@@ -49,7 +49,6 @@ function GlobalBudgetFormContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="globalModalTitle"
-      onClick={(e) => e.stopPropagation()}
     >
       <header className="globalModalHeader">
         <div className="globalModalHeaderInfo">
@@ -108,7 +107,6 @@ function GlobalBudgetFormContent({
               }}
               className={`globalFormInput ${validationError ? 'globalFormInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError && <span className="globalFormErrorMessage">{validationError}</span>}
           </div>
@@ -159,7 +157,16 @@ export function GlobalBudgetModal({
   const formKey = `global-${period}-${currentTotal}`
 
   return (
-    <div className="globalModalBackdrop" onClick={onClose}>
+    <div
+      className="globalModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <GlobalBudgetFormContent
         key={formKey}
         period={period}

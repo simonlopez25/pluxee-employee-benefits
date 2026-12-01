@@ -38,13 +38,7 @@ function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting
   }
 
   return (
-    <div
-      className="modalContainer"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-      onClick={(event) => event.stopPropagation()}
-    >
+    <div className="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <header className="modalHeader">
         <div className="modalHeaderInfo">
           <h2 id="modalTitle" className="modalTitle">
@@ -96,7 +90,6 @@ function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting
               }}
               className={`formInput ${validationError ? 'formInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError && <span className="formErrorMessage">{validationError}</span>}
           </div>
@@ -117,8 +110,9 @@ function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting
           </div>
 
           <div className="formTogglesGroup">
-            <label className="formCheckboxLabel">
+            <label htmlFor="benefitIsBasic" className="formCheckboxLabel">
               <input
+                id="benefitIsBasic"
                 type="checkbox"
                 checked={isBasic}
                 onChange={(event) => setIsBasic(event.target.checked)}
@@ -134,8 +128,9 @@ function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting
               </span>
             </label>
 
-            <label className="formCheckboxLabel">
+            <label htmlFor="benefitIsActive" className="formCheckboxLabel">
               <input
+                id="benefitIsActive"
                 type="checkbox"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
@@ -196,7 +191,16 @@ export function BenefitFormModal({
   const formKey = initialData?.id ? `edit-${initialData.id}` : 'create-new'
 
   return (
-    <div className="modalBackdrop" onClick={onClose}>
+    <div
+      className="modalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <BenefitFormDialogContent
         key={formKey}
         onClose={onClose}

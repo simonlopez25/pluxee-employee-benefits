@@ -80,7 +80,6 @@ function DepartmentBudgetFormContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="deptModalTitle"
-      onClick={(e) => e.stopPropagation()}
     >
       <header className="deptModalHeader">
         <div className="deptModalHeaderInfo">
@@ -130,7 +129,6 @@ function DepartmentBudgetFormContent({
               }}
               className={`deptModalInput ${validationError ? 'deptModalInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError ? (
               <span className="deptModalErrorMessage">{validationError}</span>
@@ -222,7 +220,16 @@ export function DepartmentBudgetModal({
   const formKey = `dept-${department?.departmentId}-${department?.allocatedAmount}`
 
   return (
-    <div className="deptModalBackdrop" onClick={onClose}>
+    <div
+      className="deptModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DepartmentBudgetFormContent
         key={formKey}
         department={department}

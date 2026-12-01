@@ -36,7 +36,6 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
       role="dialog"
       aria-modal="true"
       aria-labelledby="departmentModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <header className="departmentModalHeader">
         <div className="departmentModalHeaderInfo">
@@ -89,7 +88,6 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
               }}
               className={`departmentModalInput ${validationError ? 'departmentModalInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError && (
               <span className="departmentModalErrorMessage">{validationError}</span>
@@ -159,7 +157,16 @@ export function DepartmentFormModal({
   const formKey = initialData?.id ? `edit-${initialData.id}` : 'create-new'
 
   return (
-    <div className="departmentModalBackdrop" onClick={onClose}>
+    <div
+      className="departmentModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DepartmentFormDialogContent
         key={formKey}
         onClose={onClose}

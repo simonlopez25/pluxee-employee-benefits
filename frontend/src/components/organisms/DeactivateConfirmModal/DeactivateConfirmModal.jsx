@@ -26,7 +26,6 @@ function DeactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmit
       role="dialog"
       aria-modal="true"
       aria-labelledby="deactivateModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <header className="deactivateModalHeader">
         <div className="deactivateModalHeaderInfo">
@@ -103,7 +102,16 @@ export function DeactivateConfirmModal({
   }
 
   return (
-    <div className="deactivateModalBackdrop" onClick={onClose}>
+    <div
+      className="deactivateModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DeactivateConfirmDialogContent
         onClose={onClose}
         onConfirm={onConfirm}

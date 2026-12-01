@@ -65,13 +65,21 @@ export function PackageFormModal({
   }
 
   return (
-    <div className="modalBackdrop" onClick={onClose}>
+    <div
+      className="modalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <div
         className="modalContainer"
         role="dialog"
         aria-modal="true"
         aria-labelledby="packageModalTitle"
-        onClick={(event) => event.stopPropagation()}
       >
         <header className="modalHeader">
           <div className="modalHeaderInfo">

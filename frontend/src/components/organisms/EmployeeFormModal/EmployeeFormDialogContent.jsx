@@ -101,7 +101,6 @@ export function EmployeeFormDialogContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="employeeModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <EmployeeModalHeader isCreate={isCreate} onClose={onClose} isSubmitting={isSubmitting} />
 
