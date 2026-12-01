@@ -49,6 +49,7 @@ def test_missing_database_configuration_fails_fast() -> None:
     with pytest.raises(ValidationError, match="Database is not configured"):
         _settings(database_url="")
 
+
 def test_missing_db_password_fails_fast() -> None:
     with pytest.raises(ValidationError, match="DB_PASSWORD"):
         _settings(
