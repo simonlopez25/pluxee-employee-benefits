@@ -1,73 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import { DepartmentCard } from '../../molecules/DepartmentCard/DepartmentCard'
 import { DepartmentFormModal } from '../DepartmentFormModal/DepartmentFormModal'
-import {
-  createDepartment,
-  getDepartments,
-  updateDepartment,
-} from '../../../services/departmentService'
-import { getMonthlyBudgets } from '../../../services/budgetService'
-import { mergeDepartmentsWithBudgets } from '../../../utils/departments'
-import { firstDayOfMonth } from '../../../utils/dates'
+import { createDepartment, updateDepartment } from '../../../services/departmentService'
+import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
+import { useDepartments } from '../../../hooks/useDepartments'
 import './GroupsSection.css'
 
 export function GroupsSection() {
-  const [departments, setDepartments] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState(null)
+  const { departments, isLoading, errorMessage, refetch } = useDepartments()
   const [successMessage, setSuccessMessage] = useState(null)
-  const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingDepartment, setEditingDepartment] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [modalApiError, setModalApiError] = useState(null)
 
-  useEffect(() => {
-    let isCancelled = false
-    const loadDepartments = async () => {
-      try {
-        const data = await getDepartments()
-        let monthlyBudgetsData = null
-
-        try {
-          monthlyBudgetsData = await getMonthlyBudgets(firstDayOfMonth())
-        } catch {
-          monthlyBudgetsData = null
-        }
-
-        if (!isCancelled) {
-          setDepartments(mergeDepartmentsWithBudgets(data, monthlyBudgetsData))
-          setErrorMessage(null)
-        }
-      } catch (error) {
-        if (!isCancelled) {
-          setErrorMessage(error.message || 'Error al cargar los departamentos')
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadDepartments()
-
-    return () => {
-      isCancelled = true
-    }
-  }, [refreshTrigger])
-
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const handleOpenCreateModal = () => {
     setEditingDepartment(null)
@@ -102,8 +52,7 @@ export function GroupsSection() {
       }
       setIsModalOpen(false)
       setEditingDepartment(null)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
       setModalApiError(error.message || 'Error al guardar el departamento')
     } finally {
@@ -112,8 +61,7 @@ export function GroupsSection() {
   }
 
   const handleRetry = () => {
-    setIsLoading(true)
-    setRefreshTrigger((prev) => prev + 1)
+    refetch()
   }
 
   return (
