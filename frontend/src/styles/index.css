@@ -12,8 +12,15 @@
   --colorTextMuted: #9ca3af;
   --colorDanger: #dc2626;
   --colorSuccess: #16a34a;
+  --colorBgPage: #fbf9ff;
+  --colorSurfaceAlt: #f1f1fa;
+  --colorBadgeBg: #ededf9;
+  --colorTextSoft: #60607a;
 
-  --fontSans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radiusMd: 12px;
+  --radiusLg: 16px;
+
+  --fontSans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   font-family: var(--fontSans);
   color: var(--colorTextPrimary);
