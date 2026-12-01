@@ -11,8 +11,10 @@ export const mergeDepartmentsWithBudgets = (departmentsList, monthlyBudgetsData)
     }
   }
 
-  return departmentsList.map((dept) => ({
-    ...dept,
-    monthlyBudget: budgetByDepartmentId.get(Number(dept.id)) ?? null,
-  }))
+  return Array.isArray(departmentsList)
+    ? departmentsList.map((dept) => ({
+        ...dept,
+        monthlyBudget: budgetByDepartmentId.get(Number(dept.id)) ?? null,
+      }))
+    : []
 }
