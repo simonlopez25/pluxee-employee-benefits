@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { GlobalBudgetSummary } from '../../components/organisms/GlobalBudgetSummary/GlobalBudgetSummary'
 import { GlobalBudgetModal } from '../../components/organisms/GlobalBudgetModal/GlobalBudgetModal'
@@ -6,26 +6,27 @@ import { DepartmentBudgetsTable } from '../../components/organisms/DepartmentBud
 import { DepartmentBudgetModal } from '../../components/organisms/DepartmentBudgetModal/DepartmentBudgetModal'
 import { Icon } from '../../components/atoms/Icon/Icon'
 import { Button } from '../../components/atoms/Button/Button'
-import { firstDayOfMonth } from '../../utils/dates'
 import {
-  getActiveBenefits,
-  getActiveDepartments,
-  getMonthlyBudgets,
   saveBenefitReferences,
   saveDepartmentBudget,
   saveGlobalBudget,
 } from '../../services/budgetService'
+import { useAutoDismiss } from '../../hooks/useAutoDismiss'
+import { useBudgets } from '../../hooks/useBudgets'
 import './BudgetsPage.css'
 
 export function BudgetsPage() {
-  const [selectedPeriod, setSelectedPeriod] = useState(firstDayOfMonth)
-  const [overview, setOverview] = useState(null)
-  const [activeDepartments, setActiveDepartments] = useState([])
-  const [activeBenefits, setActiveBenefits] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState(null)
+  const {
+    selectedPeriod,
+    overview,
+    activeBenefits,
+    mergedDepartments,
+    isLoading,
+    errorMessage,
+    changePeriod,
+    refetch,
+  } = useBudgets()
   const [successMessage, setSuccessMessage] = useState(null)
-  const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   const [isGlobalModalOpen, setIsGlobalModalOpen] = useState(false)
   const [isSubmittingGlobal, setIsSubmittingGlobal] = useState(false)
@@ -36,82 +37,10 @@ export function BudgetsPage() {
   const [isSubmittingDept, setIsSubmittingDept] = useState(false)
   const [deptApiError, setDeptApiError] = useState(null)
 
-  useEffect(() => {
-    let isCancelled = false
-    const loadBudgetData = async () => {
-      try {
-        const [overviewData, deptsData, benefitsData] = await Promise.all([
-          getMonthlyBudgets(selectedPeriod),
-          getActiveDepartments(),
-          getActiveBenefits(),
-        ])
-
-        if (!isCancelled) {
-          setOverview(overviewData)
-          setActiveDepartments(deptsData)
-          setActiveBenefits(benefitsData)
-          setErrorMessage(null)
-        }
-      } catch (error) {
-        if (!isCancelled) {
-          setErrorMessage(error.message || 'Error al cargar los presupuestos del mes')
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadBudgetData()
-
-    return () => {
-      isCancelled = true
-    }
-  }, [selectedPeriod, refreshTrigger])
-
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
-
-  const mergedDepartments = useMemo(() => {
-    if (!activeDepartments || activeDepartments.length === 0) {
-      return overview?.departments || []
-    }
-
-    const budgetMap = new Map()
-    if (overview?.departments) {
-      overview.departments.forEach((dept) => {
-        budgetMap.set(dept.departmentId, dept)
-      })
-    }
-
-    return activeDepartments.map((dept) => {
-      if (budgetMap.has(dept.id)) {
-        return budgetMap.get(dept.id)
-      }
-      return {
-        id: `unallocated-${dept.id}`,
-        departmentId: dept.id,
-        departmentName: dept.name,
-        period: selectedPeriod,
-        allocatedAmount: 0,
-        consumedAmount: 0,
-        availableAmount: 0,
-        usagePercentage: 0,
-        benefitReferences: [],
-      }
-    })
-  }, [activeDepartments, overview, selectedPeriod])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const handlePeriodChange = (newPeriod) => {
-    setIsLoading(true)
-    setSelectedPeriod(newPeriod)
+    changePeriod(newPeriod)
   }
 
   const handleOpenGlobalModal = () => {
@@ -133,10 +62,11 @@ export function BudgetsPage() {
       await saveGlobalBudget(selectedPeriod, totalAmount)
       setSuccessMessage('Presupuesto global actualizado correctamente')
       setIsGlobalModalOpen(false)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
-      setGlobalApiError(error.message || 'Error al guardar el presupuesto global')
+      setGlobalApiError(
+        error.message || 'Error al guardar el presupuesto global'
+      )
     } finally {
       setIsSubmittingGlobal(false)
     }
@@ -162,10 +92,18 @@ export function BudgetsPage() {
     setIsSubmittingDept(true)
     setDeptApiError(null)
     try {
-      await saveDepartmentBudget(selectedDeptForModal.departmentId, selectedPeriod, allocatedAmount)
+      await saveDepartmentBudget(
+        selectedDeptForModal.departmentId,
+        selectedPeriod,
+        allocatedAmount
+      )
 
       if (Array.isArray(references) && references.length > 0) {
-        await saveBenefitReferences(selectedDeptForModal.departmentId, selectedPeriod, references)
+        await saveBenefitReferences(
+          selectedDeptForModal.departmentId,
+          selectedPeriod,
+          references
+        )
       }
 
       setSuccessMessage(
@@ -173,10 +111,11 @@ export function BudgetsPage() {
       )
       setIsDeptModalOpen(false)
       setSelectedDeptForModal(null)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
-      setDeptApiError(error.message || 'Error al guardar el presupuesto del departamento')
+      setDeptApiError(
+        error.message || 'Error al guardar el presupuesto del departamento'
+      )
     } finally {
       setIsSubmittingDept(false)
     }
@@ -189,8 +128,7 @@ export function BudgetsPage() {
   }, [overview, selectedDeptForModal])
 
   const handleRetry = () => {
-    setIsLoading(true)
-    setRefreshTrigger((prev) => prev + 1)
+    refetch()
   }
 
   return (

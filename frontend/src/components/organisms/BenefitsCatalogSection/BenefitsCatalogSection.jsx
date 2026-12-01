@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import { BenefitCard } from '../../molecules/BenefitCard/BenefitCard'
@@ -6,19 +6,25 @@ import { FilterTabs } from '../../molecules/FilterTabs/FilterTabs'
 import { BenefitFormModal } from '../BenefitFormModal/BenefitFormModal'
 import {
   createBenefit,
-  getBenefits,
   toggleBenefitStatus,
   updateBenefit,
 } from '../../../services/benefitService'
+import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
+import { useCatalog } from '../../../hooks/useCatalog'
 import './BenefitsCatalogSection.css'
 
 export function BenefitsCatalogSection() {
-  const [benefits, setBenefits] = useState([])
+  const {
+    benefits,
+    isLoading,
+    errorMessage,
+    setErrorMessage,
+    setBenefits,
+    refetch,
+  } = useCatalog()
+
   const [activeFilter, setActiveFilter] = useState('all')
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
-  const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingBenefit, setEditingBenefit] = useState(null)
@@ -26,41 +32,7 @@ export function BenefitsCatalogSection() {
   const [modalApiError, setModalApiError] = useState(null)
   const [togglingBenefitId, setTogglingBenefitId] = useState(null)
 
-  useEffect(() => {
-    let isCancelled = false
-    const loadBenefits = async () => {
-      try {
-        const data = await getBenefits()
-        if (!isCancelled) {
-          setBenefits(data)
-          setErrorMessage(null)
-        }
-      } catch (error) {
-        if (!isCancelled) {
-          setErrorMessage(error.message || 'Error al cargar el catálogo de beneficios')
-        }
-      } finally {
-        if (!isCancelled) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadBenefits()
-
-    return () => {
-      isCancelled = true
-    }
-  }, [refreshTrigger])
-
-  useEffect(() => {
-    if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null)
-      }, 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [successMessage])
+  useAutoDismiss(successMessage, setSuccessMessage)
 
   const counts = useMemo(() => {
     return {
@@ -117,8 +89,7 @@ export function BenefitsCatalogSection() {
       }
       setIsModalOpen(false)
       setEditingBenefit(null)
-      setIsLoading(true)
-      setRefreshTrigger((prev) => prev + 1)
+      refetch()
     } catch (error) {
       setModalApiError(error.message || 'Error al guardar el beneficio')
     } finally {
@@ -144,8 +115,7 @@ export function BenefitsCatalogSection() {
   }
 
   const handleRetry = () => {
-    setIsLoading(true)
-    setRefreshTrigger((prev) => prev + 1)
+    refetch()
   }
 
   return (

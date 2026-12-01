@@ -1,6 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { renderHook, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { useBudgets } from '../../hooks/useBudgets'
+import {
+  getActiveBenefits,
+  getActiveDepartments,
+  getMonthlyBudgets,
+} from '../../services/budgetService'
 import { firstDayOfMonth, MONTH_NAMES, MONTH_NAMES_CAPITALIZED } from '../../utils/dates'
 import { formatCurrency } from '../../utils/format'
+
+vi.mock('../../services/budgetService', () => ({
+  getActiveBenefits: vi.fn(),
+  getActiveDepartments: vi.fn(),
+  getMonthlyBudgets: vi.fn(),
+  saveBenefitReferences: vi.fn(),
+  saveDepartmentBudget: vi.fn(),
+  saveGlobalBudget: vi.fn(),
+}))
 
 describe('BudgetsPage utilities', () => {
   describe('firstDayOfMonth', () => {
@@ -53,7 +69,7 @@ describe('BudgetsPage utilities', () => {
   })
 })
 
-describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
+describe('mergedDepartments logic (from useBudgets)', () => {
   const activeDepartments = [
     { id: 1, name: 'Ventas', isActive: true },
     { id: 2, name: 'Marketing', isActive: true },
@@ -77,42 +93,21 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
     ],
   }
 
-  function computeMergedDepartments(activeDepartments, overview, selectedPeriod) {
-    if (!activeDepartments || activeDepartments.length === 0) {
-      return overview?.departments || []
-    }
+  beforeEach(() => {
+    vi.clearAllMocks()
+    getActiveBenefits.mockResolvedValue([])
+    getActiveDepartments.mockResolvedValue(activeDepartments)
+    getMonthlyBudgets.mockResolvedValue(overviewWithSomeBudgets)
+  })
 
-    const budgetMap = new Map()
-    if (overview?.departments) {
-      overview.departments.forEach((dept) => {
-        budgetMap.set(dept.departmentId, dept)
-      })
-    }
-
-    return activeDepartments.map((dept) => {
-      if (budgetMap.has(dept.id)) {
-        return budgetMap.get(dept.id)
-      }
-      return {
-        id: `unallocated-${dept.id}`,
-        departmentId: dept.id,
-        departmentName: dept.name,
-        period: selectedPeriod,
-        allocatedAmount: 0,
-        consumedAmount: 0,
-        availableAmount: 0,
-        usagePercentage: 0,
-        benefitReferences: [],
-      }
-    })
+  async function getMergedDepartments() {
+    const { result } = renderHook(() => useBudgets())
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    return result.current.mergedDepartments
   }
 
-  it('includes departments with budget from overview', () => {
-    const result = computeMergedDepartments(
-      activeDepartments,
-      overviewWithSomeBudgets,
-      '2026-11-01'
-    )
+  it('includes departments with budget from overview', async () => {
+    const result = await getMergedDepartments()
 
     const ventas = result.find((d) => d.departmentId === 1)
     expect(ventas).toBeDefined()
@@ -120,12 +115,8 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
     expect(ventas.departmentName).toBe('Ventas')
   })
 
-  it('includes departments WITHOUT budget with allocatedAmount = 0', () => {
-    const result = computeMergedDepartments(
-      activeDepartments,
-      overviewWithSomeBudgets,
-      '2026-11-01'
-    )
+  it('includes departments WITHOUT budget with allocatedAmount = 0', async () => {
+    const result = await getMergedDepartments()
 
     const marketing = result.find((d) => d.departmentId === 2)
     expect(marketing).toBeDefined()
@@ -134,19 +125,17 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
     expect(marketing.id).toBe('unallocated-2')
   })
 
-  it('includes all active departments even if not in overview', () => {
-    const result = computeMergedDepartments(
-      activeDepartments,
-      overviewWithSomeBudgets,
-      '2026-11-01'
-    )
+  it('includes all active departments even if not in overview', async () => {
+    const result = await getMergedDepartments()
 
     expect(result).toHaveLength(3)
     expect(result.map((d) => d.departmentId).sort()).toEqual([1, 2, 3])
   })
 
-  it('returns overview departments when no active departments', () => {
-    const result = computeMergedDepartments([], overviewWithSomeBudgets, '2026-11-01')
+  it('returns overview departments when no active departments', async () => {
+    getActiveDepartments.mockResolvedValue([])
+    const result = await getMergedDepartments()
+
     expect(result).toEqual(overviewWithSomeBudgets.departments)
   })
 })
