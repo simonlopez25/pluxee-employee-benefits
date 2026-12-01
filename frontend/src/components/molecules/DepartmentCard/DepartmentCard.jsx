@@ -4,7 +4,7 @@ import { Icon } from '../../atoms/Icon/Icon'
 import {
   formatEmployeeLabel,
   formatPackagesSummary,
-  formatBudgetLabel
+  formatBudgetLabel,
 } from './departmentCardFormatters'
 import './DepartmentCard.css'
 

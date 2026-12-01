@@ -4,24 +4,13 @@ import { Icon } from '../../atoms/Icon/Icon'
 import { BenefitCard } from '../../molecules/BenefitCard/BenefitCard'
 import { FilterTabs } from '../../molecules/FilterTabs/FilterTabs'
 import { BenefitFormModal } from '../BenefitFormModal/BenefitFormModal'
-import {
-  createBenefit,
-  toggleBenefitStatus,
-  updateBenefit,
-} from '../../../services/benefitService'
+import { createBenefit, toggleBenefitStatus, updateBenefit } from '../../../services/benefitService'
 import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
 import { useCatalog } from '../../../hooks/useCatalog'
 import './BenefitsCatalogSection.css'
 
 export function BenefitsCatalogSection() {
-  const {
-    benefits,
-    isLoading,
-    errorMessage,
-    setErrorMessage,
-    setBenefits,
-    refetch,
-  } = useCatalog()
+  const { benefits, isLoading, errorMessage, setErrorMessage, setBenefits, refetch } = useCatalog()
 
   const [activeFilter, setActiveFilter] = useState('all')
   const [successMessage, setSuccessMessage] = useState(null)

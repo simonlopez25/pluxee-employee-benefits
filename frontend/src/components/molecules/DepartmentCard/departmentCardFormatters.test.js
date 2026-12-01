@@ -24,7 +24,7 @@ describe('departmentCardFormatters', () => {
         { id: 10, name: 'Transporte' },
         { id: 11, name: 'Formación' },
         { id: 12, name: 'Comida' },
-      ]),
+      ])
     ).toEqual({
       visibleNames: ['Transporte', 'Formación'],
       extraCount: 1,
