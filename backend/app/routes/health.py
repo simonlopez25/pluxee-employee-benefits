@@ -40,4 +40,4 @@ def readiness(db: Session = Depends(get_db)) -> dict[str, str]:
         raise HTTPException(
             status_code=503,
             detail={"status": "not ready", "database": "disconnected"},
-        )
+        ) from None

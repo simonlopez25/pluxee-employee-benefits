@@ -1,23 +1,22 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import ProtectedRoute from '../components/ProtectedRoute';
-import PasswordChangeGuard from '../components/PasswordChangeGuard';
-import ChangePasswordForm from '../components/ChangePasswordForm/ChangePasswordForm';
-import Login from '../pages/Login/Login';
-import Profile from '../pages/Profile/Profile';
-import { BenefitsCatalogPage } from '../pages/BenefitsCatalogPage/BenefitsCatalogPage';
-import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage';
-import { GroupsPage } from '../pages/GroupsPage/GroupsPage';
-import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage';
-import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage';
-import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage';
-import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage';
-import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import ProtectedRoute from '../components/ProtectedRoute'
+import PasswordChangeGuard from '../components/PasswordChangeGuard'
+import ChangePasswordForm from '../components/ChangePasswordForm/ChangePasswordForm'
+import Login from '../pages/Login/Login'
+import Profile from '../pages/Profile/Profile'
+import { BenefitsCatalogPage } from '../pages/BenefitsCatalogPage/BenefitsCatalogPage'
+import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage'
+import { GroupsPage } from '../pages/GroupsPage/GroupsPage'
+import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage'
+import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
+import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
+import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
+import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout'
 
 function ChangePasswordRoute() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <ChangePasswordForm
@@ -26,7 +25,7 @@ function ChangePasswordRoute() {
         navigate(user?.role === 'ADMIN' ? '/dashboard' : '/empleado', { replace: true })
       }
     />
-  );
+  )
 }
 
 export function AppRoutes() {
@@ -95,5 +94,5 @@ export function AppRoutes() {
       <Route path="/" element={<Navigate to="/catalog" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
-  );
+  )
 }

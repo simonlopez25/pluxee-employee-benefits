@@ -18,9 +18,7 @@ from app.services.budget_queries import (
 ZERO = Decimal("0")
 
 
-def upsert_global_budget(
-    db: Session, period: date, total_amount: Decimal
-) -> GlobalBudget:
+def upsert_global_budget(db: Session, period: date, total_amount: Decimal) -> GlobalBudget:
     period = first_day(period)
     row = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if row is None:
@@ -78,7 +76,8 @@ def upsert_department_budget(
     global_budget = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if global_budget is None:
         raise ConflictError(
-            f"No hay presupuesto global para el periodo {period} (créalo primero antes de asignar presupuestos de departamento)"
+            f"No hay presupuesto global para el periodo {period} "
+            f"(créalo primero antes de asignar presupuestos de departamento)"
         )
 
     allocated_by_others = db.scalar(
@@ -151,7 +150,8 @@ def upsert_benefit_references(
     global_budget = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if global_budget is None:
         raise ConflictError(
-            f"No hay presupuesto global para el periodo {period} (créalo primero antes de añadir referencias de beneficios)"
+            f"No hay presupuesto global para el periodo {period} "
+            f"(créalo primero antes de añadir referencias de beneficios)"
         )
 
     department_budget = db.scalar(
@@ -162,7 +162,8 @@ def upsert_benefit_references(
     )
     if department_budget is None:
         raise ConflictError(
-            f"No hay presupuesto de departamento para el departamento {department_id} en el periodo {period} "
+            f"No hay presupuesto de departamento para el departamento {department_id} "
+            f"en el periodo {period} "
             f"(créalo primero antes de añadir referencias de beneficios)"
         )
 
