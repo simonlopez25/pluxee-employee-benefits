@@ -1,3 +1,0 @@
-# Commits that only reformat code (no logic changes).
-# `git blame` ignores them: git blame --ignore-revs-file .git-blame-ignore-revs <file>
-fec21cb
