@@ -7,8 +7,8 @@ export function EmployeeSidebar() {
   const { user, logout } = useAuth()
 
   const menuItems = [
-    { key: 'inicio', label: 'Inicio', path: '/empleado', icon: 'home' },
-    { key: 'beneficios', label: 'Beneficios y paquetes', path: '/empleado/beneficios', icon: 'catalog' },
+    { key: 'inicio', label: 'Inicio', path: '/employee', icon: 'home' },
+    { key: 'beneficios', label: 'Beneficios y paquetes', path: '/employee/benefits', icon: 'catalog' },
   ]
 
   const initials = user?.full_name

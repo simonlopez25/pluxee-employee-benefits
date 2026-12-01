@@ -14,7 +14,7 @@ function Login() {
 
    useEffect(() => {
     if (user) {
-      navigate(user.role === 'ADMIN' ? '/dashboard' : '/empleado', { replace: true })
+      navigate(user.role === 'ADMIN' ? '/dashboard' : '/employee', { replace: true })
     }
   }, [user, navigate]) 
 

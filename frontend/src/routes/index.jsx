@@ -21,7 +21,7 @@ function ChangePasswordRoute() {
       isForced={true}
       onSuccess={() =>
         window.location.assign(
-          user?.role === 'ADMIN' ? '/dashboard' : '/empleado'
+          user?.role === 'ADMIN' ? '/dashboard' : '/employee'
         )
       }
     />
@@ -78,8 +78,8 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute role="EMPLOYEE" />}>
         <Route element={<PasswordChangeGuard />}>
           <Route element={<EmployeeLayout />}>
-            <Route path="/empleado" element={<EmployeeHomePage />} />
-            <Route path="/empleado/beneficios" element={<EmployeePackagesPage />} />
+            <Route path="/employee" element={<EmployeeHomePage />} />
+            <Route path="/employee/benefits" element={<EmployeePackagesPage />} />
           </Route>
         </Route>
       </Route>
@@ -90,6 +90,10 @@ export function AppRoutes() {
           <Route path="/perfil" element={<Navigate to="/profile" replace />} />
         </Route>
       </Route>
+
+      {/* NUEVAS: rutas antiguas del empleado, redirigidas a las nuevas */}
+      <Route path="/empleado" element={<Navigate to="/employee" replace />} />
+      <Route path="/empleado/beneficios" element={<Navigate to="/employee/benefits" replace />} />
 
       <Route path="/" element={<Navigate to="/catalog" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />

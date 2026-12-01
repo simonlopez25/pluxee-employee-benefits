@@ -59,7 +59,7 @@ describe('EmployeeHomePage', () => {
     renderPage()
 
     const link = await screen.findByRole('link', { name: /Mis beneficios/ })
-    expect(link).toHaveAttribute('href', '/empleado/beneficios')
+    expect(link).toHaveAttribute('href', '/employee/benefits')
   })
 
   it('muestra el error si falla la carga del saldo', async () => {
