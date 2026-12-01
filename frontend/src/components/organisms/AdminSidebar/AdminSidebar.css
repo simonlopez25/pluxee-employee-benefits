@@ -197,3 +197,53 @@
   text-overflow: ellipsis;
 }
 
+@media (max-width: 1024px) {
+  .sidebarContainer {
+    width: 100%;
+    min-height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .sidebarHeader {
+    margin-bottom: 0;
+  }
+
+  .sidebarNav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .sidebarNavItemBase {
+    width: auto;
+    padding: 8px 12px;
+  }
+
+  .sidebarSectionLabel {
+    display: none;
+  }
+
+  .sidebarFooter {
+    border-top: none;
+    padding-top: 0;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .sidebarSwitchButton {
+    width: auto;
+    padding: 8px 12px;
+  }
+
+  .sidebarUserProfile {
+    width: auto;
+    margin-left: auto;
+  }
+}

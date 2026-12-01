@@ -8,3 +8,13 @@
   flex: 1;
   overflow-y: auto;
 }
+
+@media (max-width: 1024px) {
+  .employeeLayout {
+    flex-direction: column;
+  }
+
+  .employeeLayoutContent {
+    overflow-y: visible;
+  }
+}

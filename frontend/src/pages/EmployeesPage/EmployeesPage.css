@@ -258,3 +258,14 @@
   font-size: var(--fs-base);
   line-height: 1.5;
 }
+
+@media (max-width: 768px) {
+  .employeesHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .employeesHeaderActions {
+    padding-top: 0;
+  }
+}
