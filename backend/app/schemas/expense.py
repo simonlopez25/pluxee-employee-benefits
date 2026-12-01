@@ -59,7 +59,7 @@ class ExpenseResponse(BaseModel):
     benefit_id: int = Field(description="Beneficio elegido (nunca el paquete)")
     amount: Decimal = Field(description="Importe del gasto")
     expense_date: date = Field(description="Fecha en la que se gastó")
-    description: str = Field(description="Comercio donde se realizó el gasto")
+    description: str = Field(max_length=200, description="Comercio donde se realizó el gasto")
     status: str = Field(description="PENDING, APPROVED o REJECTED")
     created_at: datetime = Field(description="Momento en que se registró")
     attachments: list[AttachmentResponse] = Field(
