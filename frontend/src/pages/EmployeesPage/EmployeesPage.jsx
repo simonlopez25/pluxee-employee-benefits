@@ -3,12 +3,7 @@ import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { useAuth } from '../../context/AuthContext'
 import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal/EmployeeFormModal'
 import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal/DeactivateConfirmModal'
-import {
-  createUser,
-  deactivateUser,
-  getUsers,
-  updateUser,
-} from '../../services/userService'
+import { createUser, deactivateUser, getUsers, updateUser } from '../../services/userService'
 import { getDepartments } from '../../services/departmentService'
 import { EmployeesHeader } from './EmployeesHeader'
 import { EmployeesAlerts } from './EmployeesAlerts'
@@ -41,10 +36,7 @@ export function EmployeesPage() {
     let isCancelled = false
     const loadEmployees = async () => {
       try {
-        const [usersData, departmentsData] = await Promise.all([
-          getUsers(),
-          getDepartments(),
-        ])
+        const [usersData, departmentsData] = await Promise.all([getUsers(), getDepartments()])
         if (!isCancelled) {
           setEmployees(usersData)
           setDepartments(departmentsData)
@@ -52,9 +44,7 @@ export function EmployeesPage() {
         }
       } catch (error) {
         if (!isCancelled) {
-          setErrorMessage(
-            error.message || 'Error al cargar la plantilla de empleados',
-          )
+          setErrorMessage(error.message || 'Error al cargar la plantilla de empleados')
         }
       } finally {
         if (!isCancelled) {
@@ -118,9 +108,7 @@ export function EmployeesPage() {
     setModalApiError(null)
     try {
       await createUser(formData)
-      setSuccessMessage(
-        'Empleado dado de alta. Deberá cambiar su contraseña al iniciar sesión',
-      )
+      setSuccessMessage('Empleado dado de alta. Deberá cambiar su contraseña al iniciar sesión')
       setIsModalOpen(false)
       setEditingEmployee(null)
       setRefreshTrigger((prev) => prev + 1)

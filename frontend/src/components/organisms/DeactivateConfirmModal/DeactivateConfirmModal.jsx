@@ -3,12 +3,7 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './DeactivateConfirmModal.css'
 
-function DeactivateConfirmDialogContent({
-  onClose,
-  onConfirm,
-  employee,
-  isSubmitting,
-}) {
+function DeactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmitting }) {
   const employeeName = employee?.fullName || 'este empleado'
 
   useEffect(() => {
@@ -79,12 +74,7 @@ function DeactivateConfirmDialogContent({
       </div>
 
       <footer className="deactivateModalFooter">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onClose}
-          disabled={isSubmitting}
-        >
+        <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
           Cancelar
         </Button>
         <Button

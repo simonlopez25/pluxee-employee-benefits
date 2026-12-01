@@ -55,10 +55,7 @@ export function DepartmentBudgetsTable({ departments = [], onEditDepartment }) {
                       {references.length > 0 && (
                         <div className="deptReferencesList">
                           {references.map((ref) => (
-                            <span
-                              key={ref.benefitId}
-                              className="deptReferencePill"
-                            >
+                            <span key={ref.benefitId} className="deptReferencePill">
                               {ref.benefitName}: {formatCurrency(ref.indicativeAmount)}
                             </span>
                           ))}
@@ -68,9 +65,7 @@ export function DepartmentBudgetsTable({ departments = [], onEditDepartment }) {
                   </td>
 
                   <td className="deptTd deptTdAmount">
-                    <span className="deptAmountText">
-                      {formatCurrency(dept.allocatedAmount)}
-                    </span>
+                    <span className="deptAmountText">{formatCurrency(dept.allocatedAmount)}</span>
                   </td>
 
                   <td className="deptTd deptTdAmount">
@@ -84,17 +79,11 @@ export function DepartmentBudgetsTable({ departments = [], onEditDepartment }) {
                   </td>
 
                   <td className="deptTd deptTdAmount">
-                    <span className="deptAmountText">
-                      {formatCurrency(dept.consumedAmount)}
-                    </span>
+                    <span className="deptAmountText">{formatCurrency(dept.consumedAmount)}</span>
                   </td>
 
                   <td className="deptTd deptTdProgress">
-                    <ProgressBar
-                      value={dept.usagePercentage}
-                      max={100}
-                      showLabel={true}
-                    />
+                    <ProgressBar value={dept.usagePercentage} max={100} showLabel={true} />
                   </td>
 
                   <td className="deptTd deptTdActions">
@@ -102,9 +91,7 @@ export function DepartmentBudgetsTable({ departments = [], onEditDepartment }) {
                       variant={hasBudget ? 'outline' : 'secondary'}
                       size="sm"
                       onClick={() => onEditDepartment(dept)}
-                      icon={
-                        <Icon name={hasBudget ? 'edit' : 'plus'} size={14} />
-                      }
+                      icon={<Icon name={hasBudget ? 'edit' : 'plus'} size={14} />}
                     >
                       {hasBudget ? 'Configurar' : 'Asignar'}
                     </Button>

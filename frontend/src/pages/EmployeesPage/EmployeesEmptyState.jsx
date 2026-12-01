@@ -7,12 +7,10 @@ export function EmployeesEmptyState({ onCreate }) {
       <div className="employeesEmptyIconWrapper">
         <Icon name="groups" size={32} />
       </div>
-      <h3 className="employeesEmptyTitle">
-        No hay empleados registrados
-      </h3>
+      <h3 className="employeesEmptyTitle">No hay empleados registrados</h3>
       <p className="employeesEmptySubtitle">
-        La plantilla está vacía. Da de alta al primer empleado para
-        asignarle su departamento y sus beneficios.
+        La plantilla está vacía. Da de alta al primer empleado para asignarle su departamento y sus
+        beneficios.
       </p>
       <Button
         variant="secondary"

@@ -108,7 +108,11 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
   }
 
   it('includes departments with budget from overview', () => {
-    const result = computeMergedDepartments(activeDepartments, overviewWithSomeBudgets, '2026-11-01')
+    const result = computeMergedDepartments(
+      activeDepartments,
+      overviewWithSomeBudgets,
+      '2026-11-01'
+    )
 
     const ventas = result.find((d) => d.departmentId === 1)
     expect(ventas).toBeDefined()
@@ -117,7 +121,11 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
   })
 
   it('includes departments WITHOUT budget with allocatedAmount = 0', () => {
-    const result = computeMergedDepartments(activeDepartments, overviewWithSomeBudgets, '2026-11-01')
+    const result = computeMergedDepartments(
+      activeDepartments,
+      overviewWithSomeBudgets,
+      '2026-11-01'
+    )
 
     const marketing = result.find((d) => d.departmentId === 2)
     expect(marketing).toBeDefined()
@@ -127,7 +135,11 @@ describe('mergedDepartments logic (extracted from BudgetsPage)', () => {
   })
 
   it('includes all active departments even if not in overview', () => {
-    const result = computeMergedDepartments(activeDepartments, overviewWithSomeBudgets, '2026-11-01')
+    const result = computeMergedDepartments(
+      activeDepartments,
+      overviewWithSomeBudgets,
+      '2026-11-01'
+    )
 
     expect(result).toHaveLength(3)
     expect(result.map((d) => d.departmentId).sort()).toEqual([1, 2, 3])

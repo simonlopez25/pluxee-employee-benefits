@@ -160,12 +160,7 @@ export function GroupsSection() {
             <Icon name="close" size={16} />
           </span>
           <span className="groupsAlertText">{errorMessage}</span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRetry}
-            className="groupsRetryButton"
-          >
+          <Button variant="outline" size="sm" onClick={handleRetry} className="groupsRetryButton">
             Reintentar
           </Button>
         </div>

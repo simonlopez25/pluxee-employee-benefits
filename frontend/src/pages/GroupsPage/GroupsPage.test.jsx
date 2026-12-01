@@ -63,8 +63,6 @@ describe('GroupsPage data & summary helpers', () => {
   it('formats up to 2 active packages and appends +N for extra packages', () => {
     expect(formatPackagesSummary([])).toBe('Sin paquetes')
     expect(formatPackagesSummary([{ id: 1, name: 'Guardería' }])).toBe('Guardería')
-    expect(formatPackagesSummary(sampleDepartments[0].packages)).toBe(
-      'Transporte, Formación +1',
-    )
+    expect(formatPackagesSummary(sampleDepartments[0].packages)).toBe('Transporte, Formación +1')
   })
 })

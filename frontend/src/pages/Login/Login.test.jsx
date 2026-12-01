@@ -51,7 +51,7 @@ describe('Login', () => {
 
     expect(navigateMock).toHaveBeenCalledWith('/dashboard', { replace: true })
   })
-  
+
   it('si ya hay sesión de empleado redirige a /empleado', () => {
     setupAuth({ user: { role: 'EMPLOYEE' }, isAuthenticated: true })
     render(<Login />)
@@ -76,7 +76,7 @@ describe('Login', () => {
     const user = userEvent.setup()
     const { loginMock } = setupAuth()
     loginMock.mockRejectedValue(
-      new ApiError('invalid_credentials', 'Correo o contraseña incorrectos', 401),
+      new ApiError('invalid_credentials', 'Correo o contraseña incorrectos', 401)
     )
     render(<Login />)
 
@@ -97,16 +97,18 @@ describe('Login', () => {
     await user.type(screen.getByLabelText('Contraseña'), 'x')
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
-    expect(
-      await screen.findByText('No se ha podido conectar con el servidor'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('No se ha podido conectar con el servidor')).toBeInTheDocument()
   })
 
   it('deshabilita el botón y muestra "Entrando…" mientras envía', async () => {
     const user = userEvent.setup()
     const { loginMock } = setupAuth()
     let resolveLogin
-    loginMock.mockReturnValue(new Promise((resolve) => { resolveLogin = resolve }))
+    loginMock.mockReturnValue(
+      new Promise((resolve) => {
+        resolveLogin = resolve
+      })
+    )
     render(<Login />)
 
     await user.type(screen.getByLabelText('Correo electrónico'), 'a@b.c')
@@ -116,8 +118,6 @@ describe('Login', () => {
     expect(screen.getByRole('button', { name: 'Entrando…' })).toBeDisabled()
 
     resolveLogin({ role: 'EMPLOYEE' })
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Entrar' })).not.toBeDisabled(),
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Entrar' })).not.toBeDisabled())
   })
 })

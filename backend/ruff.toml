@@ -1,11 +1,20 @@
 line-length = 100
 target-version = "py311"
-preview = true
 
 [lint]
-select = ["E", "F", "I", "W", "UP", "B", "C4", "PERF", "TCH", "ARG", "S"]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "PERF", "ARG", "S"]
 ignore = ["B008"]
-per-file-ignores = { "tests/**/*.py": ["S101"] }
+
+[lint.per-file-ignores]
+# Tests use throwaway credentials and fixtures; bandit/typing rules are noise there.
+"tests/**/*.py" = ["S101", "S104", "S105", "S106", "ARG001", "E402"]
+# Alembic migrations are generated; long lines are acceptable.
+"alembic/**/*.py" = ["E501"]
+# FastAPI dependency-injection parameters are intentionally unused.
+"app/main.py" = ["ARG001"]
+"app/routes/*.py" = ["ARG001"]
+# The seed script builds SQL from trusted, local constants.
+"scripts/seed.py" = ["S608"]
 
 [format]
 quote-style = "double"

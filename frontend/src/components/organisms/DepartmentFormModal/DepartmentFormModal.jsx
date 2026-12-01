@@ -5,13 +5,7 @@ import './DepartmentFormModal.css'
 
 const CURRENCY_OPTIONS = ['EUR', 'USD', 'GBP']
 
-function DepartmentFormDialogContent({
-  onClose,
-  onSubmit,
-  initialData,
-  isSubmitting,
-  apiError,
-}) {
+function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
   const [currency, setCurrency] = useState(initialData?.currency || 'EUR')
   const [validationError, setValidationError] = useState('')
@@ -123,12 +117,7 @@ function DepartmentFormDialogContent({
         </div>
 
         <footer className="departmentModalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -137,11 +126,7 @@ function DepartmentFormDialogContent({
             disabled={isSubmitting}
             icon={isSubmitting ? <Icon name="spinner" size={16} /> : null}
           >
-            {isSubmitting
-              ? 'Guardando...'
-              : isEditMode
-                ? 'Guardar cambios'
-                : 'Crear departamento'}
+            {isSubmitting ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear departamento'}
           </Button>
         </footer>
       </form>

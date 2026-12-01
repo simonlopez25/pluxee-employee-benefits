@@ -23,7 +23,7 @@ function renderPage() {
   return render(
     <MemoryRouter>
       <EmployeeHomePage />
-    </MemoryRouter>,
+    </MemoryRouter>
   )
 }
 
@@ -67,7 +67,7 @@ describe('EmployeeHomePage', () => {
     renderPage()
 
     expect(
-      await screen.findByText('No se pudo cargar tu saldo. Inténtalo de nuevo.'),
+      await screen.findByText('No se pudo cargar tu saldo. Inténtalo de nuevo.')
     ).toBeInTheDocument()
   })
 })

@@ -3,13 +3,7 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './BenefitFormModal.css'
 
-function BenefitFormDialogContent({
-  onClose,
-  onSubmit,
-  initialData,
-  isSubmitting,
-  apiError,
-}) {
+function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
   const [description, setDescription] = useState(initialData?.description || '')
   const [isBasic, setIsBasic] = useState(Boolean(initialData?.isBasic))
@@ -104,9 +98,7 @@ function BenefitFormDialogContent({
               disabled={isSubmitting}
               autoFocus
             />
-            {validationError && (
-              <span className="formErrorMessage">{validationError}</span>
-            )}
+            {validationError && <span className="formErrorMessage">{validationError}</span>}
           </div>
 
           <div className="formField">
@@ -162,12 +154,7 @@ function BenefitFormDialogContent({
         </div>
 
         <footer className="modalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -176,11 +163,7 @@ function BenefitFormDialogContent({
             disabled={isSubmitting}
             icon={isSubmitting ? <Icon name="spinner" size={16} /> : null}
           >
-            {isSubmitting
-              ? 'Guardando...'
-              : isEditMode
-                ? 'Guardar cambios'
-                : 'Crear beneficio'}
+            {isSubmitting ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear beneficio'}
           </Button>
         </footer>
       </form>
@@ -225,4 +208,3 @@ export function BenefitFormModal({
     </div>
   )
 }
-

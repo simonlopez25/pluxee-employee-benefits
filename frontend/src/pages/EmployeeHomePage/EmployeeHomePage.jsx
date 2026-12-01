@@ -34,9 +34,7 @@ export function EmployeeHomePage() {
             <div className="employee-home__action-card-icon">
               <Icon name="gift" size={20} />
             </div>
-            <span className="employee-home__action-card-label">
-              Mis beneficios
-            </span>
+            <span className="employee-home__action-card-label">Mis beneficios</span>
           </Link>
         </aside>
       </div>

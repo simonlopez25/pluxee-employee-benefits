@@ -14,9 +14,7 @@ function GlobalBudgetFormContent({
   isSubmitting,
   apiError,
 }) {
-  const [totalAmount, setTotalAmount] = useState(
-    currentTotal > 0 ? String(currentTotal) : ''
-  )
+  const [totalAmount, setTotalAmount] = useState(currentTotal > 0 ? String(currentTotal) : '')
   const [validationError, setValidationError] = useState('')
 
   const currentDate = new Date(period)
@@ -58,9 +56,7 @@ function GlobalBudgetFormContent({
           <h2 id="globalModalTitle" className="globalModalTitle">
             Configurar presupuesto global
           </h2>
-          <p className="globalModalSubtitle">
-            Establece el techo financiero para {periodLabel}.
-          </p>
+          <p className="globalModalSubtitle">Establece el techo financiero para {periodLabel}.</p>
         </div>
         <button
           type="button"
@@ -86,9 +82,7 @@ function GlobalBudgetFormContent({
             <Icon name="info" size={16} className="globalModalFloorIcon" />
             <div className="globalModalFloorText">
               <span>Suelo mínimo asignado: </span>
-              <strong>
-                {formatCurrency(allocatedFloor)}
-              </strong>
+              <strong>{formatCurrency(allocatedFloor)}</strong>
               <p className="globalModalFloorHint">
                 Ya ha sido asignado a departamentos. El global no puede ser inferior.
               </p>
@@ -112,25 +106,16 @@ function GlobalBudgetFormContent({
                   setValidationError('')
                 }
               }}
-              className={`globalFormInput ${
-                validationError ? 'globalFormInputError' : ''
-              }`}
+              className={`globalFormInput ${validationError ? 'globalFormInputError' : ''}`}
               disabled={isSubmitting}
               autoFocus
             />
-            {validationError && (
-              <span className="globalFormErrorMessage">{validationError}</span>
-            )}
+            {validationError && <span className="globalFormErrorMessage">{validationError}</span>}
           </div>
         </div>
 
         <footer className="globalModalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button

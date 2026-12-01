@@ -27,8 +27,7 @@ export function PackageFormModal({
     }
   }
 
-  const packageTypeLabel =
-    selectedBenefitIds.length === 1 ? 'Monobeneficio' : 'Multibeneficio'
+  const packageTypeLabel = selectedBenefitIds.length === 1 ? 'Monobeneficio' : 'Multibeneficio'
 
   const handleSubmit = (event) => {
     event.preventDefault()
