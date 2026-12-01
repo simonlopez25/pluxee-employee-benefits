@@ -1,4 +1,4 @@
-import { getJson, putJson } from './http'
+import { request, putJson } from './http'
 
 const mapDepartmentBudgetFromApi = (item) => ({
   id: item.id,
@@ -30,7 +30,7 @@ const mapMonthlyOverviewFromApi = (data) => ({
 
 export const getMonthlyBudgets = async (period) => {
   const query = period ? `?period=${encodeURIComponent(period)}` : ''
-  const data = await getJson(`/budgets${query}`)
+  const data = await request(`/budgets${query}`)
   return mapMonthlyOverviewFromApi(data)
 }
 
@@ -68,7 +68,7 @@ export const saveBenefitReferences = async (departmentId, period, references) =>
 }
 
 export const getActiveDepartments = async () => {
-  const data = await getJson('/departments?is_active=true')
+  const data = await request('/departments?is_active=true')
   return data.map((dept) => ({
     id: dept.id,
     name: dept.name,
@@ -77,7 +77,7 @@ export const getActiveDepartments = async () => {
 }
 
 export const getActiveBenefits = async () => {
-  const data = await getJson('/benefits?is_active=true')
+  const data = await request('/benefits?is_active=true')
   return data.map((item) => ({
     id: item.id,
     name: item.name,

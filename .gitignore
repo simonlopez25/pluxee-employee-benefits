@@ -17,6 +17,9 @@ dist-ssr
 .env.local
 .env.test
 
+# Vercel
+.vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -35,5 +38,7 @@ __pycache__/
 venv/
 .pytest_cache/
 *.egg-info/
+.coverage
+.coverage.*
 .neon
 backend/uploads/

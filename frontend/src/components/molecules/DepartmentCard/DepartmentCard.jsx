@@ -1,37 +1,12 @@
 import { Badge } from '../../atoms/Badge/Badge'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
+import {
+  formatEmployeeLabel,
+  formatPackagesSummary,
+  formatBudgetLabel
+} from './departmentCardFormatters'
 import './DepartmentCard.css'
-
-const formatEmployeeLabel = (count = 0) => {
-  const safeCount = Number(count) || 0
-  return `${safeCount} ${safeCount === 1 ? 'empleado' : 'empleados'}`
-}
-
-const formatPackagesSummary = (packages = []) => {
-  if (!Array.isArray(packages) || packages.length === 0) {
-    return { visibleNames: [], extraCount: 0, isEmpty: true }
-  }
-
-  return {
-    visibleNames: packages.slice(0, 2).map((pkg) => pkg.name),
-    extraCount: Math.max(0, packages.length - 2),
-    isEmpty: false,
-  }
-}
-
-const formatBudgetLabel = (monthlyBudget, currency) => {
-  const amount = monthlyBudget?.allocatedAmount ?? monthlyBudget?.amount
-  if (amount === undefined || amount === null || Number.isNaN(Number(amount))) {
-    return 'Sin presupuesto'
-  }
-
-  const formattedAmount = Number(amount).toLocaleString('es-ES', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-  return `${formattedAmount} ${currency || 'EUR'}`
-}
 
 export function DepartmentCard({ department, onEdit }) {
   const {
