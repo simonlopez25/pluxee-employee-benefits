@@ -1,37 +1,39 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ApiError } from '../../services/http'
-import { useAuth } from '../../context/AuthContext'
-import './Login.css'
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ApiError, AuthError } from '../../services/http';
+import { useAuth } from '../../context/AuthContext';
+import './Login.css';
 
 function Login() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [errorMessage, setErrorMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const { login, user } = useAuth()
-  const navigate = useNavigate()
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { login, user } = useAuth();
+  const navigate = useNavigate();
 
-   useEffect(() => {
+  useEffect(() => {
     if (user) {
-      navigate(user.role === 'ADMIN' ? '/dashboard' : '/empleado', { replace: true })
+      navigate(user.role === 'ADMIN' ? '/dashboard' : '/empleado', { replace: true });
     }
-  }, [user, navigate]) 
+  }, [user, navigate]);
 
   async function handleSubmit(event) {
-    event.preventDefault()
-    setErrorMessage('')
-    setIsSubmitting(true)
+    event.preventDefault();
+    setErrorMessage('');
+    setIsSubmitting(true);
     try {
-      await login(email, password)
+      await login(email, password);
     } catch (error) {
-      if (error instanceof ApiError) {
-        setErrorMessage(error.message)
+      if (error instanceof AuthError) {
+        navigate(error.redirectTo, { replace: true });
+      } else if (error instanceof ApiError) {
+        setErrorMessage(error.message);
       } else {
-        setErrorMessage('No se ha podido conectar con el servidor')
+        setErrorMessage('No se ha podido conectar con el servidor');
       }
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
   }
 
@@ -64,7 +66,7 @@ function Login() {
         </form>
       </div>
     </div>
-  )
+  );
 }
 
-export default Login
+export default Login;
