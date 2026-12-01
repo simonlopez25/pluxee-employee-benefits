@@ -7,32 +7,14 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
+from app.routes._responses import error_conflict, error_not_found
 from app.schemas.package import PackageCreate, PackageResponse
 from app.services import package_service
 
 router = APIRouter(tags=["packages"])
 
-_ERROR_NOT_FOUND = {
-    "description": "404 - Paquete, departamento o beneficio no encontrado",
-    "content": {
-        "application/json": {
-            "example": {"error": {"code": "not_found", "message": "Paquete no encontrado"}}
-        }
-    },
-}
-_ERROR_CONFLICT = {
-    "description": "409 - Nombre duplicado en el departamento",
-    "content": {
-        "application/json": {
-            "example": {
-                "error": {
-                    "code": "conflict",
-                    "message": "Ya existe un paquete con ese nombre en este departamento",
-                }
-            }
-        }
-    },
-}
+_ERROR_NOT_FOUND = error_not_found("404 - Paquete, departamento o beneficio no encontrado", "Paquete no encontrado")
+_ERROR_CONFLICT = error_conflict("409 - Nombre duplicado en el departamento", "Ya existe un paquete con ese nombre en este departamento")
 
 PackageIdPath = Annotated[int, Path(description="Id del paquete")]
 

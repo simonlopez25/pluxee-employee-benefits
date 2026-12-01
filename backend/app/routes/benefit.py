@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.benefit import Benefit
+from app.routes._responses import error_conflict, error_not_found, error_validation
 from app.schemas.benefit import (
     BenefitCreate,
     BenefitResponse,
@@ -18,45 +19,9 @@ from app.services import benefit_service
 
 router = APIRouter(tags=["benefits"])
 
-_ERROR_NOT_FOUND = {
-    "description": "404 - Beneficio no encontrado",
-    "content": {
-        "application/json": {
-            "example": {
-                "error": {"code": "not_found", "message": "Beneficio no encontrado"}
-            }
-        }
-    },
-}
-_ERROR_CONFLICT = {
-    "description": "409 - Nombre duplicado",
-    "content": {
-        "application/json": {
-            "example": {
-                "error": {
-                    "code": "conflict",
-                    "message": "Ya existe un beneficio con ese nombre",
-                }
-            }
-        }
-    },
-}
-_ERROR_VALIDATION = {
-    "description": "422 - Datos no válidos",
-    "content": {
-        "application/json": {
-            "example": {
-                "detail": [
-                    {
-                        "type": "value_error",
-                        "loc": ["body", "name"],
-                        "msg": "El nombre no puede estar vacío",
-                    }
-                ]
-            }
-        }
-    },
-}
+_ERROR_NOT_FOUND = error_not_found("404 - Beneficio no encontrado", "Beneficio no encontrado")
+_ERROR_CONFLICT = error_conflict("409 - Nombre duplicado", "Ya existe un beneficio con ese nombre")
+_ERROR_VALIDATION = error_validation(loc=["body", "name"], msg="El nombre no puede estar vacío")
 
 BenefitIdPath = Annotated[int, Path(description="Id del beneficio")]
 
