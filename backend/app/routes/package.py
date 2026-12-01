@@ -13,8 +13,14 @@ from app.services import package_service
 
 router = APIRouter(tags=["packages"])
 
-_ERROR_NOT_FOUND = error_not_found("404 - Paquete, departamento o beneficio no encontrado", "Paquete no encontrado")
-_ERROR_CONFLICT = error_conflict("409 - Nombre duplicado en el departamento", "Ya existe un paquete con ese nombre en este departamento")
+_ERROR_NOT_FOUND = error_not_found(
+    "404 - Paquete, departamento o beneficio no encontrado",
+    "Paquete no encontrado",
+)
+_ERROR_CONFLICT = error_conflict(
+    "409 - Nombre duplicado en el departamento",
+    "Ya existe un paquete con ese nombre en este departamento",
+)
 
 PackageIdPath = Annotated[int, Path(description="Id del paquete")]
 
@@ -39,7 +45,11 @@ def list_packages(
     summary="Obtiene un paquete",
     responses={404: _ERROR_NOT_FOUND},
 )
-def get_package(package_id: PackageIdPath, _=Depends(get_current_user), db: Session = Depends(get_db)) -> PackageResponse:
+def get_package(
+    package_id: PackageIdPath,
+    _=Depends(get_current_user),
+    db: Session = Depends(get_db)
+) -> PackageResponse:
     return package_service.get_package(db, package_id)
 
 
@@ -50,6 +60,9 @@ def get_package(package_id: PackageIdPath, _=Depends(get_current_user), db: Sess
     summary="Crea un paquete",
     responses={404: _ERROR_NOT_FOUND, 409: _ERROR_CONFLICT},
 )
-def create_package(payload: PackageCreate, admin=Depends(require_admin), db: Session = Depends(get_db)) -> PackageResponse:
+def create_package(
+    payload: PackageCreate,
+    _admin=Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> PackageResponse:
     return package_service.create_package(db, payload)
-
