@@ -1,7 +1,11 @@
 import { Badge } from '../../atoms/Badge/Badge'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
-import { formatEmployeeLabel, formatPackagesSummary, formatBudgetLabel } from './departmentCardFormatters'
+import {
+  formatEmployeeLabel,
+  formatPackagesSummary,
+  formatBudgetLabel
+} from './departmentCardFormatters'
 import './DepartmentCard.css'
 
 export function DepartmentCard({ department, onEdit }) {
