@@ -1,22 +1,57 @@
 :root {
   --colorIndigo: #221c46;
   --colorIndigoDark: #171233;
+  --colorIndigoDeep: #1e1b3a;
   --colorYellow: #ffdc37;
   --colorYellowHover: #f5cf20;
   --colorGreen: #00eb5e;
+
   --colorBg: #f8f9fc;
+  --colorWhite: #ffffff;
   --colorCardBg: #ffffff;
-  --colorBorder: #e5e7eb;
-  --colorTextPrimary: #221c46;
-  --colorTextSecondary: #6b7280;
-  --colorTextMuted: #9ca3af;
-  --colorDanger: #dc2626;
-  --colorSuccess: #16a34a;
   --colorBgPage: #fbf9ff;
+  --colorSurfaceSoft: #f1f3f7;
+  --colorSurfaceMuted: #f3f4f6;
+  --colorSurfaceBare: #fcfdfe;
   --colorSurfaceAlt: #f1f1fa;
   --colorBadgeBg: #ededf9;
-  --colorTextSoft: #60607a;
 
+  --colorBorder: #e5e7eb;
+  --colorBorderSubtle: #eef0f4;
+  --colorBorderStrong: #d1d5db;
+  --colorInputBorder: #d7d5e4;
+
+  --colorTextPrimary: #221c46;
+  --colorTextSecondary: #6b7280;
+  --colorTextBody: #4b5563;
+  --colorTextDark: #111827;
+  --colorTextMuted: #9ca3af;
+  --colorTextSoft: #60607a;
+  --colorTextOnIndigoSoft: #c9c6e2;
+
+  --colorSuccess: #16a34a;
+  --colorSuccessBg: #dcfce7;
+  --colorSuccessBorder: #bbf7d0;
+  --colorSuccessText: #166534;
+
+  --colorDanger: #dc2626;
+  --colorDangerBg: #fee2e2;
+  --colorDangerBorder: #fecaca;
+  --colorDangerText: #b91c1c;
+
+  --colorWarning: #f59e0b;
+  --colorWarningBg: #fef3c7;
+  --colorWarningBorder: #fde68a;
+  --colorWarningText: #92400e;
+
+  --colorInfo: #1e40af;
+  --colorInfoBg: #eff6ff;
+  --colorInfoBorder: #bfdbfe;
+
+  --colorSidebarLabel: #7b759e;
+  --colorSidebarNavItem: #b3aed0;
+  --colorSidebarSwitch: #d1cde3;
+  --colorSidebarRole: #8f8aa9;
 
   --fs-xs: 11px;
   --fs-sm: 12px;
@@ -28,12 +63,10 @@
   --fs-3xl: 24px;
   --fs-4xl: 28px;
   --fs-5xl: 36px;
-
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-extrabold: 800;
-
 
   --radiusMd: 12px;
   --radiusLg: 16px;
