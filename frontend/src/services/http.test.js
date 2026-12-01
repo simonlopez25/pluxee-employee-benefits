@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, clearToken, getJson, getToken, postJson, setToken } from './http'
+import { ApiError, clearToken, getToken, postJson, request, setToken } from './http'
 
 function jsonResponse(status, body) {
   return {
@@ -35,7 +35,7 @@ describe('request', () => {
   it('hace GET a /api y devuelve el body', async () => {
     fetchMock.mockResolvedValue(jsonResponse(200, [{ id: 1 }]))
 
-    const data = await getJson('/benefits')
+    const data = await request('/benefits')
 
     expect(data).toEqual([{ id: 1 }])
     const [url, opts] = fetchMock.mock.calls[0]
@@ -48,7 +48,7 @@ describe('request', () => {
     setToken('token-de-prueba')
     fetchMock.mockResolvedValue(jsonResponse(200, { ok: true }))
 
-    await getJson('/me')
+    await request('/me')
 
     expect(fetchMock.mock.calls[0][1].headers.get('Authorization')).toBe(
       'Bearer token-de-prueba',
@@ -72,7 +72,7 @@ describe('request', () => {
       jsonResponse(401, { error: { code: 'invalid_token', message: 'Sesión no válida' } }),
     )
 
-    const err = await getJson('/me').catch((e) => e)
+    const err = await request('/me').catch((e) => e)
 
     expect(err).toBeInstanceOf(ApiError)
     expect(err.code).toBe('session_expired')
@@ -104,7 +104,7 @@ describe('request', () => {
       }),
     )
 
-    const err = await getJson('/me').catch((e) => e)
+    const err = await request('/me').catch((e) => e)
 
     expect(err).toBeInstanceOf(ApiError)
     expect(err.code).toBe('account_inactive')
@@ -148,7 +148,7 @@ describe('request', () => {
   it('ante un 404 con detail de texto devuelve ese texto', async () => {
     fetchMock.mockResolvedValue(jsonResponse(404, { detail: 'Package not found' }))
 
-    const err = await getJson('/packages/999').catch((e) => e)
+    const err = await request('/packages/999').catch((e) => e)
 
     expect(err.status).toBe(404)
     expect(err.message).toBe('Package not found')
@@ -157,7 +157,7 @@ describe('request', () => {
   it('un error sin formato de error lanza unknown_error', async () => {
     fetchMock.mockResolvedValue(jsonResponse(500, null))
 
-    const err = await getJson('/benefits').catch((e) => e)
+    const err = await request('/benefits').catch((e) => e)
 
     expect(err.code).toBe('unknown_error')
     expect(err.message).toBe('Error inesperado')

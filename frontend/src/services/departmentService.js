@@ -1,4 +1,4 @@
-import { getJson, postJson, putJson } from './http'
+import { request, postJson, putJson } from './http'
 
 const mapDepartmentFromApi = (item) => ({
   id: item.id,
@@ -23,12 +23,12 @@ export const getDepartments = async (filters = {}) => {
     params.set('is_active', String(filters.isActive))
   }
   const query = params.toString()
-  const data = await getJson(`/departments${query ? `?${query}` : ''}`)
+  const data = await request(`/departments${query ? `?${query}` : ''}`)
   return Array.isArray(data) ? data.map(mapDepartmentFromApi) : []
 }
 
 export const getDepartmentById = async (departmentId) => {
-  const data = await getJson(`/departments/${departmentId}`)
+  const data = await request(`/departments/${departmentId}`)
   return mapDepartmentFromApi(data)
 }
 
