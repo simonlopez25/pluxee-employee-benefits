@@ -1,4 +1,4 @@
-import { getJson, patchJson, postJson, putJson } from './http'
+import { request, patchJson, postJson, putJson } from './http'
 
 const mapBenefitFromApi = (item) => ({
   id: item.id,
@@ -27,12 +27,12 @@ export const getBenefits = async (filters = {}) => {
   if (isBasic !== undefined && isBasic !== null) params.set('is_basic', isBasic)
   if (filters.orderBy) params.set('order_by', filters.orderBy)
   const query = params.toString()
-  const data = await getJson(`/benefits${query ? `?${query}` : ''}`)
+  const data = await request(`/benefits${query ? `?${query}` : ''}`)
   return data.map(mapBenefitFromApi)
 }
 
 export const getBenefitById = async (benefitId) => {
-  const data = await getJson(`/benefits/${benefitId}`)
+  const data = await request(`/benefits/${benefitId}`)
   return mapBenefitFromApi(data)
 }
 

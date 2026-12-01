@@ -46,12 +46,11 @@ def test_db_parts_are_enough() -> None:
 
 
 def test_missing_database_configuration_fails_fast() -> None:
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="Database is not configured"):
         _settings(database_url="")
 
-
 def test_missing_db_password_fails_fast() -> None:
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="DB_PASSWORD"):
         _settings(
             database_url="",
             db_host="db.example.com",
@@ -63,7 +62,7 @@ def test_missing_db_password_fails_fast() -> None:
 
 
 def test_missing_db_port_fails_fast() -> None:
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="DB_PORT"):
         _settings(
             database_url="",
             db_host="db.example.com",
