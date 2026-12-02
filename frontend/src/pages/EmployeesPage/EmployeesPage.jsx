@@ -71,9 +71,7 @@ export function EmployeesPage() {
     setModalApiError(null)
     try {
       await createUser(formData)
-      setSuccessMessage(
-        'Empleado dado de alta. Deberá cambiar su contraseña al iniciar sesión',
-      )
+      setSuccessMessage('Empleado dado de alta. Deberá cambiar su contraseña al iniciar sesión')
       setIsModalOpen(false)
       setEditingEmployee(null)
       refetch()

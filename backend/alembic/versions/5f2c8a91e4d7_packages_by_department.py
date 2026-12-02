@@ -2,8 +2,8 @@ from collections.abc import Sequence
 
 from alembic import op
 
-revision: str = '5f2c8a91e4d7'
-down_revision: str | Sequence[str] | None = '4957b7117a5c'
+revision: str = "5f2c8a91e4d7"
+down_revision: str | Sequence[str] | None = "4957b7117a5c"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
@@ -117,9 +117,7 @@ def upgrade() -> None:
             ON DELETE RESTRICT
     """)
 
-    op.execute(
-        "ALTER TABLE employee_assignments DROP COLUMN department_assignment_id;"
-    )
+    op.execute("ALTER TABLE employee_assignments DROP COLUMN department_assignment_id;")
     op.execute("""
         ALTER TABLE employee_assignments
             ADD CONSTRAINT uq_employee_assignments_package_user
@@ -172,10 +170,7 @@ def downgrade() -> None:
         ORDER BY pkg.id, db.id
     """)
 
-    op.execute(
-        "ALTER TABLE employee_assignments "
-        "ADD COLUMN department_assignment_id INT;"
-    )
+    op.execute("ALTER TABLE employee_assignments " "ADD COLUMN department_assignment_id INT;")
     op.execute("""
         UPDATE employee_assignments ea
         SET department_assignment_id = da.id
@@ -187,8 +182,7 @@ def downgrade() -> None:
         WHERE ea.package_id = pkg.id
     """)
     op.execute(
-        "ALTER TABLE employee_assignments "
-        "ALTER COLUMN department_assignment_id SET NOT NULL;"
+        "ALTER TABLE employee_assignments " "ALTER COLUMN department_assignment_id SET NOT NULL;"
     )
     op.execute("""
         ALTER TABLE employee_assignments
@@ -209,8 +203,7 @@ def downgrade() -> None:
             UNIQUE (department_assignment_id, user_id)
     """)
     op.execute(
-        "ALTER TABLE employee_assignments "
-        "DROP CONSTRAINT uq_employee_assignments_package_user;"
+        "ALTER TABLE employee_assignments " "DROP CONSTRAINT uq_employee_assignments_package_user;"
     )
 
     op.execute("ALTER TABLE packages DROP COLUMN department_id;")

@@ -50,9 +50,7 @@ def test_deactivate_employee_success_sets_flags(
     assert stored.deactivated_at is not None
 
 
-def test_deactivate_employee_self_blocked_400(
-    client: TestClient, auth_headers, admin
-) -> None:
+def test_deactivate_employee_self_blocked_400(client: TestClient, auth_headers, admin) -> None:
     response = client.patch(
         f"/api/users/{admin.id}/deactivate",
         headers=auth_headers(admin),
@@ -77,9 +75,7 @@ def test_deactivate_employee_already_inactive_400(
     assert response.json()["error"]["code"] == "already_deactivated"
 
 
-def test_deactivate_employee_not_found_404(
-    client: TestClient, auth_headers, admin
-) -> None:
+def test_deactivate_employee_not_found_404(client: TestClient, auth_headers, admin) -> None:
     response = client.patch(
         "/api/users/99999/deactivate",
         headers=auth_headers(admin),

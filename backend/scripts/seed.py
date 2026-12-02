@@ -102,10 +102,7 @@ def check_counts(conn: psycopg.Connection) -> bool:
 
 def check_lucia(conn: psycopg.Connection) -> bool:
     print("\n[3/3] Lucia's balance (query B)")
-    real = {
-        row[0]: Decimal(str(row[1]))
-        for row in conn.execute(LUCIA_SQL, {"email": LUCIA_EMAIL})
-    }
+    real = {row[0]: Decimal(str(row[1])) for row in conn.execute(LUCIA_SQL, {"email": LUCIA_EMAIL})}
     all_ok = True
     for benefit, expected in EXPECTED_LUCIA.items():
         got = real.get(benefit)

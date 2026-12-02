@@ -25,8 +25,7 @@ export function MonthSelector({ selectedPeriod, onPeriodChange }) {
   }
 
   const now = new Date()
-  const isCurrentMonth =
-    now.getFullYear() === year && now.getMonth() === monthIndex
+  const isCurrentMonth = now.getFullYear() === year && now.getMonth() === monthIndex
 
   return (
     <div className="monthSelectorContainer">

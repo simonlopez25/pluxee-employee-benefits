@@ -33,48 +33,46 @@ def clean_test_packages():
     yield
     _delete_test_packages()
 
+
 def _active_department_id() -> int:
-        with SessionLocal() as db:
-            statement = (
-                select(Department.id)
-                .where(Department.is_active.is_(True))
-                .order_by(Department.id)
-            )
-            return db.scalar(statement)
+    with SessionLocal() as db:
+        statement = (
+            select(Department.id).where(Department.is_active.is_(True)).order_by(Department.id)
+        )
+        return db.scalar(statement)
+
 
 def _active_benefit_ids(count: int) -> list[int]:
-        with SessionLocal() as db:
-            statement = (
-                select(Benefit.id)
-                .where(Benefit.is_active.is_(True))
-                .order_by(Benefit.id)
-                .limit(count)
-            )
-            return list(db.scalars(statement).all())
+    with SessionLocal() as db:
+        statement = (
+            select(Benefit.id).where(Benefit.is_active.is_(True)).order_by(Benefit.id).limit(count)
+        )
+        return list(db.scalars(statement).all())
 
 
 def test_create_mono_package_returns_201() -> None:
-        department_id = _active_department_id()
-        benefit_ids = _active_benefit_ids(1)
+    department_id = _active_department_id()
+    benefit_ids = _active_benefit_ids(1)
 
-        response = client.post(
-            "/api/packages",
-            json={
-                "name": f"{TEST_NAME_PREFIX} Mono",
-                "default_amount": "60.00",
-                "department_id": department_id,
-                "benefit_ids": benefit_ids,
-            },
-        )
+    response = client.post(
+        "/api/packages",
+        json={
+            "name": f"{TEST_NAME_PREFIX} Mono",
+            "default_amount": "60.00",
+            "department_id": department_id,
+            "benefit_ids": benefit_ids,
+        },
+    )
 
-        assert response.status_code == 201, response.text
-        body = response.json()
-        assert body["name"] == f"{TEST_NAME_PREFIX} Mono"
-        assert body["department_id"] == department_id
-        assert body["default_amount"] == "60.00"
-        assert [benefit["id"] for benefit in body["benefits"]] == benefit_ids
-        assert body["package_type"] == "MONO"
-        assert body["is_active"] is True
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert body["name"] == f"{TEST_NAME_PREFIX} Mono"
+    assert body["department_id"] == department_id
+    assert body["default_amount"] == "60.00"
+    assert [benefit["id"] for benefit in body["benefits"]] == benefit_ids
+    assert body["package_type"] == "MONO"
+    assert body["is_active"] is True
+
 
 def _create_package(**overrides) -> dict:
     payload = {
@@ -113,6 +111,8 @@ def test_duplicate_name_in_same_department_returns_409() -> None:
 
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "conflict"
+
+
 def _nonexistent_id(model) -> int:
     with SessionLocal() as db:
         max_id = db.scalar(select(func.max(model.id)))
@@ -171,6 +171,7 @@ def test_invalid_payload_returns_422(overrides: dict) -> None:
 
     assert response.status_code == 422
 
+
 def test_get_package_returns_created_package() -> None:
     created = _create_package(name=f"{TEST_NAME_PREFIX} Consulta")
 
@@ -198,26 +199,27 @@ def test_list_filters_by_department() -> None:
     assert all(package["department_id"] == department_id for package in packages)
     assert created["id"] in [package["id"] for package in packages]
 
-def test_database_rejects_same_name_with_different_case() -> None:
-        department_id = _active_department_id()
-        response = client.post(
-            "/api/packages",
-            json={
-                "name": f"{TEST_NAME_PREFIX} Mayusculas",
-                "default_amount": "10.00",
-                "department_id": department_id,
-                "benefit_ids": _active_benefit_ids(1),
-            },
-        )
-        assert response.status_code == 201, response.text
 
-        with SessionLocal() as db:
-            db.add(
-                Package(
-                    name=f"{TEST_NAME_PREFIX} Mayusculas".upper(),
-                    default_amount=10,
-                    department_id=department_id,
-                )
+def test_database_rejects_same_name_with_different_case() -> None:
+    department_id = _active_department_id()
+    response = client.post(
+        "/api/packages",
+        json={
+            "name": f"{TEST_NAME_PREFIX} Mayusculas",
+            "default_amount": "10.00",
+            "department_id": department_id,
+            "benefit_ids": _active_benefit_ids(1),
+        },
+    )
+    assert response.status_code == 201, response.text
+
+    with SessionLocal() as db:
+        db.add(
+            Package(
+                name=f"{TEST_NAME_PREFIX} Mayusculas".upper(),
+                default_amount=10,
+                department_id=department_id,
             )
-            with pytest.raises(IntegrityError):
-                db.commit()
+        )
+        with pytest.raises(IntegrityError):
+            db.commit()

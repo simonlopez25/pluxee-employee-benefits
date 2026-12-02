@@ -37,9 +37,7 @@ def _current_period(db: Session) -> tuple[date, date] | None:
     else:
         next_first_day = date(today.year, today.month + 1, 1)
 
-    exists = db.scalar(
-        select(GlobalBudget.period).where(GlobalBudget.period == first_day)
-    )
+    exists = db.scalar(select(GlobalBudget.period).where(GlobalBudget.period == first_day))
     if exists is None:
         return None
     return first_day, next_first_day
@@ -80,9 +78,7 @@ def _package_ids_with_department_budget(
     )
 
 
-def _load_benefits_by_package(
-    db: Session, package_ids: list[int]
-) -> dict[int, list[Benefit]]:
+def _load_benefits_by_package(db: Session, package_ids: list[int]) -> dict[int, list[Benefit]]:
     if not package_ids:
         return {}
     rows = db.execute(
@@ -233,21 +229,16 @@ def get_balance(db: Session, user_id: int) -> EmployeeBalanceResponse:
     if not assignments:
         return _empty_response(period=first_day)
 
-    budgeted_package_ids = _package_ids_with_department_budget(
-        db, assignments, first_day
-    )
+    budgeted_package_ids = _package_ids_with_department_budget(db, assignments, first_day)
 
     package_ids = [a.package_id for a in assignments]
     assignment_ids = [a.id for a in assignments]
 
     packages_by_id = {
-        p.id: p
-        for p in db.scalars(select(Package).where(Package.id.in_(package_ids)))
+        p.id: p for p in db.scalars(select(Package).where(Package.id.in_(package_ids)))
     }
     benefits_by_package = _load_benefits_by_package(db, package_ids)
-    consumption_by_assignment = _load_consumption(
-        db, assignment_ids, first_day, next_first_day
-    )
+    consumption_by_assignment = _load_consumption(db, assignment_ids, first_day, next_first_day)
 
     package_results: list[PackageBalance] = []
     for assignment in assignments:

@@ -29,7 +29,7 @@ def list_departments(
         bool | None, Query(description="Filtra por estado; sin filtro devuelve todos")
     ] = None,
     db: Session = Depends(get_db),
-    _= Depends(get_current_user),
+    _=Depends(get_current_user),
 ) -> list[DepartmentListResponse]:
     return department_service.list_departments(db, is_active=is_active)
 
@@ -42,7 +42,7 @@ def list_departments(
 def get_department(
     department_id: int,
     db: Session = Depends(get_db),
-    _= Depends(get_current_user),
+    _=Depends(get_current_user),
 ) -> Department:
     return department_service.get_department(db, department_id)
 
@@ -56,7 +56,7 @@ def get_department(
 def create_department(
     data: DepartmentCreate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> Department:
     return department_service.create_department(db, data)
 
@@ -70,6 +70,6 @@ def update_department(
     department_id: int,
     data: DepartmentUpdate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> Department:
     return department_service.update_department(db, department_id, data)

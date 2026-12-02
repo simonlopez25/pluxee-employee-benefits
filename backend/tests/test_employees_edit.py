@@ -158,9 +158,7 @@ def test_edit_employee_self_downgrade_role_returns_400(
     assert response.json()["error"]["code"] == "self_role_downgrade"
 
 
-def test_edit_employee_not_found_returns_404(
-    client: TestClient, auth_headers, admin
-) -> None:
+def test_edit_employee_not_found_returns_404(client: TestClient, auth_headers, admin) -> None:
     response = client.patch(
         "/api/users/99999",
         headers=auth_headers(admin),

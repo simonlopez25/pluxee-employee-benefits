@@ -39,9 +39,7 @@ class Expense(Base):
             ondelete="RESTRICT",
         ),
         CheckConstraint("amount > 0", name="ck_expenses_amount"),
-        CheckConstraint(
-            "status IN ('PENDING', 'APPROVED', 'REJECTED')", name="ck_expenses_status"
-        ),
+        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED')", name="ck_expenses_status"),
         CheckConstraint(
             "status <> 'REJECTED' OR rejection_reason IS NOT NULL",
             name="ck_expenses_rejection_reason",
@@ -58,6 +56,4 @@ class Expense(Base):
     rejection_reason: Mapped[str | None] = mapped_column(Text)
     reviewed_by_id: Mapped[int | None]
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default="NOW()"
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default="NOW()")

@@ -9,7 +9,9 @@ from app.schemas.budget_common import first_day, validate_non_negative
 
 
 class DepartmentBudgetUpsert(BaseModel):
-    period: date = Field(description="Mes del presupuesto (cualquier día del mes se normaliza al día 1)")
+    period: date = Field(
+        description="Mes del presupuesto (cualquier día del mes se normaliza al día 1)"
+    )
     allocated_amount: Decimal = Field(
         ge=0, description="Importe asignado al departamento en ese mes (>= 0)"
     )

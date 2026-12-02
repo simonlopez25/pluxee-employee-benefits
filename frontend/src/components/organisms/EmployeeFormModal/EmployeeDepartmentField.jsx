@@ -11,9 +11,7 @@ export function EmployeeDepartmentField({
   return (
     <div className="employeeModalField">
       <label htmlFor="employeeDepartment" className="employeeModalLabel">
-        Departamento {departmentRequired && (
-          <span className="employeeModalRequiredMark">*</span>
-        )}
+        Departamento {departmentRequired && <span className="employeeModalRequiredMark">*</span>}
       </label>
       <select
         id="employeeDepartment"
