@@ -92,8 +92,8 @@ def upsert_department_budget(
     if new_total > global_budget.amount:
         available = global_budget.amount - allocated_by_others
         raise ConflictError(
-            f"El presupuesto de departamento de {allocated_amount} superaría el presupuesto global "
-            f"({global_budget.amount}) para {period}. "
+            f"El presupuesto de departamento de {allocated_amount} superaría el "
+            f"presupuesto global ({global_budget.amount}) para {period}. "
             f"Importe disponible para repartir: {available}."
         )
 
