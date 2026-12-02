@@ -75,6 +75,7 @@ def _act_as_admin_by_default(request):
         "test_users_registration.py",
         "test_employees_edit.py",
         "test_employees_deactivate.py",
+        "test_employees_reactivate.py",
     }
     if request.node.fspath.basename in excluded:
         yield
