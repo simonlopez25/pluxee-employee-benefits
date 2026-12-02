@@ -34,6 +34,8 @@ if not TEST_ENV_FILE.is_file():
 
 load_dotenv(TEST_ENV_FILE, override=True)
 
+os.environ["APP_ENV"] = "test"
+
 if not os.environ.get("DATABASE_URL"):
     raise pytest.UsageError("backend/.env.test must define DATABASE_URL")
 

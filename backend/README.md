@@ -187,6 +187,8 @@ Todas se definen en `backend/.env` (plantilla: `.env.example`).
 | `JWT_SECRET` | Secreto de firma de los tokens (mínimo 32 caracteres) | Sí |
 | `JWT_ALGORITHM` | Algoritmo de firma (por ejemplo `HS256`) | Sí |
 | `JWT_EXPIRES_MINUTES` | Caducidad del token en minutos | Sí |
+| `LOGIN_RATE_LIMIT` | Intentos de login permitidos por ventana y por IP | No |
+| `LOGIN_RATE_WINDOW` | Duración de la ventana del rate limit, en segundos | No |
 | `DATABASE_URL` | URL de Neon para la app (pooled); si falta, se usan las `DB_*` | No |
 | `DATABASE_URL_UNPOOLED` | URL de Neon para Alembic (sin pooler); si falta, se usa `DATABASE_URL` | No |
 | `DB_HOST` | Host de PostgreSQL (fallback local) | Sí |
@@ -203,6 +205,7 @@ Todas se definen en `backend/.env` (plantilla: `.env.example`).
 El servidor no arranca si falta una variable obligatoria o si `JWT_SECRET`
 tiene menos de 32 caracteres.
 
-No hay rate limit: valorado y descartado, porque la API es interna del equipo y
-los tests disparan cientos de peticiones. El acceso lo delimitan `CORS_ORIGINS`
-y la autenticación JWT.
+Rate limit en `POST /login`: `LOGIN_RATE_LIMIT` intentos por
+`LOGIN_RATE_WINDOW` segundos y por IP, con respuesta `429`. Queda desactivado
+cuando `APP_ENV=test`, para que la suite no se tropiece con él.
+El acceso lo delimitan además `CORS_ORIGINS` y la autenticación JWT.
