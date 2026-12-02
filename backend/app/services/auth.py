@@ -10,7 +10,7 @@ from app.models.user import User
 from app.schemas.auth import LoginRequest, LoginResponse, UserPublic
 
 
-def me(user: User) -> UserPublic:
+def to_public(user: User) -> UserPublic:
     return UserPublic.model_validate(user)
 
 
@@ -34,5 +34,5 @@ def login(db: Session, data: LoginRequest) -> LoginResponse:
     return LoginResponse(
         access_token=create_access_token(user.id, user.role),
         expires_in=settings.jwt_expires_minutes * 60,
-        user=UserPublic.model_validate(user),
+        user=to_public(user),
     )
