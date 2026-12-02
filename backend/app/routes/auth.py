@@ -19,4 +19,4 @@ def login(data: LoginRequest, db: Session = Depends(get_db)) -> LoginResponse:
 
 @router.get("/me", response_model=UserPublic, summary="Sesión actual")
 def me(user: User = Depends(get_current_user)) -> UserPublic:
-    return UserPublic.model_validate(user)
+    return auth_service.me(user)
