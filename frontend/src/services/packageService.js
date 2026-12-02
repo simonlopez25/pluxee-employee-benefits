@@ -1,7 +1,7 @@
-import { getJson, postJson } from './http'
+import { request, postJson } from './http'
 
 export function getPackages() {
-  return getJson('/packages')
+  return request('/packages')
 }
 
 export function createPackage(packageData) {
@@ -9,5 +9,5 @@ export function createPackage(packageData) {
 }
 
 export function getActiveDepartments() {
-  return getJson('/departments?is_active=true')
+  return request('/departments?is_active=true')
 }
