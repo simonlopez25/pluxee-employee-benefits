@@ -21,6 +21,8 @@ DEPARTMENT_NOT_FOUND_OR_INACTIVE = "El departamento no existe o está inactivo"
 EMPLOYEE_INACTIVE = "No se puede editar un empleado desactivado"
 SELF_DEACTIVATION = "No puedes desactivarte a ti mismo"
 ALREADY_DEACTIVATED = "El empleado ya está desactivado"
+SELF_REACTIVATION = "No puedes reactivarte a ti mismo"
+EMPLOYEE_ALREADY_ACTIVE = "El empleado ya está activo"
 EMPLOYEE_NOT_FOUND = "El empleado no existe"
 SELF_ROLE_DOWNGRADE = "Un administrador no puede degradar su propio rol"
 ADMIN_DEPARTMENT_NOT_ALLOWED = "Un administrador no puede tener un departamento asignado"
@@ -128,6 +130,34 @@ def deactivate_employee(
 
     user.is_active = False
     user.deactivated_at = datetime.now(UTC)
+    db.commit()
+    db.refresh(user)
+    return UserPublic.model_validate(user)
+
+
+def reactivate_employee(
+    db: Session,
+    user_id: int,
+    current_user: User,
+) -> UserPublic:
+    user = _get_user_or_404(db, user_id)
+
+    if current_user.id == user_id:
+        raise AppError(
+            SELF_REACTIVATION,
+            status_code=400,
+            code="self_reactivation",
+        )
+
+    if user.is_active:
+        raise AppError(
+            EMPLOYEE_ALREADY_ACTIVE,
+            status_code=400,
+            code="employee_already_active",
+        )
+
+    user.is_active = True
+    user.deactivated_at = None
     db.commit()
     db.refresh(user)
     return UserPublic.model_validate(user)
