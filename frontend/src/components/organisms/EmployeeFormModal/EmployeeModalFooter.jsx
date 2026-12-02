@@ -1,19 +1,10 @@
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 
-export function EmployeeModalFooter({
-  isCreate,
-  isSubmitting,
-  onClose,
-}) {
+export function EmployeeModalFooter({ isCreate, isSubmitting, onClose }) {
   return (
     <footer className="employeeModalFooter">
-      <Button
-        type="button"
-        variant="outline"
-        onClick={onClose}
-        disabled={isSubmitting}
-      >
+      <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
         Cancelar
       </Button>
       <Button

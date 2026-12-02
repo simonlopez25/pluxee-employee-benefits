@@ -31,18 +31,22 @@ def _delete_test_budget_rows() -> None:
         db.execute(
             delete(BenefitBudgetReference).where(
                 BenefitBudgetReference.department_budget_id.in_(
-                    select(DepartmentBudget.id).join(
+                    select(DepartmentBudget.id)
+                    .join(
                         GlobalBudget,
                         GlobalBudget.id == DepartmentBudget.global_budget_id,
-                    ).where(GlobalBudget.period.in_(TEST_PERIODS))
+                    )
+                    .where(GlobalBudget.period.in_(TEST_PERIODS))
                 )
             )
         )
-        db.execute(delete(DepartmentBudget).where(
-            DepartmentBudget.global_budget_id.in_(
-                select(GlobalBudget.id).where(GlobalBudget.period.in_(TEST_PERIODS))
+        db.execute(
+            delete(DepartmentBudget).where(
+                DepartmentBudget.global_budget_id.in_(
+                    select(GlobalBudget.id).where(GlobalBudget.period.in_(TEST_PERIODS))
+                )
             )
-        ))
+        )
         db.execute(delete(GlobalBudget).where(GlobalBudget.period.in_(TEST_PERIODS)))
         db.commit()
 

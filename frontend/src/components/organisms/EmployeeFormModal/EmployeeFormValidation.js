@@ -25,12 +25,7 @@ function validateNameAndEmail(fullName, email) {
   return null
 }
 
-export const validateCreateForm = ({
-  fullName,
-  email,
-  temporaryPassword,
-  departmentId,
-}) => {
+export const validateCreateForm = ({ fullName, email, temporaryPassword, departmentId }) => {
   const nameEmailError = validateNameAndEmail(fullName, email)
   if (nameEmailError) return nameEmailError
 
@@ -50,12 +45,7 @@ export const validateCreateForm = ({
   return null
 }
 
-export const validateEditForm = ({
-  fullName,
-  email,
-  departmentId,
-  departmentRequired,
-}) => {
+export const validateEditForm = ({ fullName, email, departmentId, departmentRequired }) => {
   const nameEmailError = validateNameAndEmail(fullName, email)
   if (nameEmailError) return nameEmailError
 

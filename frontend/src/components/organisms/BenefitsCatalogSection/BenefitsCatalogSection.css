@@ -230,7 +230,8 @@
 }
 
 @keyframes skeletonPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -248,4 +249,3 @@
     transform: translateY(0);
   }
 }
-

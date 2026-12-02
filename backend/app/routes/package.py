@@ -14,8 +14,7 @@ from app.services import package_service
 router = APIRouter(tags=["packages"])
 
 _ERROR_NOT_FOUND = error_not_found(
-    "404 - Paquete, departamento o beneficio no encontrado",
-    "Paquete no encontrado",
+    "404 - Paquete, departamento o beneficio no encontrado", "Paquete no encontrado"
 )
 _ERROR_CONFLICT = error_conflict(
     "409 - Nombre duplicado en el departamento",
@@ -48,7 +47,7 @@ def list_packages(
 def get_package(
     package_id: PackageIdPath,
     _=Depends(get_current_user),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> PackageResponse:
     return package_service.get_package(db, package_id)
 
@@ -62,7 +61,7 @@ def get_package(
 )
 def create_package(
     payload: PackageCreate,
-    _admin=Depends(require_admin),
+    admin=Depends(require_admin),
     db: Session = Depends(get_db),
 ) -> PackageResponse:
     return package_service.create_package(db, payload)

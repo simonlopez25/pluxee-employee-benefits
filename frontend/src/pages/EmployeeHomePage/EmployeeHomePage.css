@@ -65,7 +65,9 @@
   text-decoration: none;
   font-weight: var(--fw-semibold);
   font-size: var(--fs-lg);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
   min-height: 72px;
 }
 

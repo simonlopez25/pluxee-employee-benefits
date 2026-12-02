@@ -9,7 +9,9 @@ from app.schemas.budget_common import Money, first_day, validate_non_negative
 
 
 class GlobalBudgetBase(BaseModel):
-    period: date = Field(description="Mes del presupuesto (cualquier día del mes se normaliza al día 1)")
+    period: date = Field(
+        description="Mes del presupuesto (cualquier día del mes se normaliza al día 1)"
+    )
     total_amount: Money = Field(
         ge=0, description="Importe total del presupuesto mensual global (>= 0)"
     )
@@ -45,8 +47,6 @@ class GlobalBudgetResponse(BaseModel):
     allocated_to_departments: Money = Field(
         description="Importe ya repartido entre los departamentos del mes"
     )
-    unallocated_amount: Money = Field(
-        description="Importe del global aún sin repartir"
-    )
+    unallocated_amount: Money = Field(description="Importe del global aún sin repartir")
     created_at: datetime = Field(description="Fecha de creación")
     updated_at: datetime = Field(description="Última actualización")

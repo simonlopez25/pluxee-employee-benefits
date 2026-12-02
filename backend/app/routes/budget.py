@@ -23,7 +23,8 @@ router = APIRouter(tags=["budgets"])
 
 _ERROR_CONFLICT = error_conflict(
     "409 - Conflicto de presupuesto (techo/suelo/global no creado)",
-    "No se puede reducir el presupuesto global a 5000.00: ya se repartieron 8000.00 entre los departamentos de 2026-11-01. Importe mínimo válido: 8000.00.",
+    "No se puede reducir el presupuesto global a 5000.00: ya se repartieron 8000.00 "
+    "entre los departamentos de 2026-11-01. Importe mínimo válido: 8000.00.",
 )
 _ERROR_NOT_FOUND = error_not_found("404 - Recurso no encontrado", "Departamento 42 no encontrado")
 _ERROR_VALIDATION = error_validation(loc=["body", "amount"], msg="amount no puede ser negativo")
@@ -31,7 +32,10 @@ _ERROR_VALIDATION = error_validation(loc=["body", "amount"], msg="amount no pued
 PeriodQuery = Annotated[
     date | None,
     Query(
-        description="Mes del presupuesto (cualquier día del mes; se normaliza al día 1). Por defecto, el primer día del mes actual."
+        description=(
+            "Mes del presupuesto (cualquier día del mes; se normaliza al día 1). "
+            "Por defecto, el primer día del mes actual."
+        )
     ),
 ]
 
@@ -45,7 +49,7 @@ PeriodQuery = Annotated[
 def get_monthly_budget(
     period: PeriodQuery = None,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> MonthlyBudgetOverview:
     if period is None:
         period = budget_service.first_day(datetime.now().date())
@@ -62,7 +66,7 @@ def get_monthly_budget(
 def upsert_global_budget(
     payload: GlobalBudgetUpsert,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> GlobalBudgetResponse:
     row = budget_service.upsert_global_budget(db, payload.period, payload.total_amount)
     return budget_service.global_budget_response(db, row)
@@ -79,7 +83,7 @@ def upsert_department_budget(
     department_id: Annotated[int, Path(description="Id del departamento")],
     payload: DepartmentBudgetUpsert,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> DepartmentBudgetResponse:
     row = budget_service.upsert_department_budget(
         db, department_id, payload.period, payload.allocated_amount
@@ -98,7 +102,7 @@ def upsert_benefit_references(
     department_id: Annotated[int, Path(description="Id del departamento")],
     payload: BenefitReferenceBulkUpdate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> DepartmentBudgetResponse:
     return budget_service.upsert_benefit_references(
         db, department_id, payload.period, payload.references

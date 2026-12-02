@@ -10,6 +10,10 @@ from app.models.user import User
 from app.schemas.auth import LoginRequest, LoginResponse, UserPublic
 
 
+def me(user: User) -> UserPublic:
+    return UserPublic.model_validate(user)
+
+
 def login(db: Session, data: LoginRequest) -> LoginResponse:
     email = data.email.strip().lower()
     user = db.scalar(select(User).where(User.email == email))

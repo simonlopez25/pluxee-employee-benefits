@@ -86,11 +86,7 @@ function ChangePasswordForm({ isForced = false, onSuccess }) {
         />
         {errorMessage && <p className="changePasswordError">{errorMessage}</p>}
         {successMessage && <p className="changePasswordSuccess">{successMessage}</p>}
-        <button
-          className="changePasswordButton"
-          type="submit"
-          disabled={isSubmitting}
-        >
+        <button className="changePasswordButton" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Guardando...' : 'Cambiar contraseña'}
         </button>
       </form>

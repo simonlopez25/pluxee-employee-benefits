@@ -148,9 +148,7 @@ def test_change_password_without_token_returns_401(client: TestClient) -> None:
     assert response.status_code == 401
 
 
-def test_me_with_valid_token_returns_200(
-    client: TestClient, auth_headers, user_factory
-) -> None:
+def test_me_with_valid_token_returns_200(client: TestClient, auth_headers, user_factory) -> None:
     user = _create_user(user_factory)
 
     response = client.get("/api/me", headers=auth_headers(user))

@@ -36,9 +36,7 @@ def create_access_token(user_id: int, role: str) -> str:
         "sub": str(user_id),
         "role": role,
         "iat": int(now.timestamp()),
-        "exp": int(
-            (now + timedelta(minutes=settings.jwt_expires_minutes)).timestamp()
-        ),
+        "exp": int((now + timedelta(minutes=settings.jwt_expires_minutes)).timestamp()),
     }
     return jwt.encode(
         payload, settings.jwt_secret.get_secret_value(), algorithm=settings.jwt_algorithm
@@ -67,9 +65,7 @@ def get_current_user(
     db: Session = Depends(get_db),
 ) -> User:
     if credentials is None:
-        raise AppError(
-            "Autenticación requerida", status_code=401, code="missing_token"
-        )
+        raise AppError("Autenticación requerida", status_code=401, code="missing_token")
 
     payload = _decode_token(credentials.credentials)
 

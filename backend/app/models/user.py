@@ -46,6 +46,4 @@ class User(Base):
     )
     is_active: Mapped[bool] = mapped_column(Boolean, server_default=true())
     deactivated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default="NOW()"
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default="NOW()")

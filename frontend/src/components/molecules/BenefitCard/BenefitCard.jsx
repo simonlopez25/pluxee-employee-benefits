@@ -4,31 +4,41 @@ import { Icon } from '../../atoms/Icon/Icon'
 import './BenefitCard.css'
 
 const getIconNameByBenefitName = (name = '') => {
-  const normalized = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const normalized = name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
   if (normalized.includes('comida') || normalized.includes('restaurante')) {
     return 'restaurant'
   }
   if (normalized.includes('transporte') || normalized.includes('viaje')) {
     return 'transport'
   }
-  if (normalized.includes('formacion') || normalized.includes('educacion') || normalized.includes('curso')) {
+  if (
+    normalized.includes('formacion') ||
+    normalized.includes('educacion') ||
+    normalized.includes('curso')
+  ) {
     return 'training'
   }
-  if (normalized.includes('salud') || normalized.includes('medico') || normalized.includes('seguro')) {
+  if (
+    normalized.includes('salud') ||
+    normalized.includes('medico') ||
+    normalized.includes('seguro')
+  ) {
     return 'health'
   }
-  if (normalized.includes('guarderia') || normalized.includes('hijo') || normalized.includes('infantil')) {
+  if (
+    normalized.includes('guarderia') ||
+    normalized.includes('hijo') ||
+    normalized.includes('infantil')
+  ) {
     return 'daycare'
   }
   return 'box'
 }
 
-export function BenefitCard({
-  benefit,
-  onEdit,
-  onToggleStatus,
-  isToggling = false,
-}) {
+export function BenefitCard({ benefit, onEdit, onToggleStatus, isToggling = false }) {
   const { id, name, description, isBasic, isActive } = benefit
   const iconName = getIconNameByBenefitName(name)
 
@@ -50,9 +60,7 @@ export function BenefitCard({
 
       <div className="benefitCardBody">
         <h3 className="benefitCardTitle">{name}</h3>
-        <p className="benefitCardDescription">
-          {description || 'Sin descripción especificada'}
-        </p>
+        <p className="benefitCardDescription">{description || 'Sin descripción especificada'}</p>
       </div>
 
       <footer className="benefitCardFooter">
@@ -77,4 +85,3 @@ export function BenefitCard({
     </article>
   )
 }
-
