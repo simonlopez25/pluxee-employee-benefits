@@ -86,6 +86,29 @@ def _act_as_admin_by_default(request):
     app.dependency_overrides.pop(get_current_user, None)
 
 
+SEED_USER_EMAILS = frozenset({
+    "admin@pluxee.test",
+    "lucia.garcia@pluxee.test",
+    "carlos.martin@pluxee.test",
+    "javier.lopez@pluxee.test",
+    "sara.diaz@pluxee.test",
+    "elena.torres@pluxee.test",
+    "pedro.sanchez@pluxee.test",
+})
+
+
+@pytest.fixture(autouse=True)
+def _cleanup_test_users():
+    yield
+    with SessionLocal() as db:
+        users = db.execute(
+            select(User).where(User.email.not_in(SEED_USER_EMAILS))
+        ).scalars().all()
+        for user in users:
+            db.delete(user)
+        db.commit()
+
+
 @pytest.fixture()
 def real_auth():
     saved = dict(app.dependency_overrides)
