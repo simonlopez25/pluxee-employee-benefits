@@ -9,6 +9,13 @@ from sqlalchemy.orm import Session
 from app.core.errors import ConflictError, NotFoundError
 from app.models import Department, DepartmentBudget, GlobalBudget
 from app.schemas.budget import DepartmentBudgetResponse, GlobalBudgetResponse
+from app.services.audit_service import (
+    audit_benefit_reference_update,
+    audit_department_budget_create,
+    audit_department_budget_update,
+    audit_global_budget_create,
+    audit_global_budget_update,
+)
 from app.services.budget_queries import (
     department_budget_detail,
     first_day,
@@ -18,7 +25,12 @@ from app.services.budget_queries import (
 ZERO = Decimal("0")
 
 
-def upsert_global_budget(db: Session, period: date, total_amount: Decimal) -> GlobalBudget:
+def upsert_global_budget(
+    db: Session,
+    period: date,
+    total_amount: Decimal,
+    actor_id: int | None = None,
+) -> GlobalBudget:
     period = first_day(period)
     row = db.scalar(select(GlobalBudget).where(GlobalBudget.period == period))
     if row is None:
@@ -30,8 +42,15 @@ def upsert_global_budget(db: Session, period: date, total_amount: Decimal) -> Gl
         db.add(row)
         db.commit()
         db.refresh(row)
+        if actor_id is not None:
+            audit_global_budget_create(db, actor_id, row)
         return row
 
+    before_data = {
+        "id": row.id,
+        "period": row.period.isoformat(),
+        "amount": str(row.amount),
+    }
     allocated = db.scalar(
         select(func.coalesce(func.sum(DepartmentBudget.amount), 0)).where(
             DepartmentBudget.global_budget_id == row.id
@@ -48,6 +67,8 @@ def upsert_global_budget(db: Session, period: date, total_amount: Decimal) -> Gl
     row.updated_at = datetime.now(UTC)
     db.commit()
     db.refresh(row)
+    if actor_id is not None:
+        audit_global_budget_update(db, actor_id, row, before_data)
     return row
 
 
@@ -64,6 +85,7 @@ def upsert_department_budget(
     department_id: int,
     period: date,
     allocated_amount: Decimal,
+    actor_id: int | None = None,
 ) -> DepartmentBudget:
     period = first_day(period)
 
@@ -112,11 +134,21 @@ def upsert_department_budget(
         db.add(row)
         db.commit()
         db.refresh(row)
+        if actor_id is not None:
+            audit_department_budget_create(db, actor_id, row)
     else:
+        before_data = {
+            "id": existing.id,
+            "global_budget_id": existing.global_budget_id,
+            "department_id": existing.department_id,
+            "amount": str(existing.amount),
+        }
         existing.amount = allocated_amount
         db.commit()
         db.refresh(existing)
         row = existing
+        if actor_id is not None:
+            audit_department_budget_update(db, actor_id, row, before_data)
     return row
 
 
@@ -138,6 +170,7 @@ def upsert_benefit_references(
     department_id: int,
     period: date,
     references: list,
+    actor_id: int | None = None,
 ) -> DepartmentBudgetResponse:
     from app.models import Benefit, BenefitBudgetReference
 
@@ -167,6 +200,22 @@ def upsert_benefit_references(
             f"(créalo primero antes de añadir referencias de beneficios)"
         )
 
+    # Capture current references for audit
+    before_refs = []
+    if actor_id is not None:
+        current_refs = db.execute(
+            select(BenefitBudgetReference).where(
+                BenefitBudgetReference.department_budget_id == department_budget.id
+            )
+        ).scalars().all()
+        before_refs = [
+            {
+                "benefit_id": ref.benefit_id,
+                "indicative_amount": str(ref.indicative_amount),
+            }
+            for ref in current_refs
+        ]
+
     for ref in references:
         if ref.indicative_amount < 0:
             raise ConflictError(
@@ -193,4 +242,15 @@ def upsert_benefit_references(
     db.commit()
     for row in rows:
         db.refresh(row)
+
+    if actor_id is not None:
+        after_refs = [
+            {
+                "benefit_id": ref.benefit_id,
+                "indicative_amount": str(ref.indicative_amount),
+            }
+            for ref in references
+        ]
+        audit_benefit_reference_update(db, actor_id, department_budget.id, before_refs, after_refs)
+
     return department_budget_detail(db, department_budget)

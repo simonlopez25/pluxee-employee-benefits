@@ -14,6 +14,12 @@ from app.models.user import User
 from app.schemas.auth import UserPublic
 from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest
 from app.services._mapping import to_public
+from app.services.audit_service import (
+    audit_user_create,
+    audit_user_deactivate,
+    audit_user_reactivate,
+    audit_user_update,
+)
 
 INVALID_CURRENT_PASSWORD = "La contraseña actual no es correcta"  # noqa: S105
 EMAIL_ALREADY_EXISTS = "Ya existe un usuario con ese correo electrónico"
@@ -45,7 +51,7 @@ def change_password(db: Session, user: User, data: ChangePasswordRequest) -> Use
     return to_public(user)
 
 
-def create_employee(db: Session, payload: UserCreate) -> UserPublic:
+def create_employee(db: Session, payload: UserCreate, actor_id: int | None = None) -> UserPublic:
     if db.scalar(select(User.id).where(User.email == payload.email)) is not None:
         raise ConflictError(EMAIL_ALREADY_EXISTS)
 
@@ -69,6 +75,10 @@ def create_employee(db: Session, payload: UserCreate) -> UserPublic:
         db.rollback()
         raise ConflictError(EMAIL_ALREADY_EXISTS) from exc
     db.refresh(user)
+
+    if actor_id is not None:
+        audit_user_create(db, actor_id, user)
+
     return to_public(user)
 
 
@@ -86,6 +96,14 @@ def update_employee(
             status_code=400,
             code="employee_inactive",
         )
+
+    before_data = {
+        "email": user.email,
+        "full_name": user.full_name,
+        "role": user.role,
+        "department_id": user.department_id,
+        "is_active": user.is_active,
+    }
 
     update_data = payload.model_dump(exclude_unset=True)
 
@@ -105,6 +123,9 @@ def update_employee(
 
     db.commit()
     db.refresh(user)
+
+    audit_user_update(db, current_user.id, user, before_data)
+
     return to_public(user)
 
 
@@ -133,6 +154,9 @@ def deactivate_employee(
     user.deactivated_at = datetime.now(UTC)
     db.commit()
     db.refresh(user)
+
+    audit_user_deactivate(db, current_user.id, user)
+
     return to_public(user)
 
 
@@ -161,6 +185,9 @@ def reactivate_employee(
     user.deactivated_at = None
     db.commit()
     db.refresh(user)
+
+    audit_user_reactivate(db, current_user.id, user)
+
     return to_public(user)
 
 
