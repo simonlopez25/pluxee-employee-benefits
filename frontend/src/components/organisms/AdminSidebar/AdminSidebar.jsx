@@ -54,6 +54,7 @@ export function AdminSidebar() {
           <NavLink
             key={item.key}
             to={item.path}
+            end
             className={({ isActive }) =>
               `sidebarNavItemBase ${isActive ? 'sidebarNavItemActive' : 'sidebarNavItem'}`
             }

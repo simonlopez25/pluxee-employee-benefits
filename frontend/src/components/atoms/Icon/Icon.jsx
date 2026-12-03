@@ -94,6 +94,13 @@ export function Icon({ name, size = 20, className = '' }) {
           <path d="M20 6 9 17l-5-5" />
         </svg>
       )
+    case 'search':
+      return (
+        <svg {...iconProps}>
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      )
     case 'catalog':
     case 'box':
       return (
