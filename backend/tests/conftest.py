@@ -97,8 +97,6 @@ SEED_USER_EMAILS = frozenset({
     "pedro.sanchez@pluxee.test",
 })
 
-# Prefijos de email que usan los tests para crear usuarios. El cleanup solo borra
-# estos, nunca usuarios de la semilla ni usuarios ajenos a la suite.
 TEST_EMAIL_PREFIXES = ("test-", "alta.", "edited.")
 
 
