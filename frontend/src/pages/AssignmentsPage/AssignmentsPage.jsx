@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
+import { CustomSelect } from '../../components/molecules/CustomSelect/CustomSelect'
 import { AssignmentsPanel } from '../../components/organisms/AssignmentsPanel/AssignmentsPanel'
+import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { usePackages } from '../../hooks/usePackages'
 import './AssignmentsPage.css'
 
@@ -12,6 +13,11 @@ export function AssignmentsPage() {
 
   const getDepartmentName = (departmentId) =>
     departments.find((item) => item.id === departmentId)?.name ?? ''
+
+  const packageOptions = packages.map((item) => ({
+    value: item.id,
+    label: `${item.name} · ${getDepartmentName(item.department_id)}`,
+  }))
 
   return (
     <AdminLayout>
@@ -27,17 +33,18 @@ export function AssignmentsPage() {
         {errorMessage && <p role="alert">{errorMessage}</p>}
 
         {!isLoading && !errorMessage && (
-          <label className="assignmentsPageField">
-            Paquete
-            <select value={selectedId} onChange={(event) => setSelectedId(event.target.value)}>
-              <option value="">Elige un paquete</option>
-              {packages.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {`${item.name} · ${getDepartmentName(item.department_id)}`}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="assignmentsPageField">
+            <label htmlFor="assignmentsPackage" className="assignmentsPageLabel">
+              Paquete
+            </label>
+            <CustomSelect
+              id="assignmentsPackage"
+              value={selectedId}
+              onChange={setSelectedId}
+              options={packageOptions}
+              placeholder="Elige un paquete"
+            />
+          </div>
         )}
 
         {selectedPackage && (
