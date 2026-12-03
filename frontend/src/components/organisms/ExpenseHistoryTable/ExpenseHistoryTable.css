@@ -1,0 +1,18 @@
+.expenseHistoryTableContainer {
+  width: 100%;
+}
+
+.expenseHistoryReason {
+  font-style: italic;
+  color: var(--color-text-secondary, #555);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.expenseHistoryNone {
+  color: var(--color-text-muted, #999);
+}

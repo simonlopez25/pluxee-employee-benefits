@@ -1,0 +1,194 @@
+.expenseHistoryPage {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.expenseHistoryHeader {
+  margin-bottom: 24px;
+}
+
+.expenseHistoryTitle {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text, #222);
+}
+
+.expenseHistorySubtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-secondary, #555);
+}
+
+.expenseHistorySearch {
+  background: var(--color-bg-subtle, #f5f5f5);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.expenseHistorySearchField {
+  max-width: 480px;
+}
+
+.expenseHistorySearchLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text, #222);
+}
+
+.expenseHistorySearchInputWrapper {
+  display: flex;
+  gap: 12px;
+}
+
+.expenseHistorySearchInput {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #222);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.expenseHistorySearchInput:focus {
+  outline: none;
+  border-color: var(--color-primary, #0066cc);
+  box-shadow: 0 0 0 3px var(--color-primary-light, rgba(0, 102, 204, 0.15));
+}
+
+.expenseHistorySearchInput::placeholder {
+  color: var(--color-text-muted, #999);
+}
+
+.expenseHistorySearchBtn {
+  white-space: nowrap;
+}
+
+.expenseHistoryAlert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.expenseHistoryAlertSuccess {
+  background: var(--color-success-bg, #e8f5e9);
+  border: 1px solid var(--color-success-border, #c8e6c9);
+  color: var(--color-success-text, #2e7d32);
+}
+
+.expenseHistoryAlertError {
+  background: var(--color-error-bg, #fdeaea);
+  border: 1px solid var(--color-error-border, #f5c6cb);
+  color: var(--color-error-text, #c62828);
+}
+
+.expenseHistoryAlertIcon {
+  flex-shrink: 0;
+}
+
+.expenseHistoryAlertText {
+  flex: 1;
+}
+
+.expenseHistoryAlertDismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.expenseHistoryAlertDismiss:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.expenseHistoryRetryButton {
+  margin-left: 8px;
+}
+
+.expenseHistoryTableWrapper {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.expenseHistoryTableTitle {
+  margin: 0;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text, #222);
+  border-bottom: 1px solid var(--color-border, #e0e0e0);
+  background: var(--color-bg-subtle, #f5f5f5);
+}
+
+.expenseHistoryEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 12px;
+  color: var(--color-text-muted, #999);
+}
+
+.expenseHistoryEmptyIcon {
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+.expenseHistoryEmptyTitle {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text, #222);
+}
+
+.expenseHistoryEmptyText {
+  margin: 0;
+  font-size: 15px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .expenseHistoryPage {
+    padding: 16px;
+  }
+
+  .expenseHistoryTitle {
+    font-size: 22px;
+  }
+
+  .expenseHistorySearchInputWrapper {
+    flex-direction: column;
+  }
+
+  .expenseHistorySearchBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

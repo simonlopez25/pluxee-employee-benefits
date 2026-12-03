@@ -1,0 +1,112 @@
+.auditLogsPage {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.auditLogsHeader {
+  margin-bottom: 24px;
+}
+
+.auditLogsTitle {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text, #222);
+}
+
+.auditLogsSubtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-secondary, #555);
+}
+
+.auditLogsAlert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.auditLogsAlertSuccess {
+  background: var(--color-success-bg, #e8f5e9);
+  border: 1px solid var(--color-success-border, #c8e6c9);
+  color: var(--color-success-text, #2e7d32);
+}
+
+.auditLogsAlertError {
+  background: var(--color-error-bg, #fdeaea);
+  border: 1px solid var(--color-error-border, #f5c6cb);
+  color: var(--color-error-text, #c62828);
+}
+
+.auditLogsAlertIcon {
+  flex-shrink: 0;
+}
+
+.auditLogsAlertText {
+  flex: 1;
+}
+
+.auditLogsAlertDismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.auditLogsAlertDismiss:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.auditLogsRetryButton {
+  margin-left: 8px;
+}
+
+.auditLogsFiltersSection {
+  margin-bottom: 16px;
+}
+
+.auditLogsToggleFilters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 8px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #222);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s ease;
+}
+
+.auditLogsToggleFilters:hover {
+  background: var(--color-bg-hover, #f0f0f0);
+  border-color: var(--color-primary, #0066cc);
+  color: var(--color-primary, #0066cc);
+}
+
+@media (max-width: 768px) {
+  .auditLogsPage {
+    padding: 16px;
+  }
+
+  .auditLogsTitle {
+    font-size: 22px;
+  }
+}
