@@ -66,7 +66,7 @@ def _translate_error(error: dict) -> dict:
         else:
             message = error.get("msg", "")
             if message.startswith("Value error, "):
-                message = message[len("Value error, "):]
+                message = message[len("Value error, ") :]
     else:
         template = _VALIDATION_MESSAGES.get(error_type)
         if template is None:

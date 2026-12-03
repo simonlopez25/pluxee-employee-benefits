@@ -12,7 +12,13 @@ vi.mock('../../services/http', async (importOriginal) => {
   return { ...actual, patchJson: vi.fn() }
 })
 
-const employeeUser = { id: 2, full_name: 'Lucía', email: 'lucia@pluxee.test', role: 'EMPLOYEE', must_change_password: false }
+const employeeUser = {
+  id: 2,
+  full_name: 'Lucía',
+  email: 'lucia@pluxee.test',
+  role: 'EMPLOYEE',
+  must_change_password: false,
+}
 
 function setupAuth(overrides = {}) {
   const updateMustChangePasswordMock = vi.fn()
@@ -61,7 +67,9 @@ describe('ChangePasswordForm', () => {
     await user.type(screen.getByLabelText('Confirmar nueva contraseña'), 'Otra123!')
     await user.click(screen.getByRole('button', { name: 'Cambiar contraseña' }))
 
-    expect(await screen.findByText('La nueva contraseña y su confirmación no coinciden')).toBeInTheDocument()
+    expect(
+      await screen.findByText('La nueva contraseña y su confirmación no coinciden')
+    ).toBeInTheDocument()
     expect(patchJson).not.toHaveBeenCalled()
   })
 
@@ -75,7 +83,9 @@ describe('ChangePasswordForm', () => {
     await user.type(screen.getByLabelText('Confirmar nueva contraseña'), 'corta')
     await user.click(screen.getByRole('button', { name: 'Cambiar contraseña' }))
 
-    expect(await screen.findByText('La nueva contraseña debe tener al menos 10 caracteres')).toBeInTheDocument()
+    expect(
+      await screen.findByText('La nueva contraseña debe tener al menos 10 caracteres')
+    ).toBeInTheDocument()
   })
 
   it('muestra error cuando la nueva iguala a la actual', async () => {
@@ -88,7 +98,9 @@ describe('ChangePasswordForm', () => {
     await user.type(screen.getByLabelText('Confirmar nueva contraseña'), 'Prueba123!')
     await user.click(screen.getByRole('button', { name: 'Cambiar contraseña' }))
 
-    expect(await screen.findByText('La nueva contraseña debe ser diferente a la actual')).toBeInTheDocument()
+    expect(
+      await screen.findByText('La nueva contraseña debe ser diferente a la actual')
+    ).toBeInTheDocument()
   })
 
   it('envía patchJson con los datos correctos y muestra éxito', async () => {
@@ -117,7 +129,7 @@ describe('ChangePasswordForm', () => {
     const user = userEvent.setup()
     setupAuth()
     patchJson.mockRejectedValue(
-      new ApiError('invalid_current_password', 'La contraseña actual no es correcta', 400),
+      new ApiError('invalid_current_password', 'La contraseña actual no es correcta', 400)
     )
     render(<ChangePasswordForm isForced={false} />)
 
@@ -133,7 +145,11 @@ describe('ChangePasswordForm', () => {
     const user = userEvent.setup()
     setupAuth()
     let resolvePatch
-    patchJson.mockReturnValue(new Promise((resolve) => { resolvePatch = resolve }))
+    patchJson.mockReturnValue(
+      new Promise((resolve) => {
+        resolvePatch = resolve
+      })
+    )
     render(<ChangePasswordForm isForced={false} />)
 
     await user.type(screen.getByLabelText('Contraseña actual'), 'Prueba123!')
@@ -145,7 +161,7 @@ describe('ChangePasswordForm', () => {
 
     resolvePatch({})
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Cambiar contraseña' })).not.toBeDisabled(),
+      expect(screen.getByRole('button', { name: 'Cambiar contraseña' })).not.toBeDisabled()
     )
   })
 })

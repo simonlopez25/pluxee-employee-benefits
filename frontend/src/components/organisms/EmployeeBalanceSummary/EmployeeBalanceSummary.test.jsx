@@ -35,7 +35,7 @@ describe('EmployeeBalanceSummary', () => {
           consumed_total: '0.00',
           available_total: '0.00',
         }}
-      />,
+      />
     )
 
     expect(screen.getByText('Saldo disponible').nextElementSibling).toHaveTextContent('0,00 €')

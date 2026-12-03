@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ProtectedRoute from '../components/ProtectedRoute'
 import PasswordChangeGuard from '../components/PasswordChangeGuard'
@@ -16,13 +16,13 @@ import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeL
 
 function ChangePasswordRoute() {
   const { user } = useAuth()
+  const navigate = useNavigate()
+
   return (
     <ChangePasswordForm
       isForced={true}
       onSuccess={() =>
-        window.location.assign(
-          user?.role === 'ADMIN' ? '/dashboard' : '/empleado'
-        )
+        navigate(user?.role === 'ADMIN' ? '/dashboard' : '/employee', { replace: true })
       }
     />
   )
@@ -37,7 +37,7 @@ export function AppRoutes() {
         <Route path="/change-password" element={<ChangePasswordRoute />} />
       </Route>
 
-      <Route element={<ProtectedRoute role="ADMIN" />}>
+      <Route element={<ProtectedRoute allowedRole="ADMIN" />}>
         <Route element={<PasswordChangeGuard />}>
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/employees" element={<EmployeesPage />} />
@@ -75,11 +75,11 @@ export function AppRoutes() {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role="EMPLOYEE" />}>
+      <Route element={<ProtectedRoute allowedRole="EMPLOYEE" />}>
         <Route element={<PasswordChangeGuard />}>
           <Route element={<EmployeeLayout />}>
-            <Route path="/empleado" element={<EmployeeHomePage />} />
-            <Route path="/empleado/beneficios" element={<EmployeePackagesPage />} />
+            <Route path="/employee" element={<EmployeeHomePage />} />
+            <Route path="/employee/benefits" element={<EmployeePackagesPage />} />
           </Route>
         </Route>
       </Route>
@@ -90,6 +90,10 @@ export function AppRoutes() {
           <Route path="/perfil" element={<Navigate to="/profile" replace />} />
         </Route>
       </Route>
+
+      {/* NUEVAS: rutas antiguas del empleado, redirigidas a las nuevas */}
+      <Route path="/empleado" element={<Navigate to="/employee" replace />} />
+      <Route path="/empleado/beneficios" element={<Navigate to="/employee/benefits" replace />} />
 
       <Route path="/" element={<Navigate to="/catalog" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />

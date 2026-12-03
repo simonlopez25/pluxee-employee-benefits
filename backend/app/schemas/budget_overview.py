@@ -10,7 +10,11 @@ from app.schemas.budget_department import DepartmentBudgetResponse
 
 class MonthlyBudgetOverview(BaseModel):
     period: date = Field(description="Mes consultado (día 1)")
-    total_amount: Money = Field(description="Presupuesto global del mes (0 si no está configurado)")
+    total_amount: Money = Field(
+        description=(
+            "Presupuesto global del mes (0 si no está configurado)"
+        ),
+    )
     allocated_to_departments: Money = Field(
         description="Suma de los presupuestos departamentales del mes"
     )

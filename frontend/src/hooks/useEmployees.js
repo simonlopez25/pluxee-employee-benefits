@@ -13,10 +13,7 @@ export function useEmployees() {
     let isCancelled = false
     const loadEmployees = async () => {
       try {
-        const [usersData, departmentsData] = await Promise.all([
-          getUsers(),
-          getDepartments(),
-        ])
+        const [usersData, departmentsData] = await Promise.all([getUsers(), getDepartments()])
         if (!isCancelled) {
           setEmployees(usersData)
           setDepartments(departmentsData)

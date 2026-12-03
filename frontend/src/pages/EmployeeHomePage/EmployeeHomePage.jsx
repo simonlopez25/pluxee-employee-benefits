@@ -30,13 +30,11 @@ export function EmployeeHomePage() {
         </div>
 
         <aside className="employee-home__side-col">
-          <Link to="/empleado/beneficios" className="employee-home__action-card">
+          <Link to="/employee/benefits" className="employee-home__action-card">
             <div className="employee-home__action-card-icon">
               <Icon name="gift" size={20} />
             </div>
-            <span className="employee-home__action-card-label">
-              Mis beneficios
-            </span>
+            <span className="employee-home__action-card-label">Mis beneficios</span>
           </Link>
         </aside>
       </div>

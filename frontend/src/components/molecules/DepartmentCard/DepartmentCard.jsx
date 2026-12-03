@@ -4,7 +4,7 @@ import { Icon } from '../../atoms/Icon/Icon'
 import {
   formatEmployeeLabel,
   formatPackagesSummary,
-  formatBudgetLabel
+  formatBudgetLabel,
 } from './departmentCardFormatters'
 import './DepartmentCard.css'
 
@@ -42,9 +42,7 @@ export function DepartmentCard({ department, onEdit }) {
         <div className="departmentCardMeta">
           <div className="departmentCardMetaRow">
             <span className="departmentCardMetaLabel">Empleados</span>
-            <span className="departmentCardMetaValue">
-              {formatEmployeeLabel(employeeCount)}
-            </span>
+            <span className="departmentCardMetaValue">{formatEmployeeLabel(employeeCount)}</span>
           </div>
 
           <div className="departmentCardMetaRow">

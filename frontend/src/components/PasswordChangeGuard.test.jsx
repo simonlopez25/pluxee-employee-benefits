@@ -33,7 +33,7 @@ describe('PasswordChangeGuard', () => {
           </Route>
           <Route path="/change-password" element={<div>Cambio</div>} />
         </Routes>
-      </MemoryRouter>,
+      </MemoryRouter>
     )
     expect(screen.queryByText('Admin')).not.toBeInTheDocument()
     expect(screen.getByText('Cambio')).toBeInTheDocument()
@@ -48,7 +48,7 @@ describe('PasswordChangeGuard', () => {
             <Route path="/admin" element={<div>Admin</div>} />
           </Route>
         </Routes>
-      </MemoryRouter>,
+      </MemoryRouter>
     )
     expect(screen.getByText('Admin')).toBeInTheDocument()
   })

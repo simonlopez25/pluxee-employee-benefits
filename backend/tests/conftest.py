@@ -62,9 +62,7 @@ def _dispose_engine():
 def _seed_user(role: str) -> User:
     db = SessionLocal()
     try:
-        user = db.scalar(
-            select(User).where(User.role == role, User.is_active.is_(True)).limit(1)
-        )
+        user = db.scalar(select(User).where(User.role == role, User.is_active.is_(True)).limit(1))
     finally:
         db.close()
     assert user is not None, f"No hay usuario {role} activo en la BD (¿falta el seed?)"
@@ -120,6 +118,7 @@ def auth_headers() -> Callable[[User], dict[str, str]]:
     def _headers(user: User) -> dict[str, str]:
         token = create_access_token(user.id, user.role)
         return {"Authorization": f"Bearer {token}"}
+
     return _headers
 
 
@@ -148,6 +147,7 @@ def user_factory() -> Callable[..., User]:
             db.commit()
             db.refresh(user)
             return user
+
     return _create
 
 
@@ -160,4 +160,5 @@ def delete_users() -> Callable[..., None]:
                 if user:
                     db.delete(user)
             db.commit()
+
     return _delete

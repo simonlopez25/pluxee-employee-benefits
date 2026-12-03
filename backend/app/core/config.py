@@ -85,8 +85,7 @@ class Settings(BaseSettings):
                 missing.append("DB_PORT")
             if missing:
                 raise ValueError(
-                    "Database is not configured: set DATABASE_URL or "
-                    + ", ".join(missing)
+                    "Database is not configured: set DATABASE_URL or " + ", ".join(missing)
                 )
         return self
 
@@ -115,10 +114,7 @@ class Settings(BaseSettings):
 
     @property
     def migration_database_url(self) -> URL:
-        raw = (
-            self.database_url_unpooled.strip()
-            or self.database_url.strip()
-        )
+        raw = self.database_url_unpooled.strip() or self.database_url.strip()
         if not raw:
             return self.app_database_url
         return self._to_engine_url(raw)

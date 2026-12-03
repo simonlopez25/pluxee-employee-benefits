@@ -1,5 +1,13 @@
-import { createContext, useContext, useState } from 'react'
-import { clearToken, clearUser, getToken, postJson, setToken, USER_KEY } from '../services/http'
+import { createContext, useContext, useEffect, useState } from 'react'
+import {
+  AUTH_EXPIRED_EVENT,
+  clearToken,
+  clearUser,
+  getToken,
+  postJson,
+  setToken,
+  USER_KEY,
+} from '../services/http'
 
 const AuthContext = createContext(null)
 
@@ -17,6 +25,16 @@ function readStoredUser() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser)
+
+  useEffect(() => {
+    function handleAuthExpired() {
+      clearToken()
+      clearUser()
+      setUser(null)
+    }
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired)
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired)
+  }, [])
 
   async function login(email, password) {
     const data = await postJson('/login', { email, password })

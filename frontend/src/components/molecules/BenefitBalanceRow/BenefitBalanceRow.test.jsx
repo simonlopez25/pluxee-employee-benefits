@@ -23,29 +23,23 @@ describe('BenefitBalanceRow', () => {
   })
 
   it('distingue un beneficio básico de uno flexible', () => {
-    const { rerender } = render(
-      <BenefitBalanceRow benefit={BENEFIT} packageAssigned={150} />,
-    )
+    const { rerender } = render(<BenefitBalanceRow benefit={BENEFIT} packageAssigned={150} />)
     expect(screen.getByText('Beneficio básico')).toBeInTheDocument()
 
-    rerender(
-      <BenefitBalanceRow benefit={{ ...BENEFIT, is_basic: false }} packageAssigned={150} />,
-    )
+    rerender(<BenefitBalanceRow benefit={{ ...BENEFIT, is_basic: false }} packageAssigned={150} />)
     expect(screen.getByText('Beneficio flexible')).toBeInTheDocument()
   })
 
   it('rellena la barra según lo consumido sobre el total del paquete', () => {
     const { container } = render(
-      <BenefitBalanceRow benefit={{ ...BENEFIT, consumed: '50.00' }} packageAssigned={100} />,
+      <BenefitBalanceRow benefit={{ ...BENEFIT, consumed: '50.00' }} packageAssigned={100} />
     )
 
     expect(container.querySelector('.progressSvgFill')).toHaveAttribute('width', '50')
   })
 
   it('con el paquete asignado a cero deja la barra vacía sin romperse', () => {
-    const { container } = render(
-      <BenefitBalanceRow benefit={BENEFIT} packageAssigned={0} />,
-    )
+    const { container } = render(<BenefitBalanceRow benefit={BENEFIT} packageAssigned={0} />)
 
     expect(container.querySelector('.progressSvgFill')).toHaveAttribute('width', '0')
   })

@@ -23,7 +23,7 @@ function renderPage() {
   return render(
     <MemoryRouter>
       <EmployeeHomePage />
-    </MemoryRouter>,
+    </MemoryRouter>
   )
 }
 
@@ -59,7 +59,7 @@ describe('EmployeeHomePage', () => {
     renderPage()
 
     const link = await screen.findByRole('link', { name: /Mis beneficios/ })
-    expect(link).toHaveAttribute('href', '/empleado/beneficios')
+    expect(link).toHaveAttribute('href', '/employee/benefits')
   })
 
   it('muestra el error si falla la carga del saldo', async () => {
@@ -67,7 +67,7 @@ describe('EmployeeHomePage', () => {
     renderPage()
 
     expect(
-      await screen.findByText('No se pudo cargar tu saldo. Inténtalo de nuevo.'),
+      await screen.findByText('No se pudo cargar tu saldo. Inténtalo de nuevo.')
     ).toBeInTheDocument()
   })
 })

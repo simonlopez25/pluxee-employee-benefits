@@ -79,7 +79,7 @@ function renderPage() {
   return render(
     <MemoryRouter initialEntries={['/employees']}>
       <EmployeesPage />
-    </MemoryRouter>,
+    </MemoryRouter>
   )
 }
 
@@ -94,21 +94,17 @@ describe('EmployeesPage', () => {
     const { container } = render(
       <MemoryRouter initialEntries={['/employees']}>
         <EmployeesPage />
-      </MemoryRouter>,
+      </MemoryRouter>
     )
 
     expect(screen.getByRole('heading', { name: 'Empleados' })).toBeInTheDocument()
-    expect(
-      container.querySelectorAll('.employeesSkeletonRow').length > 0,
-    ).toBe(true)
+    expect(container.querySelectorAll('.employeesSkeletonRow').length > 0).toBe(true)
   })
 
   it('renderiza la tabla de empleados activos e inactivos', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument()
     expect(within(screen.getByRole('table')).getByText('Admin User')).toBeInTheDocument()
     const activeBadges = screen.getAllByText('Activo')
@@ -120,9 +116,7 @@ describe('EmployeesPage', () => {
   it('muestra el conteo de empleados', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('3')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('3')).toBeInTheDocument())
     const badge = document.querySelector('.employeesCountBadge')
     expect(badge).not.toBeNull()
     expect(badge.textContent).toContain('3')
@@ -132,17 +126,13 @@ describe('EmployeesPage', () => {
   it('muestra el departamento asignado', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Ingeniería')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Ingeniería')).toBeInTheDocument())
   })
 
   it('muestra guión cuando no hay departamento', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument())
     const row = getRowByName('Carlos Ruiz')
     expect(row).toHaveTextContent('—')
   })
@@ -150,9 +140,7 @@ describe('EmployeesPage', () => {
   it('muestra fecha de baja para empleados inactivos', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument())
     expect(screen.getByText(/20\/11\/2026/)).toBeInTheDocument()
   })
 
@@ -160,7 +148,7 @@ describe('EmployeesPage', () => {
     renderPage()
 
     await waitFor(() =>
-      expect(within(screen.getByRole('table')).getByText('Admin User')).toBeInTheDocument(),
+      expect(within(screen.getByRole('table')).getByText('Admin User')).toBeInTheDocument()
     )
     const adminRow = getRowByName('Admin User')
     expect(adminRow).toHaveTextContent('Tú (administrador)')
@@ -171,9 +159,7 @@ describe('EmployeesPage', () => {
   it('los empleados activos tienen botón Editar y Dar de baja', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     const luciaRow = getRowByName('Lucía García')
     expect(within(luciaRow).getByText('Editar')).toBeInTheDocument()
     expect(within(luciaRow).getByText('Dar de baja')).toBeInTheDocument()
@@ -182,29 +168,21 @@ describe('EmployeesPage', () => {
   it('abre el modal de edición al hacer clic en Editar', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     const luciaRow = getRowByName('Lucía García')
     await userEvent.click(within(luciaRow).getByText('Editar'))
 
-    expect(
-      screen.getByRole('heading', { name: /editar empleado/i }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /editar empleado/i })).toBeInTheDocument()
   })
 
   it('abre el modal de baja al hacer clic en Dar de baja', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     const luciaRow = getRowByName('Lucía García')
     await userEvent.click(within(luciaRow).getByText('Dar de baja'))
 
-    expect(
-      screen.getByText(/dar de baja a lucía garcía/i),
-    ).toBeInTheDocument()
+    expect(screen.getByText(/dar de baja a lucía garcía/i)).toBeInTheDocument()
   })
 
   it('muestra estado vacío cuando no hay empleados', async () => {
@@ -212,30 +190,22 @@ describe('EmployeesPage', () => {
     renderPage()
 
     await waitFor(() =>
-      expect(screen.getByText('No hay empleados registrados')).toBeInTheDocument(),
+      expect(screen.getByText('No hay empleados registrados')).toBeInTheDocument()
     )
   })
 
   it('muestra mensaje de error y botón reintentar al fallar la carga', async () => {
-    mockGetUsers.mockRejectedValueOnce(
-      new Error('Error al cargar la plantilla de empleados'),
-    )
+    mockGetUsers.mockRejectedValueOnce(new Error('Error al cargar la plantilla de empleados'))
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText(/error al cargar/i)).toBeInTheDocument(),
-    )
-    expect(
-      screen.getByRole('button', { name: 'Reintentar' }),
-    ).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText(/error al cargar/i)).toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument()
   })
 
   it('actualiza un empleado y recarga al guardar cambios', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     const luciaRow = getRowByName('Lucía García')
     await userEvent.click(within(luciaRow).getByText('Editar'))
 
@@ -245,30 +215,24 @@ describe('EmployeesPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
-    await waitFor(() =>
-      expect(mockUpdateUser).toHaveBeenCalledWith(1, expect.any(Object)),
-    )
+    await waitFor(() => expect(mockUpdateUser).toHaveBeenCalledWith(1, expect.any(Object)))
     expect(screen.getByText('Empleado actualizado correctamente')).toBeInTheDocument()
   })
 
   it('da de baja a un empleado al confirmar', async () => {
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText('Lucía García')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Lucía García')).toBeInTheDocument())
     const luciaRow = getRowByName('Lucía García')
     await userEvent.click(within(luciaRow).getByText('Dar de baja'))
 
     await userEvent.click(
       within(screen.getByRole('dialog')).getByRole('button', {
         name: /dar de baja/i,
-      }),
+      })
     )
 
-    await waitFor(() =>
-      expect(mockDeactivateUser).toHaveBeenCalledWith(1),
-    )
+    await waitFor(() => expect(mockDeactivateUser).toHaveBeenCalledWith(1))
     expect(screen.getByText('Empleado dado de baja correctamente')).toBeInTheDocument()
   })
 
@@ -276,7 +240,7 @@ describe('EmployeesPage', () => {
     renderPage()
 
     await waitFor(() =>
-      expect(within(screen.getByRole('table')).getByText('Admin User')).toBeInTheDocument(),
+      expect(within(screen.getByRole('table')).getByText('Admin User')).toBeInTheDocument()
     )
     const adminRow = getRowByName('Admin User')
     expect(within(adminRow).queryByText('Dar de baja')).not.toBeInTheDocument()

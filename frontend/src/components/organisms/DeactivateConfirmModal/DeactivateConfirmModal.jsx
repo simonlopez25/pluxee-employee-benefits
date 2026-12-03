@@ -3,12 +3,7 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './DeactivateConfirmModal.css'
 
-function DeactivateConfirmDialogContent({
-  onClose,
-  onConfirm,
-  employee,
-  isSubmitting,
-}) {
+function DeactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmitting }) {
   const employeeName = employee?.fullName || 'este empleado'
 
   useEffect(() => {
@@ -31,7 +26,6 @@ function DeactivateConfirmDialogContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="deactivateModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <header className="deactivateModalHeader">
         <div className="deactivateModalHeaderInfo">
@@ -79,12 +73,7 @@ function DeactivateConfirmDialogContent({
       </div>
 
       <footer className="deactivateModalFooter">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onClose}
-          disabled={isSubmitting}
-        >
+        <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
           Cancelar
         </Button>
         <Button
@@ -113,7 +102,16 @@ export function DeactivateConfirmModal({
   }
 
   return (
-    <div className="deactivateModalBackdrop" onClick={onClose}>
+    <div
+      className="deactivateModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DeactivateConfirmDialogContent
         onClose={onClose}
         onConfirm={onConfirm}

@@ -122,7 +122,9 @@
   border: 1px solid #d1d5db;
   border-radius: 10px;
   padding: 10px 14px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   outline: none;
 }
 
