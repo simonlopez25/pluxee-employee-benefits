@@ -7,11 +7,11 @@ export function EmployeeSidebar({ open = false, onClose }) {
   const { user, logout } = useAuth()
 
   const menuItems = [
-    { key: 'inicio', label: 'Inicio', path: '/empleado', icon: 'home' },
+    { key: 'inicio', label: 'Inicio', path: '/employee', icon: 'home' },
     {
       key: 'beneficios',
       label: 'Beneficios y paquetes',
-      path: '/empleado/beneficios',
+      path: '/employee/benefits',
       icon: 'catalog',
     },
   ]
