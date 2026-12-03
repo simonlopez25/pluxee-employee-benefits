@@ -10,6 +10,7 @@ import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage'
 import { GroupsPage } from '../pages/GroupsPage/GroupsPage'
 import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
+import { AssignmentsPage } from '../pages/AssignmentsPage/AssignmentsPage'
 import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
 import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
 import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout'
@@ -56,15 +57,7 @@ export function AppRoutes() {
           <Route path="/groups" element={<GroupsPage />} />
           <Route path="/budgets" element={<BudgetsPage />} />
           <Route path="/catalog" element={<BenefitsCatalogPage />} />
-          <Route
-            path="/assignments"
-            element={
-              <PlaceholderPage
-                title="Asignaciones"
-                description="Asignaciones de paquetes a empleados y equipos."
-              />
-            }
-          />
+          <Route path="/assignments" element={<AssignmentsPage />} />
           <Route
             path="/expenses"
             element={
