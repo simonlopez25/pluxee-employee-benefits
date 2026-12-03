@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import or_, select
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 TEST_ENV_FILE = BACKEND_ROOT / ".env.test"
@@ -96,13 +96,24 @@ SEED_USER_EMAILS = frozenset({
     "pedro.sanchez@pluxee.test",
 })
 
+# Prefijos de email que usan los tests para crear usuarios. El cleanup solo borra
+# estos, nunca usuarios de la semilla ni usuarios ajenos a la suite.
+TEST_EMAIL_PREFIXES = ("test-", "alta.", "edited.")
+
 
 @pytest.fixture(autouse=True)
 def _cleanup_test_users():
+    """Borra únicamente los usuarios creados por los tests (por prefijo de email).
+
+    No toca los usuarios de la semilla (SEED_USER_EMAILS) ni usuarios externos.
+    La BD de tests es una rama Neon compartida y los emails de prueba son únicos:
+    la suite debe ejecutarse en exclusiva, no admite ejecución concurrente.
+    """
     yield
     with SessionLocal() as db:
+        test_prefixes = [User.email.startswith(prefix) for prefix in TEST_EMAIL_PREFIXES]
         users = db.execute(
-            select(User).where(User.email.not_in(SEED_USER_EMAILS))
+            select(User).where(User.email.not_in(SEED_USER_EMAILS), or_(*test_prefixes))
         ).scalars().all()
         for user in users:
             db.delete(user)
