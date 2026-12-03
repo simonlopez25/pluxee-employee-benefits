@@ -12,7 +12,7 @@ function renderWithRouter(initialPath, role) {
       <Routes>
         <Route path="/login" element={<p>pantalla-login</p>} />
         <Route path="/dashboard" element={<p>panel-admin</p>} />
-        <Route path="/empleado" element={<p>panel-empleado</p>} />
+        <Route path="/employee" element={<p>panel-empleado</p>} />
         <Route element={<ProtectedRoute allowedRole={role} />}>
           <Route path="/protegida" element={<p>contenido-protegido</p>} />
         </Route>
@@ -49,7 +49,7 @@ describe('ProtectedRoute', () => {
     expect(screen.getByText('contenido-protegido')).toBeInTheDocument()
   })
 
-  it('empleado en ruta de admin redirige a /empleado', () => {
+  it('empleado en ruta de admin redirige a /employee', () => {
     useAuth.mockReturnValue({
       user: { role: 'EMPLOYEE' },
       isAuthenticated: true,

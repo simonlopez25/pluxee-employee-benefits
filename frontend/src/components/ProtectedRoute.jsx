@@ -9,7 +9,7 @@ function ProtectedRoute({ allowedRole }) {
   }
 
   if (allowedRole && user.role !== allowedRole) {
-    return <Navigate to={user.role === 'ADMIN' ? '/dashboard' : '/empleado'} replace />
+    return <Navigate to={user.role === 'ADMIN' ? '/dashboard' : '/employee'} replace />
   }
 
   return <Outlet />

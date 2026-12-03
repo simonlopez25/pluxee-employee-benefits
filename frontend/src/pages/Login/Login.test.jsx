@@ -52,11 +52,11 @@ describe('Login', () => {
     expect(navigateMock).toHaveBeenCalledWith('/dashboard', { replace: true })
   })
 
-  it('si ya hay sesión de empleado redirige a /empleado', () => {
+  it('si ya hay sesión de empleado redirige a /employee', () => {
     setupAuth({ user: { role: 'EMPLOYEE' }, isAuthenticated: true })
     render(<Login />)
 
-    expect(navigateMock).toHaveBeenCalledWith('/empleado', { replace: true })
+    expect(navigateMock).toHaveBeenCalledWith('/employee', { replace: true })
   })
 
   it('envía credenciales al hacer submit', async () => {
