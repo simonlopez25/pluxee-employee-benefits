@@ -10,10 +10,5 @@ export function Badge({ variant = 'default', children, className = '' }) {
 
   const selectedClass = variantClassMap[variant] || 'badgeDefault'
 
-  return (
-    <span className={`badgeBase ${selectedClass} ${className}`.trim()}>
-      {children}
-    </span>
-  )
+  return <span className={`badgeBase ${selectedClass} ${className}`.trim()}>{children}</span>
 }
-

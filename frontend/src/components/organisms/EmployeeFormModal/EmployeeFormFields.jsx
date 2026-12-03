@@ -33,7 +33,6 @@ export function EmployeeFormFields({
           onChange={handleFullNameChange}
           className={`employeeModalInput ${errorField === 'fullName' ? 'employeeModalInputError' : ''}`}
           disabled={isSubmitting}
-          autoFocus
         />
         {errorField === 'fullName' && (
           <span className="employeeModalErrorMessage">{validationError}</span>

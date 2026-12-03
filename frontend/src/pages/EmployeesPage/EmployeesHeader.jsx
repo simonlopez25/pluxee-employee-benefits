@@ -7,8 +7,7 @@ export function EmployeesHeader({ onCreate }) {
       <div className="employeesHeaderContent">
         <h1 className="employeesTitle">Empleados</h1>
         <p className="employeesSubtitle">
-          Gestión de la plantilla: alta, edición de datos y baja lógica de
-          empleados.
+          Gestión de la plantilla: alta, edición de datos y baja lógica de empleados.
         </p>
       </div>
       <div className="employeesHeaderActions">

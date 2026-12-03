@@ -33,34 +33,24 @@ export function EmployeeTable({
             <th className="employeesTableCell">Departamento</th>
             <th className="employeesTableCell">Estado</th>
             <th className="employeesTableCell">Fecha de baja</th>
-            <th className="employeesTableCell employeesTableActions">
-              Acciones
-            </th>
+            <th className="employeesTableCell employeesTableActions">Acciones</th>
           </tr>
         </thead>
         <tbody>
           {employees.map((employee) => (
             <tr key={employee.id} className="employeesTableRow">
               <td className="employeesTableCell">
-                <span className="employeesTableName">
-                  {employee.fullName}
-                </span>
+                <span className="employeesTableName">{employee.fullName}</span>
               </td>
               <td className="employeesTableCell">{employee.email}</td>
               <td className="employeesTableCell">
-                <Badge
-                  variant={employee.role === 'ADMIN' ? 'basic' : 'default'}
-                >
+                <Badge variant={employee.role === 'ADMIN' ? 'basic' : 'default'}>
                   {employee.role === 'ADMIN' ? 'Administrador' : 'Empleado'}
                 </Badge>
               </td>
+              <td className="employeesTableCell">{getDepartmentName(employee.departmentId)}</td>
               <td className="employeesTableCell">
-                {getDepartmentName(employee.departmentId)}
-              </td>
-              <td className="employeesTableCell">
-                <Badge
-                  variant={employee.isActive ? 'active' : 'inactive'}
-                >
+                <Badge variant={employee.isActive ? 'active' : 'inactive'}>
                   {STATUS_LABELS[employee.isActive]}
                 </Badge>
               </td>

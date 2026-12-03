@@ -3,11 +3,7 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import { PackageFormModal } from '../PackageFormModal/PackageFormModal'
 import { getBenefits } from '../../../services/benefitService'
-import {
-  createPackage,
-  getActiveDepartments,
-  getPackages,
-} from '../../../services/packageService'
+import { createPackage, getActiveDepartments, getPackages } from '../../../services/packageService'
 import { formatCurrency } from '../../../utils/format'
 import './PackagesSection.css'
 

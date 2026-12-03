@@ -3,13 +3,7 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './BenefitFormModal.css'
 
-function BenefitFormDialogContent({
-  onClose,
-  onSubmit,
-  initialData,
-  isSubmitting,
-  apiError,
-}) {
+function BenefitFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
   const [description, setDescription] = useState(initialData?.description || '')
   const [isBasic, setIsBasic] = useState(Boolean(initialData?.isBasic))
@@ -44,13 +38,7 @@ function BenefitFormDialogContent({
   }
 
   return (
-    <div
-      className="modalContainer"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-      onClick={(event) => event.stopPropagation()}
-    >
+    <div className="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <header className="modalHeader">
         <div className="modalHeaderInfo">
           <h2 id="modalTitle" className="modalTitle">
@@ -102,11 +90,8 @@ function BenefitFormDialogContent({
               }}
               className={`formInput ${validationError ? 'formInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
-            {validationError && (
-              <span className="formErrorMessage">{validationError}</span>
-            )}
+            {validationError && <span className="formErrorMessage">{validationError}</span>}
           </div>
 
           <div className="formField">
@@ -125,8 +110,9 @@ function BenefitFormDialogContent({
           </div>
 
           <div className="formTogglesGroup">
-            <label className="formCheckboxLabel">
+            <label htmlFor="benefitIsBasic" className="formCheckboxLabel">
               <input
+                id="benefitIsBasic"
                 type="checkbox"
                 checked={isBasic}
                 onChange={(event) => setIsBasic(event.target.checked)}
@@ -142,8 +128,9 @@ function BenefitFormDialogContent({
               </span>
             </label>
 
-            <label className="formCheckboxLabel">
+            <label htmlFor="benefitIsActive" className="formCheckboxLabel">
               <input
+                id="benefitIsActive"
                 type="checkbox"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
@@ -162,12 +149,7 @@ function BenefitFormDialogContent({
         </div>
 
         <footer className="modalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -176,11 +158,7 @@ function BenefitFormDialogContent({
             disabled={isSubmitting}
             icon={isSubmitting ? <Icon name="spinner" size={16} /> : null}
           >
-            {isSubmitting
-              ? 'Guardando...'
-              : isEditMode
-                ? 'Guardar cambios'
-                : 'Crear beneficio'}
+            {isSubmitting ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear beneficio'}
           </Button>
         </footer>
       </form>
@@ -213,7 +191,16 @@ export function BenefitFormModal({
   const formKey = initialData?.id ? `edit-${initialData.id}` : 'create-new'
 
   return (
-    <div className="modalBackdrop" onClick={onClose}>
+    <div
+      className="modalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <BenefitFormDialogContent
         key={formKey}
         onClose={onClose}
@@ -225,4 +212,3 @@ export function BenefitFormModal({
     </div>
   )
 }
-

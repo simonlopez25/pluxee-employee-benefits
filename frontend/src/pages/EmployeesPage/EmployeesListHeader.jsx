@@ -5,9 +5,7 @@ export function EmployeesListHeader({ count }) {
     <div className="employeesListHeader">
       <span className="employeesCountBadge">
         <span className="employeesCountNumber">{count}</span>
-        <span className="employeesCountLabel">
-          {count === 1 ? 'empleado' : 'empleados'}
-        </span>
+        <span className="employeesCountLabel">{count === 1 ? 'empleado' : 'empleados'}</span>
       </span>
     </div>
   )

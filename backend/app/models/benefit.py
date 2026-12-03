@@ -8,9 +8,7 @@ from app.core.database import Base
 
 class Benefit(Base):
     __tablename__ = "benefits"
-    __table_args__ = (
-        UniqueConstraint("name", name="benefits_name_key"),
-    )
+    __table_args__ = (UniqueConstraint("name", name="benefits_name_key"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80))

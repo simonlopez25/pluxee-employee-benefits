@@ -11,7 +11,9 @@ class PackageCreate(BaseModel):
     name: str = Field(description="Nombre del paquete (único dentro de su departamento)")
     description: str | None = Field(default=None, description="Descripción opcional")
     default_amount: Decimal = Field(
-        ge=0, max_digits=12, decimal_places=2,
+        ge=0,
+        max_digits=12,
+        decimal_places=2,
         description="Importe mensual por empleado",
     )
     department_id: int = Field(gt=0, description="Departamento al que pertenece")
@@ -36,6 +38,7 @@ class PackageCreate(BaseModel):
         if len(value) != len(set(value)):
             raise ValueError("Un beneficio no puede repetirse en el mismo paquete")
         return value
+
 
 class PackageBenefitItem(BaseModel):
     id: int = Field(description="Id del beneficio")

@@ -8,7 +8,10 @@
   padding: 20px;
   min-height: 190px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .benefitCardActive:hover {
@@ -101,4 +104,3 @@
   padding-top: 14px;
   border-top: 1px solid #f1f3f7;
 }
-

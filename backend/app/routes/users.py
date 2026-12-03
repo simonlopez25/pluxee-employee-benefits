@@ -41,9 +41,7 @@ def register_employee(
     return user_service.create_employee(db, payload)
 
 
-@router.patch(
-    "/users/me/password", response_model=UserPublic, summary="Cambiar contraseña"
-)
+@router.patch("/users/me/password", response_model=UserPublic, summary="Cambiar contraseña")
 def change_password(
     data: ChangePasswordRequest,
     user: User = Depends(get_current_user),

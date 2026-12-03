@@ -34,7 +34,9 @@ def create_app() -> FastAPI:
             },
             {
                 "name": "budgets",
-                "description": "Presupuestos en 2 niveles y referencias informativas por beneficio.",
+                "description": (
+                    "Presupuestos en 2 niveles y referencias informativas por beneficio."
+                ),
             },
             {
                 "name": "departments",

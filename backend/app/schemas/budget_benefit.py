@@ -16,9 +16,7 @@ class BenefitReferenceItem(BaseModel):
 
 class BenefitReferenceItemIn(BaseModel):
     benefit_id: int = Field(description="Identificador del beneficio")
-    indicative_amount: Decimal = Field(
-        ge=0, description="Importe orientativo del beneficio (>= 0)"
-    )
+    indicative_amount: Decimal = Field(ge=0, description="Importe orientativo del beneficio (>= 0)")
 
     @field_validator("indicative_amount", mode="after")
     @classmethod

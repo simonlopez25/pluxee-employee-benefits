@@ -35,9 +35,7 @@ def _delete_test_data() -> None:
         test_deps = select(Department.id).where(
             func.lower(Department.name).startswith(TEST_NAME_PREFIX.lower())
         )
-        test_users = select(User.id).where(
-            func.lower(User.email).startswith("test-balance-hu13")
-        )
+        test_users = select(User.id).where(func.lower(User.email).startswith("test-balance-hu13"))
         test_pkgs = select(Package.id).where(
             func.lower(Package.name).startswith(TEST_NAME_PREFIX.lower())
         )
@@ -53,19 +51,9 @@ def _delete_test_data() -> None:
             )
         )
         db.execute(delete(Expense).where(Expense.user_id.in_(test_users)))
-        db.execute(
-            delete(EmployeeAssignment).where(
-                EmployeeAssignment.user_id.in_(test_users)
-            )
-        )
-        db.execute(
-            delete(DepartmentBudget).where(
-                DepartmentBudget.department_id.in_(test_deps)
-            )
-        )
-        db.execute(
-            delete(PackageBenefit).where(PackageBenefit.package_id.in_(test_pkgs))
-        )
+        db.execute(delete(EmployeeAssignment).where(EmployeeAssignment.user_id.in_(test_users)))
+        db.execute(delete(DepartmentBudget).where(DepartmentBudget.department_id.in_(test_deps)))
+        db.execute(delete(PackageBenefit).where(PackageBenefit.package_id.in_(test_pkgs)))
         db.execute(delete(Package).where(Package.id.in_(test_pkgs)))
         db.execute(delete(Benefit).where(Benefit.id.in_(test_benefits)))
         db.execute(delete(User).where(User.id.in_(test_users)))
@@ -190,9 +178,7 @@ def test_balance_requires_auth() -> None:
 
 def test_balance_without_current_period_returns_empty() -> None:
     with SessionLocal() as db:
-        existing = db.scalar(
-            select(GlobalBudget).where(GlobalBudget.period == TEST_PERIOD)
-        )
+        existing = db.scalar(select(GlobalBudget).where(GlobalBudget.period == TEST_PERIOD))
         if existing is not None:
             pytest.skip("El mes en curso tiene GlobalBudget (seed); no aplica")
 
@@ -243,9 +229,7 @@ def test_balance_shared_package_reduces_all_benefits() -> None:
         assign_combo = _assign(db, user, combo, "100.00")
         _assign(db, user, mono, "50.00")
 
-        _expense(
-            db, user, transport, assign_combo, "30.00", "APPROVED", TEST_PERIOD
-        )
+        _expense(db, user, transport, assign_combo, "30.00", "APPROVED", TEST_PERIOD)
         db.commit()
         user_id = user.id
 
@@ -289,9 +273,7 @@ def test_balance_ignores_expenses_from_previous_month() -> None:
             if TEST_PERIOD.month == 1
             else date(TEST_PERIOD.year, TEST_PERIOD.month - 1, 15)
         )
-        _expense(
-            db, user, food, assignment, "40.00", "APPROVED", previous_month
-        )
+        _expense(db, user, food, assignment, "40.00", "APPROVED", previous_month)
         db.commit()
         user_id = user.id
 
@@ -363,9 +345,7 @@ def test_balance_seed_example() -> None:
         assign_combo = _assign(db, user, combo, "100.00")
         _assign(db, user, mono, "60.00")
 
-        _expense(
-            db, user, transport, assign_combo, "90.00", "APPROVED", TEST_PERIOD
-        )
+        _expense(db, user, transport, assign_combo, "90.00", "APPROVED", TEST_PERIOD)
         db.commit()
         user_id = user.id
 
@@ -380,6 +360,7 @@ def test_balance_seed_example() -> None:
     by_benefit = {item["benefit_name"]: item for item in body["by_benefit"]}
     assert by_benefit[f"{TEST_NAME_PREFIX} Comida seed"]["available"] == "70.00"
     assert by_benefit[f"{TEST_NAME_PREFIX} Transporte seed"]["available"] == "10.00"
+
 
 def test_balance_pending_expenses_reduce_available() -> None:
     with SessionLocal() as db:
@@ -453,9 +434,7 @@ def test_balance_pending_in_shared_package_reduces_all_benefits() -> None:
         db.flush()
 
         assignment = _assign(db, user, combo, "100.00")
-        _expense(
-            db, user, transport, assignment, "40.00", "PENDING", TEST_PERIOD
-        )
+        _expense(db, user, transport, assignment, "40.00", "PENDING", TEST_PERIOD)
         db.commit()
         user_id = user.id
 

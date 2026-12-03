@@ -1,10 +1,6 @@
 import { Icon } from '../../atoms/Icon/Icon'
 
-export function EmployeeModalHeader({
-  isCreate,
-  onClose,
-  isSubmitting,
-}) {
+export function EmployeeModalHeader({ isCreate, onClose, isSubmitting }) {
   return (
     <header className="employeeModalHeader">
       <div className="employeeModalHeaderInfo">

@@ -8,9 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 DepartmentName = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
 ]
-CurrencyCode = Annotated[
-    str, StringConstraints(pattern=r"^[A-Za-z]{3}$", to_upper=True)
-]
+CurrencyCode = Annotated[str, StringConstraints(pattern=r"^[A-Za-z]{3}$", to_upper=True)]
 
 
 class DepartmentBase(BaseModel):
@@ -21,8 +19,10 @@ class DepartmentBase(BaseModel):
 class DepartmentCreate(DepartmentBase):
     pass
 
+
 class DepartmentUpdate(DepartmentBase):
     pass
+
 
 class DepartmentResponse(DepartmentBase):
     model_config = ConfigDict(

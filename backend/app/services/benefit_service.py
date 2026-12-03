@@ -90,4 +90,3 @@ def _get_or_404(db: Session, benefit_id: int) -> Benefit:
     if benefit is None:
         raise NotFoundError(BENEFIT_NOT_FOUND)
     return benefit
-
