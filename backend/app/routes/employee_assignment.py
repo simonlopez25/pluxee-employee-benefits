@@ -24,9 +24,10 @@ _ERROR_ASSIGNMENT_NOT_FOUND = error_not_found(
     "Asignación no encontrada",
 )
 _ERROR_CONFLICT = error_conflict(
-    "409 - Paquete inactivo o presupuesto insuficiente",
+    "409 - Paquete inactivo, mes sin presupuesto o presupuesto insuficiente",
     "No hay presupuesto suficiente en el departamento para este mes",
 )
+
 _ERROR_VALIDATION = error_validation(
     loc=["body", "assigned_amount"],
     msg="Input should be greater than or equal to 0",

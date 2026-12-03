@@ -81,6 +81,10 @@ def _set_budget(budget_id: int, amount: str) -> None:
         db.get(DepartmentBudget, budget_id).amount = Decimal(amount)
         db.commit()
 
+def _deactivate_package(package_id: int) -> None:
+    with SessionLocal() as db:
+        db.get(Package, package_id).is_active = False
+        db.commit()
 
 def _list(package_id: int) -> list[dict]:
     return client.get(f"/api/packages/{package_id}/assignments").json()
@@ -158,3 +162,20 @@ def test_update_amount_over_budget_returns_409(scenario) -> None:
 
 def test_update_with_negative_amount_returns_422() -> None:
     assert _update(1, "-1").status_code == 422
+
+def test_assign_inactive_package_returns_409(scenario) -> None:
+    _deactivate_package(scenario["package"])
+
+    assert _assign(scenario["package"]).status_code == 409
+
+
+def test_update_amount_of_inactive_package_returns_409(scenario) -> None:
+    _assign(scenario["package"])
+    ana, _ = _list(scenario["package"])
+    _deactivate_package(scenario["package"])
+
+    assert _update(ana["assignment_id"], "50").status_code == 409
+
+
+def test_update_nonexistent_assignment_returns_404() -> None:
+    assert _update(999999999, "50").status_code == 404

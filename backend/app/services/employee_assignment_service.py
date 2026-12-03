@@ -20,7 +20,7 @@ from app.schemas.employee_assignment import (
 from app.services.budget_queries import first_day
 
 PACKAGE_NOT_FOUND = "Paquete no encontrado"
-PACKAGE_INACTIVE = "El paquete está inactivo y no se puede asignar"
+PACKAGE_INACTIVE = "El paquete está inactivo y no se puede asignar ni ajustar"
 ASSIGNMENT_NOT_FOUND = "Asignación no encontrada"
 NO_BUDGET_THIS_MONTH = "El departamento no tiene presupuesto para este mes"
 NOT_ENOUGH_BUDGET = "No hay presupuesto suficiente en el departamento para este mes"
@@ -79,6 +79,10 @@ def update_assigned_amount(
     assignment = db.get(EmployeeAssignment, assignment_id)
     if assignment is None:
         raise NotFoundError(ASSIGNMENT_NOT_FOUND)
+
+    package = db.get(Package, assignment.package_id)
+    if not package.is_active:
+        raise ConflictError(PACKAGE_INACTIVE)
 
     employee = db.get(User, assignment.user_id)
     _check_budget(db, employee.department_id, new_amount - assignment.assigned_amount)
