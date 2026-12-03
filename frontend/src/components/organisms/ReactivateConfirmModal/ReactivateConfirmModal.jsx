@@ -64,8 +64,8 @@ function ReactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmit
                 La <strong>fecha de baja se limpiará</strong> para trazabilidad.
               </li>
               <li>
-                Sus gastos y asignaciones históricas <strong>seguirán visibles</strong>
-                para auditoría (no se borra ningún registro).
+                Sus gastos y asignaciones históricas <strong>seguirán visibles</strong> para
+                auditoría (no se borra ningún registro).
               </li>
             </ul>
           </div>
