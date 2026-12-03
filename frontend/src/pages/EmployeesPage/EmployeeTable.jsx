@@ -2,6 +2,7 @@ import { formatDate, STATUS_LABELS } from './EmployeesPage.utils'
 import { Badge } from '../../components/atoms/Badge/Badge'
 import { Button } from '../../components/atoms/Button/Button'
 import { Icon } from '../../components/atoms/Icon/Icon'
+import './EmployeeTable.css'
 
 export function EmployeeTable({
   employees,
@@ -98,7 +99,7 @@ function EmployeeActions({
       return <span className="employeesActionsNone">Tú (administrador)</span>
     }
     return (
-      <>
+      <div className="employeesActionsGroup">
         <Button
           variant="primary"
           size="sm"
@@ -108,13 +109,13 @@ function EmployeeActions({
         >
           Reactivar
         </Button>
-      </>
+      </div>
     )
   }
 
   if (isCurrentAdmin) {
     return (
-      <>
+      <div className="employeesActionsGroup">
         <Button
           variant="outline"
           size="sm"
@@ -125,12 +126,12 @@ function EmployeeActions({
           Editar
         </Button>
         <span className="employeesActionsNote">Tú (administrador)</span>
-      </>
+      </div>
     )
   }
 
   return (
-    <>
+    <div className="employeesActionsGroup">
       <Button
         variant="outline"
         size="sm"
@@ -149,6 +150,6 @@ function EmployeeActions({
       >
         Dar de baja
       </Button>
-    </>
+    </div>
   )
 }
