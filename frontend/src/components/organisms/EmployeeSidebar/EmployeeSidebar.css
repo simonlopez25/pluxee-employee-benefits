@@ -95,7 +95,7 @@
 }
 
 .employee-sidebar__item:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--colorWhite6);
   color: var(--colorWhite);
 }
 
@@ -125,7 +125,7 @@
   flex-direction: column;
   gap: 14px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--colorWhite8);
 }
 
 .employee-sidebar__logout {
@@ -135,7 +135,7 @@
   width: 100%;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--colorWhite16);
   background-color: transparent;
   color: var(--colorSidebarSwitch);
   font-size: var(--fs-md);
@@ -146,9 +146,9 @@
 }
 
 .employee-sidebar__logout:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--colorWhite6);
   color: var(--colorWhite);
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: var(--colorWhite25);
 }
 
 .employee-sidebar__profile {
@@ -210,7 +210,7 @@
     transition: transform 0.2s ease, visibility 0.2s;
     z-index: 60;
     overflow-y: auto;
-    box-shadow: 4px 0 24px rgba(23, 18, 51, 0.35);
+    box-shadow: 4px 0 24px var(--colorIndigoDark35);
   }
 
   .employee-sidebar.is-open {

@@ -3,7 +3,7 @@
   border: 1px solid var(--colorBorderSubtle);
   border-radius: 20px;
   padding: 24px 32px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 12px var(--colorBlack2);
 }
 
 .benefit-totals__title {

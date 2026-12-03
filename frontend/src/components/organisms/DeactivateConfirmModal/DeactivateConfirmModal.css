@@ -1,7 +1,7 @@
 .deactivateModalBackdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(34, 28, 70, 0.45);
+  background-color: var(--colorIndigo45);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -16,7 +16,7 @@
   border-radius: 20px;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 20px 40px rgba(34, 28, 70, 0.18);
+  box-shadow: 0 20px 40px var(--colorIndigo18);
   display: flex;
   flex-direction: column;
   overflow: hidden;

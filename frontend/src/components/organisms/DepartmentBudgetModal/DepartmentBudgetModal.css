@@ -1,7 +1,7 @@
 .deptModalBackdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(34, 28, 70, 0.45);
+  background-color: var(--colorIndigo45);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -16,7 +16,7 @@
   border-radius: 20px;
   width: 100%;
   max-width: 540px;
-  box-shadow: 0 20px 40px rgba(34, 28, 70, 0.18);
+  box-shadow: 0 20px 40px var(--colorIndigo18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -130,7 +130,7 @@
 
 .deptModalInput:focus {
   border-color: var(--colorIndigo);
-  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
 .deptModalInputError {
@@ -139,7 +139,7 @@
 
 .deptModalInputError:focus {
   border-color: var(--colorDanger);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  box-shadow: 0 0 0 3px var(--colorDanger10);
 }
 
 .deptModalErrorMessage {
@@ -238,7 +238,7 @@
 
 .deptReferenceInput:focus {
   border-color: var(--colorIndigo);
-  box-shadow: 0 0 0 2px rgba(34, 28, 70, 0.08);
+  box-shadow: 0 0 0 2px var(--colorIndigo8);
 }
 
 .deptModalFooter {

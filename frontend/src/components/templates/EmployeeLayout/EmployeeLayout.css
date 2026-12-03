@@ -32,6 +32,6 @@
     position: fixed;
     inset: 0;
     z-index: 55;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: var(--colorBlack45);
   }
 }

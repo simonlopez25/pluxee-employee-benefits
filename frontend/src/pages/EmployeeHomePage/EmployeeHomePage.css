@@ -73,7 +73,7 @@
 
 .employee-home__action-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(34, 28, 70, 0.08);
+  box-shadow: 0 6px 16px var(--colorIndigo8);
 }
 
 .employee-home__action-card-icon {

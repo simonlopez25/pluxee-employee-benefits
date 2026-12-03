@@ -53,6 +53,23 @@
   --colorSidebarSwitch: #d1cde3;
   --colorSidebarRole: #8f8aa9;
 
+  --colorIndigo45: rgba(34, 28, 70, 0.45);
+  --colorIndigo18: rgba(34, 28, 70, 0.18);
+  --colorIndigo10: rgba(34, 28, 70, 0.1);
+  --colorIndigo8: rgba(34, 28, 70, 0.08);
+  --colorIndigoDark35: rgba(23, 18, 51, 0.35);
+  --colorDanger10: rgba(220, 38, 38, 0.1);
+  --colorBlack45: rgba(0, 0, 0, 0.45);
+  --colorBlack25: rgba(0, 0, 0, 0.25);
+  --colorBlack8: rgba(0, 0, 0, 0.08);
+  --colorBlack4: rgba(0, 0, 0, 0.04);
+  --colorBlack2: rgba(0, 0, 0, 0.02);
+  --colorWhite25: rgba(255, 255, 255, 0.25);
+  --colorWhite18: rgba(255, 255, 255, 0.18);
+  --colorWhite16: rgba(255, 255, 255, 0.16);
+  --colorWhite8: rgba(255, 255, 255, 0.08);
+  --colorWhite6: rgba(255, 255, 255, 0.06);
+
   --fs-xs: 11px;
   --fs-sm: 12px;
   --fs-md: 13px;
