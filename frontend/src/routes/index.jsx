@@ -13,6 +13,8 @@ import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
 import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
 import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
 import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout'
+import { AuditLogsPage } from '../pages/AuditLogsPage/AuditLogsPage'
+import { ExpenseHistoryPage } from '../pages/ExpenseHistoryPage/ExpenseHistoryPage'
 
 function ChangePasswordRoute() {
   const { user } = useAuth()
@@ -72,6 +74,8 @@ export function AppRoutes() {
               />
             }
           />
+          <Route path="/expenses/history" element={<ExpenseHistoryPage />} />
+          <Route path="/audit-logs" element={<AuditLogsPage />} />
         </Route>
       </Route>
 
