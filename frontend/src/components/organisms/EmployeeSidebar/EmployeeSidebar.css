@@ -197,7 +197,7 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .employee-sidebar {
     position: fixed;
     top: 0;
