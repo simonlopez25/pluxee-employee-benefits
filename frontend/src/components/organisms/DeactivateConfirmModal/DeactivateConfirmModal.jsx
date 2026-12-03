@@ -64,8 +64,8 @@ function DeactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmit
                 Se registrará la <strong>fecha y hora de baja</strong> para trazabilidad.
               </li>
               <li>
-                Sus gastos y asignaciones históricas <strong>seguirán visibles</strong>
-                para auditoría (no se borra ningún registro).
+                Sus gastos y asignaciones históricas <strong>seguirán visibles</strong> para
+                auditoría (no se borra ningún registro).
               </li>
             </ul>
           </div>

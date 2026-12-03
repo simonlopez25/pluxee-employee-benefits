@@ -2,6 +2,7 @@ import { formatDate, STATUS_LABELS } from './EmployeesPage.utils'
 import { Badge } from '../../components/atoms/Badge/Badge'
 import { Button } from '../../components/atoms/Button/Button'
 import { Icon } from '../../components/atoms/Icon/Icon'
+import './EmployeeTable.css'
 
 export function EmployeeTable({
   employees,
@@ -9,8 +10,10 @@ export function EmployeeTable({
   currentUserId,
   isSubmitting,
   isDeactivating,
+  isReactivating,
   onEdit,
   onDeactivate,
+  onReactivate,
 }) {
   const isCurrentAdmin = (employeeId) => currentUserId === employeeId
 
@@ -67,8 +70,10 @@ export function EmployeeTable({
                   isCurrentAdmin={isCurrentAdmin(employee.id)}
                   isSubmitting={isSubmitting}
                   isDeactivating={isDeactivating}
+                  isReactivating={isReactivating}
                   onEdit={onEdit}
                   onDeactivate={onDeactivate}
+                  onReactivate={onReactivate}
                 />
               </td>
             </tr>
@@ -84,37 +89,54 @@ function EmployeeActions({
   isCurrentAdmin,
   isSubmitting,
   isDeactivating,
+  isReactivating,
   onEdit,
   onDeactivate,
+  onReactivate,
 }) {
   if (!employee.isActive) {
-    return <span className="employeesActionsNone">Inactivo</span>
+    if (isCurrentAdmin) {
+      return <span className="employeesActionsNone">Tú (administrador)</span>
+    }
+    return (
+      <div className="employeesActionsGroup">
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => onReactivate(employee)}
+          disabled={isSubmitting || isReactivating}
+          icon={<Icon name="check" size={14} />}
+        >
+          Reactivar
+        </Button>
+      </div>
+    )
   }
 
   if (isCurrentAdmin) {
     return (
-      <>
+      <div className="employeesActionsGroup">
         <Button
           variant="outline"
           size="sm"
           onClick={() => onEdit(employee)}
-          disabled={isSubmitting || isDeactivating}
+          disabled={isSubmitting || isDeactivating || isReactivating}
           icon={<Icon name="edit" size={14} />}
         >
           Editar
         </Button>
         <span className="employeesActionsNote">Tú (administrador)</span>
-      </>
+      </div>
     )
   }
 
   return (
-    <>
+    <div className="employeesActionsGroup">
       <Button
         variant="outline"
         size="sm"
         onClick={() => onEdit(employee)}
-        disabled={isSubmitting || isDeactivating}
+        disabled={isSubmitting || isDeactivating || isReactivating}
         icon={<Icon name="edit" size={14} />}
       >
         Editar
@@ -123,11 +145,11 @@ function EmployeeActions({
         variant="danger"
         size="sm"
         onClick={() => onDeactivate(employee)}
-        disabled={isSubmitting || isDeactivating}
+        disabled={isSubmitting || isDeactivating || isReactivating}
         icon={<Icon name="close" size={14} />}
       >
         Dar de baja
       </Button>
-    </>
+    </div>
   )
 }

@@ -45,7 +45,8 @@ afterEach(() => {
 async function fillMonoPackageForm(user) {
   await user.type(screen.getByLabelText(/Nombre del paquete/), 'Solo comida')
   await user.type(screen.getByLabelText(/Importe por empleado/), '50')
-  await user.selectOptions(screen.getByLabelText(/Departamento/), '1')
+  await user.click(screen.getByLabelText(/Departamento/))
+  await user.click(screen.getByRole('option', { name: 'Ventas' }))
   await user.click(screen.getByRole('checkbox', { name: 'Comida' }))
 }
 
@@ -111,7 +112,8 @@ describe('PackagesSection', () => {
     await user.click(await screen.findByRole('button', { name: /Nuevo paquete/ }))
     await user.type(screen.getByLabelText(/Nombre del paquete/), 'Sin beneficios')
     await user.type(screen.getByLabelText(/Importe por empleado/), '50')
-    await user.selectOptions(screen.getByLabelText(/Departamento/), '1')
+    await user.click(screen.getByLabelText(/Departamento/))
+    await user.click(screen.getByRole('option', { name: 'Ventas' }))
     await user.click(screen.getByRole('button', { name: 'Crear paquete' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent('Elige al menos un beneficio')

@@ -3,7 +3,8 @@ import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { useAuth } from '../../context/AuthContext'
 import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal/EmployeeFormModal'
 import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal/DeactivateConfirmModal'
-import { createUser, deactivateUser, updateUser } from '../../services/userService'
+import { ReactivateConfirmModal } from '../../components/organisms/ReactivateConfirmModal/ReactivateConfirmModal'
+import { createUser, deactivateUser, reactivateUser, updateUser } from '../../services/userService'
 import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import { useEmployees } from '../../hooks/useEmployees'
 import { EmployeesHeader } from './EmployeesHeader'
@@ -30,6 +31,10 @@ export function EmployeesPage() {
   const [employeeToDeactivate, setEmployeeToDeactivate] = useState(null)
   const [isDeactivating, setIsDeactivating] = useState(false)
 
+  const [isReactivateModalOpen, setIsReactivateModalOpen] = useState(false)
+  const [employeeToReactivate, setEmployeeToReactivate] = useState(null)
+  const [isReactivating, setIsReactivating] = useState(false)
+
   useAutoDismiss(successMessage, setSuccessMessage)
 
   const handleOpenEditModal = (employee) => {
@@ -51,6 +56,11 @@ export function EmployeesPage() {
     setIsDeactivateModalOpen(true)
   }
 
+  const handleOpenReactivateModal = (employee) => {
+    setEmployeeToReactivate(employee)
+    setIsReactivateModalOpen(true)
+  }
+
   const handleCloseModal = () => {
     if (!isSubmitting) {
       setIsModalOpen(false)
@@ -63,6 +73,31 @@ export function EmployeesPage() {
     if (!isDeactivating) {
       setIsDeactivateModalOpen(false)
       setEmployeeToDeactivate(null)
+    }
+  }
+
+  const handleCloseReactivateModal = () => {
+    if (!isReactivating) {
+      setIsReactivateModalOpen(false)
+      setEmployeeToReactivate(null)
+    }
+  }
+
+  const handleReactivateConfirm = async () => {
+    if (!employeeToReactivate) {
+      return
+    }
+    setIsReactivating(true)
+    try {
+      await reactivateUser(employeeToReactivate.id)
+      setSuccessMessage('Empleado reactivado correctamente')
+      setIsReactivateModalOpen(false)
+      setEmployeeToReactivate(null)
+      refetch()
+    } catch (error) {
+      setErrorMessage(error.message || 'Error al reactivar al empleado')
+    } finally {
+      setIsReactivating(false)
     }
   }
 
@@ -145,8 +180,10 @@ export function EmployeesPage() {
             currentUserId={currentUser?.id}
             isSubmitting={isSubmitting}
             isDeactivating={isDeactivating}
+            isReactivating={isReactivating}
             onEdit={handleOpenEditModal}
             onDeactivate={handleOpenDeactivateModal}
+            onReactivate={handleOpenReactivateModal}
           />
         ) : errorMessage ? null : (
           <EmployeesEmptyState onCreate={handleOpenCreateModal} />
@@ -169,6 +206,14 @@ export function EmployeesPage() {
           onConfirm={handleDeactivateConfirm}
           employee={employeeToDeactivate}
           isSubmitting={isDeactivating}
+        />
+
+        <ReactivateConfirmModal
+          isOpen={isReactivateModalOpen}
+          onClose={handleCloseReactivateModal}
+          onConfirm={handleReactivateConfirm}
+          employee={employeeToReactivate}
+          isSubmitting={isReactivating}
         />
       </section>
     </AdminLayout>
