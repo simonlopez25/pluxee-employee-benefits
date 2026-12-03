@@ -187,6 +187,12 @@ export function Icon({ name, size = 20, className = '' }) {
           <path d="m9 18 6-6-6-6" />
         </svg>
       )
+    case 'chevronDown':
+      return (
+        <svg {...iconProps}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      )
     case 'info':
       return (
         <svg {...iconProps}>

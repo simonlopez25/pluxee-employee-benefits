@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
+import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
 import './DepartmentFormModal.css'
 
 const CURRENCY_OPTIONS = ['EUR', 'USD', 'GBP']
@@ -98,19 +99,13 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
             <label htmlFor="departmentCurrency" className="departmentModalLabel">
               Divisa
             </label>
-            <select
+            <CustomSelect
               id="departmentCurrency"
               value={currency}
-              onChange={(event) => setCurrency(event.target.value)}
-              className="departmentModalInput"
+              onChange={setCurrency}
+              options={CURRENCY_OPTIONS.map((option) => ({ value: option, label: option }))}
               disabled={isSubmitting}
-            >
-              {CURRENCY_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+            />
           </div>
         </div>
 
