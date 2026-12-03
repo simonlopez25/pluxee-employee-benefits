@@ -197,7 +197,7 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .sidebarContainer {
     position: fixed;
     top: 0;
@@ -206,7 +206,8 @@
     width: 280px;
     max-width: 85vw;
     transform: translateX(-100%);
-    transition: transform 0.2s ease;
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
     z-index: 60;
     overflow-y: auto;
     box-shadow: 4px 0 24px rgba(23, 18, 51, 0.35);
@@ -214,5 +215,6 @@
 
   .sidebarContainer.is-open {
     transform: translateX(0);
+    visibility: visible;
   }
 }
