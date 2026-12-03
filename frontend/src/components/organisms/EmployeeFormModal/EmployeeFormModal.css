@@ -79,7 +79,7 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   max-height: calc(85vh - 150px);
   overflow-y: auto;
 }
