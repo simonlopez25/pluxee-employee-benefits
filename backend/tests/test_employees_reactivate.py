@@ -97,3 +97,26 @@ def test_reactivate_employee_non_admin_rejected_403(
     )
 
     assert response.status_code == 403
+
+
+def test_reactivated_employee_can_login_200(
+    client: TestClient, auth_headers, admin, employee
+) -> None:
+    client.patch(
+        f"/api/users/{employee.id}/deactivate",
+        headers=auth_headers(admin),
+    )
+
+    client.patch(
+        f"/api/users/{employee.id}/reactivate",
+        headers=auth_headers(admin),
+    )
+
+    response = client.post(
+        "/api/login",
+        json={"email": EMPLOYEE_EMAIL, "password": "Prueba123!"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["user"]["id"] == employee.id
+    assert response.json()["user"]["is_active"] is True
