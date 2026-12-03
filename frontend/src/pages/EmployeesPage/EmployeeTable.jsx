@@ -9,8 +9,10 @@ export function EmployeeTable({
   currentUserId,
   isSubmitting,
   isDeactivating,
+  isReactivating,
   onEdit,
   onDeactivate,
+  onReactivate,
 }) {
   const isCurrentAdmin = (employeeId) => currentUserId === employeeId
 
@@ -67,8 +69,10 @@ export function EmployeeTable({
                   isCurrentAdmin={isCurrentAdmin(employee.id)}
                   isSubmitting={isSubmitting}
                   isDeactivating={isDeactivating}
+                  isReactivating={isReactivating}
                   onEdit={onEdit}
                   onDeactivate={onDeactivate}
+                  onReactivate={onReactivate}
                 />
               </td>
             </tr>
@@ -84,11 +88,28 @@ function EmployeeActions({
   isCurrentAdmin,
   isSubmitting,
   isDeactivating,
+  isReactivating,
   onEdit,
   onDeactivate,
+  onReactivate,
 }) {
   if (!employee.isActive) {
-    return <span className="employeesActionsNone">Inactivo</span>
+    if (isCurrentAdmin) {
+      return <span className="employeesActionsNone">Tú (administrador)</span>
+    }
+    return (
+      <>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => onReactivate(employee)}
+          disabled={isSubmitting || isReactivating}
+          icon={<Icon name="check" size={14} />}
+        >
+          Reactivar
+        </Button>
+      </>
+    )
   }
 
   if (isCurrentAdmin) {
@@ -98,7 +119,7 @@ function EmployeeActions({
           variant="outline"
           size="sm"
           onClick={() => onEdit(employee)}
-          disabled={isSubmitting || isDeactivating}
+          disabled={isSubmitting || isDeactivating || isReactivating}
           icon={<Icon name="edit" size={14} />}
         >
           Editar
@@ -114,7 +135,7 @@ function EmployeeActions({
         variant="outline"
         size="sm"
         onClick={() => onEdit(employee)}
-        disabled={isSubmitting || isDeactivating}
+        disabled={isSubmitting || isDeactivating || isReactivating}
         icon={<Icon name="edit" size={14} />}
       >
         Editar
@@ -123,7 +144,7 @@ function EmployeeActions({
         variant="danger"
         size="sm"
         onClick={() => onDeactivate(employee)}
-        disabled={isSubmitting || isDeactivating}
+        disabled={isSubmitting || isDeactivating || isReactivating}
         icon={<Icon name="close" size={14} />}
       >
         Dar de baja
