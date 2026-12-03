@@ -14,7 +14,11 @@
   --colorSurfaceMuted: #f3f4f6;
   --colorSurfaceBare: #fcfdfe;
   --colorSurfaceAlt: #f1f1fa;
+  --colorSurfaceLight: #f9fafb;
+  --colorSurfaceCool: #f4f5f8;
+  --colorSurfaceWarm: #fffefb;
   --colorBadgeBg: #ededf9;
+  --colorDangerBgSoft: #fef2f2;
 
   --colorBorder: #e5e7eb;
   --colorBorderSubtle: #eef0f4;
@@ -25,6 +29,7 @@
   --colorTextSecondary: #6b7280;
   --colorTextBody: #4b5563;
   --colorTextDark: #111827;
+  --colorTextSlate: #374151;
   --colorTextMuted: #9ca3af;
   --colorTextSoft: #60607a;
   --colorTextOnIndigoSoft: #c9c6e2;
@@ -32,6 +37,7 @@
   --colorSuccess: #16a34a;
   --colorSuccessBg: #dcfce7;
   --colorSuccessBorder: #bbf7d0;
+  --colorSuccessBorderSoft: #86efac;
   --colorSuccessText: #166534;
 
   --colorDanger: #dc2626;
@@ -55,6 +61,7 @@
 
   --colorIndigo45: rgba(34, 28, 70, 0.45);
   --colorIndigo18: rgba(34, 28, 70, 0.18);
+  --colorIndigo16: rgba(34, 28, 70, 0.16);
   --colorIndigo10: rgba(34, 28, 70, 0.1);
   --colorIndigo8: rgba(34, 28, 70, 0.08);
   --colorIndigoDark35: rgba(23, 18, 51, 0.35);

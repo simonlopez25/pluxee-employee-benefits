@@ -1,7 +1,7 @@
 .employee-balance-summary__hero {
   background: var(--colorIndigo);
   color: var(--colorWhite);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 24px;
   display: flex;
   flex-direction: column;

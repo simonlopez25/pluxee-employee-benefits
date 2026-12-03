@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
+import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
 import '../BenefitFormModal/BenefitFormModal.css'
 import './PackageFormModal.css'
 
@@ -160,20 +161,20 @@ export function PackageFormModal({
               <label htmlFor="packageDepartment" className="formLabel">
                 Departamento <span className="formRequiredMark">*</span>
               </label>
-              <select
+              <CustomSelect
                 id="packageDepartment"
                 value={departmentId}
-                onChange={(event) => setDepartmentId(event.target.value)}
-                className="formInput"
+                onChange={setDepartmentId}
+                options={[
+                  { value: '', label: 'Elige un departamento' },
+                  ...departments.map((department) => ({
+                    value: department.id,
+                    label: department.name,
+                  })),
+                ]}
+                placeholder="Elige un departamento"
                 disabled={isSubmitting}
-              >
-                <option value="">Elige un departamento</option>
-                {departments.map((department) => (
-                  <option key={department.id} value={department.id}>
-                    {department.name}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
             <div className="formField">

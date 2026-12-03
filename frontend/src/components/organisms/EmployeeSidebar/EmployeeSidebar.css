@@ -79,7 +79,7 @@
   gap: 12px;
   width: 100%;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   border: none;
   font-size: var(--fs-base);
   font-weight: var(--fw-medium);
@@ -134,7 +134,7 @@
   gap: 10px;
   width: 100%;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   border: 1px solid var(--colorWhite16);
   background-color: transparent;
   color: var(--colorSidebarSwitch);

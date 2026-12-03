@@ -45,7 +45,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   margin-bottom: 20px;
   font-size: var(--fs-base);
   animation: catalogAlertFadeIn 0.25s ease-out;
@@ -132,7 +132,7 @@
   padding: 48px 24px;
   background-color: var(--colorWhite);
   border: 2px dashed var(--colorBorder);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   text-align: center;
   margin-bottom: 32px;
 }
@@ -174,7 +174,7 @@
 .catalogCardSkeleton {
   background-color: var(--colorWhite);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 20px;
   min-height: 190px;
   display: flex;
@@ -191,7 +191,7 @@
 .skeletonIcon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   background-color: var(--colorSurfaceSoft);
   animation: skeletonPulse 1.5s ease-in-out infinite;
 }

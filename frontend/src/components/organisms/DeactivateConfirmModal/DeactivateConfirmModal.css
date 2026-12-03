@@ -81,7 +81,7 @@
   display: flex;
   gap: 12px;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   background-color: var(--colorWarningBg);
   border: 1px solid var(--colorWarningBorder);
   color: var(--colorWarningText);

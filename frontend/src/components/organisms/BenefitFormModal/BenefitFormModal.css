@@ -171,7 +171,7 @@
   gap: 12px;
   background-color: var(--colorSurfaceMuted);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   padding: 14px;
 }
 

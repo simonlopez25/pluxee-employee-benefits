@@ -9,11 +9,13 @@ const mockGetUsers = vi.fn()
 const mockGetDepartments = vi.fn()
 const mockUpdateUser = vi.fn()
 const mockDeactivateUser = vi.fn()
+const mockReactivateUser = vi.fn()
 
 vi.mock('../../services/userService', () => ({
   getUsers: () => mockGetUsers(),
   updateUser: (id, data) => mockUpdateUser(id, data),
   deactivateUser: (id) => mockDeactivateUser(id),
+  reactivateUser: (id) => mockReactivateUser(id),
 }))
 
 vi.mock('../../services/departmentService', () => ({
@@ -69,6 +71,7 @@ beforeEach(() => {
   mockGetDepartments.mockResolvedValue(sampleDepartments)
   mockUpdateUser.mockResolvedValue(undefined)
   mockDeactivateUser.mockResolvedValue(undefined)
+  mockReactivateUser.mockResolvedValue(undefined)
 })
 
 afterEach(() => {
@@ -244,5 +247,30 @@ describe('EmployeesPage', () => {
     )
     const adminRow = getRowByName('Admin User')
     expect(within(adminRow).queryByText('Dar de baja')).not.toBeInTheDocument()
+  })
+
+  it('muestra botón Reactivar para empleados inactivos', async () => {
+    renderPage()
+
+    await waitFor(() => expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument())
+    const carlosRow = getRowByName('Carlos Ruiz')
+    expect(within(carlosRow).getByText('Reactivar')).toBeInTheDocument()
+  })
+
+  it('reactiva a un empleado al confirmar', async () => {
+    renderPage()
+
+    await waitFor(() => expect(screen.getByText('Carlos Ruiz')).toBeInTheDocument())
+    const carlosRow = getRowByName('Carlos Ruiz')
+    await userEvent.click(within(carlosRow).getByText('Reactivar'))
+
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: /reactivar/i,
+      })
+    )
+
+    await waitFor(() => expect(mockReactivateUser).toHaveBeenCalledWith(2))
+    expect(screen.getByText('Empleado reactivado correctamente')).toBeInTheDocument()
   })
 })

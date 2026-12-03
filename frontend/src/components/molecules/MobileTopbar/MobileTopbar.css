@@ -23,7 +23,7 @@
     height: 40px;
     padding: 0;
     border: 1px solid var(--colorWhite16);
-    border-radius: 12px;
+    border-radius: var(--radiusMd);
     background-color: transparent;
     cursor: pointer;
   }

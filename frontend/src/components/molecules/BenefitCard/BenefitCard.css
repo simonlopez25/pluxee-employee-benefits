@@ -4,7 +4,7 @@
   justify-content: space-between;
   background-color: var(--colorWhite);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 20px;
   min-height: 190px;
   box-shadow: 0 1px 3px var(--colorBlack4);
@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   background-color: var(--colorSurfaceSoft);
   color: var(--colorIndigo);
   flex-shrink: 0;

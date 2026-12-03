@@ -9,7 +9,7 @@
 .loginCard {
   width: min(400px, 90vw);
   background: var(--colorWhite);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 32px;
   box-shadow: 0 12px 32px var(--colorBlack25);
 }

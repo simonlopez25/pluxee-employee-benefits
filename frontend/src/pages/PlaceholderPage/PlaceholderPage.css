@@ -33,7 +33,7 @@
 .placeholderPageCard {
   background-color: var(--colorWhite);
   border: 1px dashed var(--colorBorderStrong);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 40px;
   text-align: center;
 }

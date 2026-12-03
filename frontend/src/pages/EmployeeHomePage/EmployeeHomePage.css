@@ -60,7 +60,7 @@
   padding: 16px 20px;
   background: var(--colorWhite);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   color: var(--colorIndigo);
   text-decoration: none;
   font-weight: var(--fw-semibold);

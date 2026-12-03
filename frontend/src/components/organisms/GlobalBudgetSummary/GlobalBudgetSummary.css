@@ -73,7 +73,7 @@
 .budgetMetricCard {
   background-color: var(--colorWhite);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
   padding: 20px;
   box-shadow: 0 1px 3px var(--colorBlack4);
   display: flex;

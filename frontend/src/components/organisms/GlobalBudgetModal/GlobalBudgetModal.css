@@ -100,7 +100,7 @@
   padding: 12px 14px;
   background-color: var(--colorSurfaceMuted);
   border: 1px solid var(--colorBorderSubtle);
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   font-size: var(--fs-md);
   color: var(--colorTextBody);
 }

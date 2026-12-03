@@ -79,7 +79,7 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   max-height: calc(85vh - 150px);
   overflow-y: auto;
 }
@@ -113,6 +113,9 @@
 }
 
 .employeeModalLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
   color: var(--colorIndigoDeep);
@@ -143,6 +146,12 @@
   box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
+.employeeModalInput:disabled {
+  background-color: var(--colorSurfaceLight);
+  color: var(--colorTextMuted);
+  cursor: not-allowed;
+}
+
 .employeeModalInputError {
   border-color: var(--colorDanger);
 }
@@ -162,6 +171,27 @@
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--colorTextSecondary);
+}
+
+.employeeCreateField {
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusMd);
+  padding: 16px;
+  background-color: var(--colorSurfaceLight);
+  gap: 10px;
+}
+
+.employeeCreateFieldNote {
+  font-size: var(--fs-sm);
+  color: var(--colorTextSecondary);
+  margin: 4px 0 0 0;
+}
+
+.employeeCreateErrorMessage {
+  font-size: var(--fs-sm);
+  color: var(--colorDanger);
+  font-weight: var(--fw-medium);
+  margin-top: 6px;
 }
 
 .employeeModalFooter {

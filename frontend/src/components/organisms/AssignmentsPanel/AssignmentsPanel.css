@@ -1,0 +1,44 @@
+.assignmentsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.assignmentsPanelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assignmentsPanelInfo {
+  margin: 0;
+  color: var(--colorTextSecondary);
+}
+
+.assignmentsPanelSuccess {
+  margin: 0;
+  color: var(--colorSuccess);
+}
+
+.assignmentsPanelError {
+  margin: 0;
+  color: var(--colorDanger);
+}
+
+.assignmentsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--colorCardBg);
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusLg);
+}
+
+.assignmentsPanelHint {
+  margin: 0;
+  text-align: right;
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
+}
