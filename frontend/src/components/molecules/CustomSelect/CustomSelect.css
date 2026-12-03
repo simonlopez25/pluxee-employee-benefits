@@ -1,0 +1,138 @@
+.customSelectRoot {
+  position: relative;
+  width: 100%;
+}
+
+.customSelectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: #1e1b3a;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  outline: none;
+}
+
+.customSelectTrigger:focus {
+  border-color: #221c46;
+  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+}
+
+.customSelectTriggerOpen {
+  border-color: #221c46;
+}
+
+.customSelectTriggerError,
+.customSelectTriggerError:focus {
+  border-color: #dc2626;
+}
+
+.customSelectTriggerError:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.customSelectTrigger:disabled {
+  background-color: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.customSelectValue {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customSelectPlaceholder {
+  color: #6b7280;
+}
+
+.customSelectChevron {
+  flex-shrink: 0;
+  color: #6b7280;
+  transition: transform 0.15s ease;
+}
+
+.customSelectChevronOpen {
+  transform: rotate(180deg);
+}
+
+.customSelectPanel {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(34, 28, 70, 0.16);
+  animation: customSelectPanelIn 0.12s ease-out;
+}
+
+.customSelectOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  color: #1e1b3a;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease;
+}
+
+.customSelectOption:hover,
+.customSelectOptionActive {
+  background-color: #f4f5f8;
+}
+
+.customSelectOptionSelected {
+  font-weight: 600;
+  color: #221c46;
+}
+
+.customSelectOptionLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.customSelectOptionCheck {
+  flex-shrink: 0;
+  color: #221c46;
+}
+
+@keyframes customSelectPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
