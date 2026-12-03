@@ -10,9 +10,9 @@ export function EmployeeLayout() {
   return (
     <div className="employeeLayout">
       <MobileTopbar
-          open={sidebarOpen}
-          onToggle={() => setSidebarOpen((open) => !open)}
-          controlsId="employee-sidebar"
+        open={sidebarOpen}
+        onToggle={() => setSidebarOpen((open) => !open)}
+        controlsId="employee-sidebar"
       />
       <EmployeeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       {sidebarOpen && (
