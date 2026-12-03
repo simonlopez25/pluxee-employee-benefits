@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
-import { AssignmentRow } from '../../molecules/AssignmentRow/AssignmentRow.jsx'
+import { AssignmentRow } from '../../molecules/AssignmentRow/AssignmentRow'
 import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
 import { usePackageAssignments } from '../../../hooks/usePackageAssignments'
 import { assignPackage, updateAssignedAmount } from '../../../services/assignmentService'
