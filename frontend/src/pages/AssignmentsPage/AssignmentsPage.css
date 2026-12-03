@@ -1,0 +1,33 @@
+.assignmentsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.assignmentsPageTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--colorTextPrimary);
+}
+
+.assignmentsPageSubtitle {
+  margin: 6px 0 0;
+  color: var(--colorTextSecondary);
+}
+
+.assignmentsPageField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+  font-weight: 600;
+  color: var(--colorTextPrimary);
+}
+
+.assignmentsPageField select {
+  padding: 8px 10px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 8px;
+}
