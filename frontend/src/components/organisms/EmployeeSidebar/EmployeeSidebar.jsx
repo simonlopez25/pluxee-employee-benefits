@@ -8,15 +8,21 @@ export function EmployeeSidebar() {
 
   const menuItems = [
     { key: 'inicio', label: 'Inicio', path: '/employee', icon: 'home' },
-    { key: 'beneficios', label: 'Beneficios y paquetes', path: '/employee/benefits', icon: 'catalog' },
+    {
+      key: 'beneficios',
+      label: 'Beneficios y paquetes',
+      path: '/employee/benefits',
+      icon: 'catalog',
+    },
   ]
 
-  const initials = user?.full_name
-    ?.split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase() || 'U'
+  const initials =
+    user?.full_name
+      ?.split(' ')
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'U'
 
   return (
     <aside className="employee-sidebar">

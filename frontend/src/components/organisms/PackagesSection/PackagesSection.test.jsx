@@ -3,11 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PackagesSection } from './PackagesSection'
 import { getBenefits } from '../../../services/benefitService'
-import {
-  createPackage,
-  getActiveDepartments,
-  getPackages,
-} from '../../../services/packageService'
+import { createPackage, getActiveDepartments, getPackages } from '../../../services/packageService'
 import { ApiError } from '../../../services/http'
 
 vi.mock('../../../services/packageService', () => ({
@@ -126,11 +122,7 @@ describe('PackagesSection', () => {
     const user = userEvent.setup()
     getPackages.mockResolvedValue([])
     createPackage.mockRejectedValue(
-      new ApiError(
-        'conflict',
-        'Ya existe un paquete con ese nombre en este departamento',
-        409,
-      ),
+      new ApiError('conflict', 'Ya existe un paquete con ese nombre en este departamento', 409)
     )
     render(<PackagesSection />)
 
@@ -140,8 +132,8 @@ describe('PackagesSection', () => {
 
     await waitFor(() =>
       expect(screen.getByRole('alert')).toHaveTextContent(
-        'Ya existe un paquete con ese nombre en este departamento',
-      ),
+        'Ya existe un paquete con ese nombre en este departamento'
+      )
     )
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })

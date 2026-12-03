@@ -211,17 +211,17 @@ export function Icon({ name, size = 20, className = '' }) {
           <path d="M12 17h.01" />
         </svg>
       )
-      case 'gift':
-        return (
-          <svg {...iconProps}>
-            <rect x="3" y="8" width="18" height="4" rx="1" />
-            <path d="M12 8v13" />
-            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-            <path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 5.5 12 8" />
-            <path d="M16.5 8a2.5 2.5 0 0 0 0-5C15 3 12 5.5 12 8" />
-          </svg>
+    case 'gift':
+      return (
+        <svg {...iconProps}>
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13" />
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 5.5 12 8" />
+          <path d="M16.5 8a2.5 2.5 0 0 0 0-5C15 3 12 5.5 12 8" />
+        </svg>
       )
-      case 'home':
+    case 'home':
       return (
         <svg {...iconProps}>
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />

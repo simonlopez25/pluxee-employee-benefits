@@ -4,24 +4,13 @@ import { Icon } from '../../atoms/Icon/Icon'
 import { BenefitCard } from '../../molecules/BenefitCard/BenefitCard'
 import { FilterTabs } from '../../molecules/FilterTabs/FilterTabs'
 import { BenefitFormModal } from '../BenefitFormModal/BenefitFormModal'
-import {
-  createBenefit,
-  toggleBenefitStatus,
-  updateBenefit,
-} from '../../../services/benefitService'
+import { createBenefit, toggleBenefitStatus, updateBenefit } from '../../../services/benefitService'
 import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
 import { useCatalog } from '../../../hooks/useCatalog'
 import './BenefitsCatalogSection.css'
 
 export function BenefitsCatalogSection() {
-  const {
-    benefits,
-    isLoading,
-    errorMessage,
-    setErrorMessage,
-    setBenefits,
-    refetch,
-  } = useCatalog()
+  const { benefits, isLoading, errorMessage, setErrorMessage, setBenefits, refetch } = useCatalog()
 
   const [activeFilter, setActiveFilter] = useState('all')
   const [successMessage, setSuccessMessage] = useState(null)
@@ -102,14 +91,10 @@ export function BenefitsCatalogSection() {
     try {
       await toggleBenefitStatus(benefitId, { isActive: targetStatus })
       setBenefits((prev) =>
-        prev.map((item) =>
-          item.id === benefitId ? { ...item, isActive: targetStatus } : item
-        )
+        prev.map((item) => (item.id === benefitId ? { ...item, isActive: targetStatus } : item))
       )
       setSuccessMessage(
-        targetStatus
-          ? 'Beneficio activado correctamente'
-          : 'Beneficio desactivado correctamente'
+        targetStatus ? 'Beneficio activado correctamente' : 'Beneficio desactivado correctamente'
       )
     } catch (error) {
       setErrorMessage(error.message || 'Error al cambiar el estado del beneficio')
@@ -127,9 +112,7 @@ export function BenefitsCatalogSection() {
       <header className="catalogHeader">
         <div className="catalogHeaderContent">
           <h1 className="catalogTitle">Catálogo de beneficios</h1>
-          <p className="catalogSubtitle">
-            Beneficios disponibles y paquetes que puedes asignar.
-          </p>
+          <p className="catalogSubtitle">Beneficios disponibles y paquetes que puedes asignar.</p>
         </div>
 
         <div className="catalogHeaderActions">
@@ -166,12 +149,7 @@ export function BenefitsCatalogSection() {
             <Icon name="close" size={16} />
           </span>
           <span className="catalogAlertText">{errorMessage}</span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRetry}
-            className="catalogRetryButton"
-          >
+          <Button variant="outline" size="sm" onClick={handleRetry} className="catalogRetryButton">
             Reintentar
           </Button>
         </div>
@@ -214,11 +192,7 @@ export function BenefitsCatalogSection() {
               : 'Empieza creando el primer beneficio del catálogo para los paquetes de tu empresa.'}
           </p>
           {activeFilter !== 'all' ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setActiveFilter('all')}
-            >
+            <Button variant="outline" size="sm" onClick={() => setActiveFilter('all')}>
               Ver todos los beneficios
             </Button>
           ) : (
@@ -257,4 +231,3 @@ export function BenefitsCatalogSection() {
     </section>
   )
 }
-

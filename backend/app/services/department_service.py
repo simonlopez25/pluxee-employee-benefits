@@ -19,9 +19,7 @@ from app.services._persistence import ensure_name_is_available, save_or_conflict
 NAME_TAKEN_MESSAGE = "Ya existe un departamento con ese nombre."
 
 
-def list_departments(
-    db: Session, *, is_active: bool | None = None
-) -> list[DepartmentListResponse]:
+def list_departments(db: Session, *, is_active: bool | None = None) -> list[DepartmentListResponse]:
     statement = select(Department).order_by(Department.name)
     if is_active is not None:
         statement = statement.where(Department.is_active == is_active)
@@ -42,9 +40,7 @@ def list_departments(
         .group_by(User.department_id)
     ).all()
     employee_count_by_dept: dict[int, int] = {
-        dept_id: int(count)
-        for dept_id, count in employee_counts_rows
-        if dept_id is not None
+        dept_id: int(count) for dept_id, count in employee_counts_rows if dept_id is not None
     }
 
     active_package_rows = db.execute(
@@ -60,9 +56,7 @@ def list_departments(
     }
     for pkg_id, pkg_name, pkg_dept_id in active_package_rows:
         if pkg_dept_id in packages_by_dept:
-            packages_by_dept[pkg_dept_id].append(
-                DepartmentPackageSummary(id=pkg_id, name=pkg_name)
-            )
+            packages_by_dept[pkg_dept_id].append(DepartmentPackageSummary(id=pkg_id, name=pkg_name))
 
     return [
         DepartmentListResponse(
@@ -91,9 +85,7 @@ def create_department(db: Session, data: DepartmentCreate) -> Department:
     return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
 
 
-def update_department(
-    db: Session, department_id: int, data: DepartmentUpdate
-) -> Department:
+def update_department(db: Session, department_id: int, data: DepartmentUpdate) -> Department:
     department = get_department(db, department_id)
     ensure_name_is_available(
         db,
@@ -105,4 +97,3 @@ def update_department(
     department.name = data.name
     department.currency = data.currency
     return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
-

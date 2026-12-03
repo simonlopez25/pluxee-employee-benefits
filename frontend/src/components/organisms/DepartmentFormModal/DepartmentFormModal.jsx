@@ -5,13 +5,7 @@ import './DepartmentFormModal.css'
 
 const CURRENCY_OPTIONS = ['EUR', 'USD', 'GBP']
 
-function DepartmentFormDialogContent({
-  onClose,
-  onSubmit,
-  initialData,
-  isSubmitting,
-  apiError,
-}) {
+function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
   const [currency, setCurrency] = useState(initialData?.currency || 'EUR')
   const [validationError, setValidationError] = useState('')
@@ -42,7 +36,6 @@ function DepartmentFormDialogContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="departmentModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <header className="departmentModalHeader">
         <div className="departmentModalHeaderInfo">
@@ -95,7 +88,6 @@ function DepartmentFormDialogContent({
               }}
               className={`departmentModalInput ${validationError ? 'departmentModalInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError && (
               <span className="departmentModalErrorMessage">{validationError}</span>
@@ -123,12 +115,7 @@ function DepartmentFormDialogContent({
         </div>
 
         <footer className="departmentModalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -137,11 +124,7 @@ function DepartmentFormDialogContent({
             disabled={isSubmitting}
             icon={isSubmitting ? <Icon name="spinner" size={16} /> : null}
           >
-            {isSubmitting
-              ? 'Guardando...'
-              : isEditMode
-                ? 'Guardar cambios'
-                : 'Crear departamento'}
+            {isSubmitting ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear departamento'}
           </Button>
         </footer>
       </form>
@@ -174,7 +157,16 @@ export function DepartmentFormModal({
   const formKey = initialData?.id ? `edit-${initialData.id}` : 'create-new'
 
   return (
-    <div className="departmentModalBackdrop" onClick={onClose}>
+    <div
+      className="departmentModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DepartmentFormDialogContent
         key={formKey}
         onClose={onClose}

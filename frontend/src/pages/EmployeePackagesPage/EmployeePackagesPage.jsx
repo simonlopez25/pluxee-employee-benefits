@@ -4,12 +4,11 @@ import { useMyBalance } from '../../hooks/useMyBalance'
 import './EmployeePackagesPage.css'
 
 export function EmployeePackagesPage() {
-  const { balance, error, loading } = useMyBalance(
-    'No se pudieron cargar tus beneficios.'
-  )
+  const { balance, error, loading } = useMyBalance('No se pudieron cargar tus beneficios.')
 
   if (loading) return <p className="employee-packages__state">Cargando tus beneficios…</p>
-  if (error) return <p className="employee-packages__state employee-packages__state--error">{error}</p>
+  if (error)
+    return <p className="employee-packages__state employee-packages__state--error">{error}</p>
   if (!balance) return null
 
   const sortedPackages = [...balance.packages].sort(

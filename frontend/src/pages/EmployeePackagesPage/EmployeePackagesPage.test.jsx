@@ -104,11 +104,7 @@ describe('EmployeePackagesPage', () => {
       .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent)
 
-    expect(titles).toEqual([
-      'Disponible por beneficio',
-      'Combo comida y transporte',
-      'Mono comida',
-    ])
+    expect(titles).toEqual(['Disponible por beneficio', 'Combo comida y transporte', 'Mono comida'])
   })
 
   it('indica que el saldo es mensual', async () => {
@@ -123,7 +119,9 @@ describe('EmployeePackagesPage', () => {
     render(<EmployeePackagesPage />)
 
     expect(await screen.findByText('No tienes paquetes asignados.')).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Disponible por beneficio' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('region', { name: 'Disponible por beneficio' })
+    ).not.toBeInTheDocument()
   })
 
   it('muestra el error si falla la carga', async () => {

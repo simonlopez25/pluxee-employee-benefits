@@ -76,12 +76,12 @@ class BenefitUpdate(BaseModel):
 
 
 class BenefitStatusUpdate(BaseModel):
-    model_config = ConfigDict(
-        json_schema_extra={"example": {"is_active": False}}
-    )
+    model_config = ConfigDict(json_schema_extra={"example": {"is_active": False}})
 
     is_active: bool | None = Field(default=None, description="Activa o desactiva el beneficio")
-    is_basic: bool | None = Field(default=None, description="Marca o desmarca el beneficio como básico")
+    is_basic: bool | None = Field(
+        default=None, description="Marca o desmarca el beneficio como básico"
+    )
 
     @model_validator(mode="after")
     def require_at_least_one_field(self) -> BenefitStatusUpdate:

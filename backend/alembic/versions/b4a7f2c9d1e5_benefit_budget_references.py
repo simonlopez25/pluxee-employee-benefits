@@ -2,16 +2,15 @@ from collections.abc import Sequence
 
 from alembic import op
 
-revision: str = 'b4a7f2c9d1e5'
-down_revision: str | Sequence[str] | None = '929f9e4a2a20'
+revision: str = "b4a7f2c9d1e5"
+down_revision: str | Sequence[str] | None = "929f9e4a2a20"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
     op.execute(
-        "ALTER TABLE global_budgets "
-        "ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()"
+        "ALTER TABLE global_budgets " "ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()"
     )
 
     op.execute("""

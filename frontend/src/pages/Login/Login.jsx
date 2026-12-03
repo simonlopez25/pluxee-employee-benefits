@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ApiError } from '../../services/http'
+import { ApiError, AuthError } from '../../services/http'
 import { useAuth } from '../../context/AuthContext'
 import './Login.css'
 
@@ -12,11 +12,11 @@ function Login() {
   const { login, user } = useAuth()
   const navigate = useNavigate()
 
-   useEffect(() => {
+  useEffect(() => {
     if (user) {
       navigate(user.role === 'ADMIN' ? '/dashboard' : '/employee', { replace: true })
     }
-  }, [user, navigate]) 
+  }, [user, navigate])
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -25,7 +25,9 @@ function Login() {
     try {
       await login(email, password)
     } catch (error) {
-      if (error instanceof ApiError) {
+      if (error instanceof AuthError) {
+        navigate(error.redirectTo, { replace: true })
+      } else if (error instanceof ApiError) {
         setErrorMessage(error.message)
       } else {
         setErrorMessage('No se ha podido conectar con el servidor')

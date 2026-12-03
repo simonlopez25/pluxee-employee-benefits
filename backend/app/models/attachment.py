@@ -24,6 +24,4 @@ class Attachment(Base):
     storage_path: Mapped[str] = mapped_column(Text)
     original_name: Mapped[str] = mapped_column(String(255))
     mime_type: Mapped[str] = mapped_column(String(100))
-    uploaded_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default="NOW()"
-    )
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default="NOW()")

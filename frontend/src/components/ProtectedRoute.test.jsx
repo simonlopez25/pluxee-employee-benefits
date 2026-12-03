@@ -13,11 +13,11 @@ function renderWithRouter(initialPath, role) {
         <Route path="/login" element={<p>pantalla-login</p>} />
         <Route path="/dashboard" element={<p>panel-admin</p>} />
         <Route path="/employee" element={<p>panel-empleado</p>} />
-        <Route element={<ProtectedRoute role={role} />}>
+        <Route element={<ProtectedRoute allowedRole={role} />}>
           <Route path="/protegida" element={<p>contenido-protegido</p>} />
         </Route>
       </Routes>
-    </MemoryRouter>,
+    </MemoryRouter>
   )
 }
 

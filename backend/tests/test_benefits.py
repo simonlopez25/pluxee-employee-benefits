@@ -211,7 +211,6 @@ def test_missing_benefit_returns_404() -> None:
     for response in (detail, updated, patched):
         assert response.status_code == 404
         assert response.json()["error"]["message"] == "Beneficio no encontrado"
-        
 
 
 def test_validation_error_is_in_spanish() -> None:

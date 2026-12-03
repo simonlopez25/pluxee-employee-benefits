@@ -1,10 +1,6 @@
 import { ROLE_OPTIONS } from './EmployeeFormValidation'
 
-export function EmployeeEditFields({
-  role,
-  onRoleChange,
-  isSubmitting,
-}) {
+export function EmployeeEditFields({ role, onRoleChange, isSubmitting }) {
   return (
     <div className="employeeModalField">
       <label htmlFor="employeeRole" className="employeeModalLabel">

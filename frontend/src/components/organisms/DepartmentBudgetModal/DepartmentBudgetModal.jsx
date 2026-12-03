@@ -27,9 +27,7 @@ function DepartmentBudgetFormContent({
     return activeBenefits.map((benefit) => ({
       benefitId: benefit.id,
       benefitName: benefit.name,
-      indicativeAmount: existingMap.has(benefit.id)
-        ? String(existingMap.get(benefit.id))
-        : '',
+      indicativeAmount: existingMap.has(benefit.id) ? String(existingMap.get(benefit.id)) : '',
     }))
   })
 
@@ -54,10 +52,10 @@ function DepartmentBudgetFormContent({
 
     if (numericAllocated > availableCeiling) {
       setValidationError(
-        `El importe supera el saldo global disponible (${availableCeiling.toLocaleString(
-          'es-ES',
-          { style: 'currency', currency: 'EUR' }
-        )})`
+        `El importe supera el saldo global disponible (${availableCeiling.toLocaleString('es-ES', {
+          style: 'currency',
+          currency: 'EUR',
+        })})`
       )
       return
     }
@@ -82,7 +80,6 @@ function DepartmentBudgetFormContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="deptModalTitle"
-      onClick={(e) => e.stopPropagation()}
     >
       <header className="deptModalHeader">
         <div className="deptModalHeaderInfo">
@@ -115,8 +112,7 @@ function DepartmentBudgetFormContent({
 
           <div className="deptModalField">
             <label htmlFor="deptAmountInput" className="deptModalLabel">
-              Presupuesto asignado al departamento (€){' '}
-              <span className="deptModalRequired">*</span>
+              Presupuesto asignado al departamento (€) <span className="deptModalRequired">*</span>
             </label>
             <input
               id="deptAmountInput"
@@ -131,20 +127,14 @@ function DepartmentBudgetFormContent({
                   setValidationError('')
                 }
               }}
-              className={`deptModalInput ${
-                validationError ? 'deptModalInputError' : ''
-              }`}
+              className={`deptModalInput ${validationError ? 'deptModalInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError ? (
               <span className="deptModalErrorMessage">{validationError}</span>
             ) : (
               <span className="deptModalHint">
-                Máximo disponible para repartir:{' '}
-                <strong>
-                  {formatCurrency(availableCeiling)}
-                </strong>
+                Máximo disponible para repartir: <strong>{formatCurrency(availableCeiling)}</strong>
               </span>
             )}
           </div>
@@ -152,26 +142,20 @@ function DepartmentBudgetFormContent({
           <div className="deptModalSectionDivider" />
 
           <div className="deptModalReferencesSection">
-            <h3 className="deptModalSectionTitle">
-              Referencias orientativas por beneficio
-            </h3>
+            <h3 className="deptModalSectionTitle">Referencias orientativas por beneficio</h3>
 
             <div className="deptModalNoticeBanner">
               <Icon name="info" size={18} className="deptModalNoticeIcon" />
               <p className="deptModalNoticeText">
-                Estos importes por beneficio son solo una referencia orientativa para
-                planificación; no suman ni bloquean el presupuesto del departamento ni los
-                gastos de los empleados.
+                Estos importes por beneficio son solo una referencia orientativa para planificación;
+                no suman ni bloquean el presupuesto del departamento ni los gastos de los empleados.
               </p>
             </div>
 
             <div className="deptModalReferencesGrid">
               {references.map((item) => (
                 <div key={item.benefitId} className="deptReferenceField">
-                  <label
-                    htmlFor={`ref-${item.benefitId}`}
-                    className="deptReferenceLabel"
-                  >
+                  <label htmlFor={`ref-${item.benefitId}`} className="deptReferenceLabel">
                     {item.benefitName}
                   </label>
                   <input
@@ -181,9 +165,7 @@ function DepartmentBudgetFormContent({
                     min="0"
                     placeholder="0.00 €"
                     value={item.indicativeAmount}
-                    onChange={(e) =>
-                      handleReferenceChange(item.benefitId, e.target.value)
-                    }
+                    onChange={(e) => handleReferenceChange(item.benefitId, e.target.value)}
                     className="deptReferenceInput"
                     disabled={isSubmitting}
                   />
@@ -194,12 +176,7 @@ function DepartmentBudgetFormContent({
         </div>
 
         <footer className="deptModalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -243,7 +220,16 @@ export function DepartmentBudgetModal({
   const formKey = `dept-${department?.departmentId}-${department?.allocatedAmount}`
 
   return (
-    <div className="deptModalBackdrop" onClick={onClose}>
+    <div
+      className="deptModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DepartmentBudgetFormContent
         key={formKey}
         department={department}

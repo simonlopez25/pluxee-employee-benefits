@@ -34,7 +34,7 @@ describe('GroupsSection', () => {
   it('muestra dentro del modal el mensaje del backend cuando el nombre ya existe', async () => {
     const user = userEvent.setup()
     createDepartment.mockRejectedValue(
-      new ApiError('conflict', 'Ya existe un departamento con ese nombre.', 409),
+      new ApiError('conflict', 'Ya existe un departamento con ese nombre.', 409)
     )
     render(<GroupsSection />)
 
@@ -42,8 +42,8 @@ describe('GroupsSection', () => {
 
     await waitFor(() =>
       expect(screen.getByRole('alert')).toHaveTextContent(
-        'Ya existe un departamento con ese nombre.',
-      ),
+        'Ya existe un departamento con ese nombre.'
+      )
     )
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
@@ -55,8 +55,6 @@ describe('GroupsSection', () => {
 
     await submitNewDepartment(user, 'Ventas')
 
-    await waitFor(() =>
-      expect(screen.getByRole('alert')).toHaveTextContent('Otro conflicto'),
-    )
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Otro conflicto'))
   })
 })
