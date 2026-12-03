@@ -25,7 +25,7 @@ export function EmployeeSidebar({ open = false, onClose }) {
       .toUpperCase() || 'U'
 
   return (
-    <aside className={`employee-sidebar${open ? ' is-open' : ''}`}>
+    <aside id="employee-sidebar" className={`employee-sidebar${open ? ' is-open' : ''}`}>
       <div className="employee-sidebar__header">
         <div className="employee-sidebar__brand">
           <div className="employee-sidebar__brand-badge">P</div>

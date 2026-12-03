@@ -8,7 +8,11 @@ export function AdminLayout({ children }) {
 
   return (
     <div className="adminLayoutContainer">
-      <MobileTopbar open={sidebarOpen} onToggle={() => setSidebarOpen((open) => !open)} />
+      <MobileTopbar
+          open={sidebarOpen}
+          onToggle={() => setSidebarOpen((open) => !open)}
+          controlsId="admin-sidebar"
+      />
       <AdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       {sidebarOpen && (
         <button

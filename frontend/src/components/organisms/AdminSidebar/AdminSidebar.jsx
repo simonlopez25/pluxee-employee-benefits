@@ -28,7 +28,7 @@ export function AdminSidebar({ open = false, onClose }) {
   const roleLabel = user?.role === 'ADMIN' ? 'Administrador' : 'Empleado'
 
   return (
-    <aside className={`sidebarContainer${open ? ' is-open' : ''}`}>
+    <aside id="admin-sidebar" className={`sidebarContainer${open ? ' is-open' : ''}`}>
       <div className="sidebarHeader">
         <div className="sidebarBrand">
           <div className="sidebarBrandBadge">P</div>

@@ -1,6 +1,6 @@
 import './MobileTopbar.css'
 
-export function MobileTopbar({ open, onToggle }) {
+export function MobileTopbar({ open, onToggle, controlsId }) {
   return (
     <header className="mobileTopbar">
       <button
@@ -9,6 +9,7 @@ export function MobileTopbar({ open, onToggle }) {
         onClick={onToggle}
         aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
         aria-expanded={open}
+        aria-controls={controlsId}
       >
         <span className="mobileTopbarBurger" aria-hidden="true" />
       </button>
