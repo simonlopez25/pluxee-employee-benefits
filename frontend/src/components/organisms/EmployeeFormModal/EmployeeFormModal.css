@@ -113,6 +113,9 @@
 }
 
 .employeeModalLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
   color: var(--colorIndigoDeep);

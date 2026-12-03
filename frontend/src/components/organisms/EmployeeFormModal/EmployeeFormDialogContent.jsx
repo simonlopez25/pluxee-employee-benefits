@@ -40,8 +40,7 @@ export function EmployeeFormDialogContent({
     setValidationError(message)
   }
 
-  const handleRoleChange = (event) => {
-    const newRole = event.target.value
+  const handleRoleChange = (newRole) => {
     setRole(newRole)
     if (newRole === 'ADMIN') {
       setDepartmentId(null)
