@@ -13,6 +13,7 @@ from app.models.department import Department
 from app.models.user import User
 from app.schemas.auth import UserPublic
 from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest
+from app.services._mapping import to_public
 
 INVALID_CURRENT_PASSWORD = "La contraseña actual no es correcta"  # noqa: S105
 EMAIL_ALREADY_EXISTS = "Ya existe un usuario con ese correo electrónico"
@@ -21,6 +22,8 @@ DEPARTMENT_NOT_FOUND_OR_INACTIVE = "El departamento no existe o está inactivo"
 EMPLOYEE_INACTIVE = "No se puede editar un empleado desactivado"
 SELF_DEACTIVATION = "No puedes desactivarte a ti mismo"
 ALREADY_DEACTIVATED = "El empleado ya está desactivado"
+SELF_REACTIVATION = "No puedes reactivarte a ti mismo"
+EMPLOYEE_ALREADY_ACTIVE = "El empleado ya está activo"
 EMPLOYEE_NOT_FOUND = "El empleado no existe"
 SELF_ROLE_DOWNGRADE = "Un administrador no puede degradar su propio rol"
 ADMIN_DEPARTMENT_NOT_ALLOWED = "Un administrador no puede tener un departamento asignado"
@@ -39,7 +42,7 @@ def change_password(db: Session, user: User, data: ChangePasswordRequest) -> Use
     user.must_change_password = False
     db.commit()
     db.refresh(user)
-    return UserPublic.model_validate(user)
+    return to_public(user)
 
 
 def create_employee(db: Session, payload: UserCreate) -> UserPublic:
@@ -66,7 +69,7 @@ def create_employee(db: Session, payload: UserCreate) -> UserPublic:
         db.rollback()
         raise ConflictError(EMAIL_ALREADY_EXISTS) from exc
     db.refresh(user)
-    return UserPublic.model_validate(user)
+    return to_public(user)
 
 
 def update_employee(
@@ -102,7 +105,7 @@ def update_employee(
 
     db.commit()
     db.refresh(user)
-    return UserPublic.model_validate(user)
+    return to_public(user)
 
 
 def deactivate_employee(
@@ -130,13 +133,41 @@ def deactivate_employee(
     user.deactivated_at = datetime.now(UTC)
     db.commit()
     db.refresh(user)
-    return UserPublic.model_validate(user)
+    return to_public(user)
+
+
+def reactivate_employee(
+    db: Session,
+    user_id: int,
+    current_user: User,
+) -> UserPublic:
+    user = _get_user_or_404(db, user_id)
+
+    if current_user.id == user_id:
+        raise AppError(
+            SELF_REACTIVATION,
+            status_code=400,
+            code="self_reactivation",
+        )
+
+    if user.is_active:
+        raise AppError(
+            EMPLOYEE_ALREADY_ACTIVE,
+            status_code=400,
+            code="employee_already_active",
+        )
+
+    user.is_active = True
+    user.deactivated_at = None
+    db.commit()
+    db.refresh(user)
+    return to_public(user)
 
 
 def list_users(db: Session) -> list[UserPublic]:
     statement = select(User).order_by(User.id)
     users = list(db.scalars(statement).all())
-    return [UserPublic.model_validate(user) for user in users]
+    return [to_public(user) for user in users]
 
 
 def _get_user_or_404(db: Session, user_id: int) -> User:

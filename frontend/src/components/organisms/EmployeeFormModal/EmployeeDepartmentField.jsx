@@ -1,3 +1,5 @@
+import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
+
 export function EmployeeDepartmentField({
   departmentId,
   departmentRequired,
@@ -13,23 +15,24 @@ export function EmployeeDepartmentField({
       <label htmlFor="employeeDepartment" className="employeeModalLabel">
         Departamento {departmentRequired && <span className="employeeModalRequiredMark">*</span>}
       </label>
-      <select
+      <CustomSelect
         id="employeeDepartment"
-        value={departmentId || ''}
-        onChange={(event) => {
-          onDepartmentChange(event.target.value || null)
+        value={departmentId ?? ''}
+        onChange={(nextValue) => {
+          onDepartmentChange(nextValue || null)
           onClearError()
         }}
-        className={`employeeModalInput ${errorField === 'department' ? 'employeeModalInputError' : ''}`}
+        options={[
+          { value: '', label: 'Seleccionar departamento' },
+          ...groupOptions.map((department) => ({
+            value: department.id,
+            label: department.name,
+          })),
+        ]}
+        placeholder="Seleccionar departamento"
         disabled={isSubmitting || !departmentRequired}
-      >
-        <option value="">Seleccionar departamento</option>
-        {groupOptions.map((department) => (
-          <option key={department.id} value={department.id}>
-            {department.name}
-          </option>
-        ))}
-      </select>
+        hasError={errorField === 'department'}
+      />
       {!departmentRequired && (
         <p className="employeeModalFieldNote">
           Los administradores no tienen departamento asignado.

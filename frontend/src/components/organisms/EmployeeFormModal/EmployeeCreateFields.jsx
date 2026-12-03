@@ -6,8 +6,10 @@ export function EmployeeCreateFields({
   validationError,
   onClearError,
 }) {
+  const hasError = errorField === 'temporaryPassword'
+
   return (
-    <div className="employeeModalField">
+    <div className="employeeModalField employeeCreateField">
       <label htmlFor="employeeTemporaryPassword" className="employeeModalLabel">
         Contraseña temporal <span className="employeeModalRequiredMark">*</span>
       </label>
@@ -22,12 +24,16 @@ export function EmployeeCreateFields({
           onTemporaryPasswordChange(event.target.value)
           onClearError()
         }}
-        className={`employeeModalInput ${errorField === 'temporaryPassword' ? 'employeeModalInputError' : ''}`}
+        className={`employeeModalInput ${hasError ? 'employeeModalInputError' : ''}`}
         disabled={isSubmitting}
       />
-      <p className="employeeModalFieldNote">El empleado deberá cambiarla al iniciar sesión.</p>
-      {errorField === 'temporaryPassword' && (
-        <span className="employeeModalErrorMessage">{validationError}</span>
+      <p className="employeeModalFieldNote employeeCreateFieldNote">
+        El empleado deberá cambiarla al iniciar sesión.
+      </p>
+      {hasError && (
+        <span className="employeeModalErrorMessage employeeCreateErrorMessage">
+          {validationError}
+        </span>
       )}
     </div>
   )

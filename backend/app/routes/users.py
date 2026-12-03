@@ -80,3 +80,17 @@ def deactivate_employee(
     db: Session = Depends(get_db),
 ) -> UserPublic:
     return user_service.deactivate_employee(db, user_id, admin)
+
+
+@router.patch(
+    "/users/{user_id}/reactivate",
+    response_model=UserPublic,
+    status_code=status.HTTP_200_OK,
+    summary="Reactiva un empleado (admin)",
+)
+def reactivate_employee(
+    user_id: UserIdPath,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> UserPublic:
+    return user_service.reactivate_employee(db, user_id, admin)

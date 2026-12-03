@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { EmployeeFormDialogContent } from './EmployeeFormDialogContent'
+import './EmployeeFormModal.css'
 
 export function EmployeeFormModal({
   mode = 'edit',

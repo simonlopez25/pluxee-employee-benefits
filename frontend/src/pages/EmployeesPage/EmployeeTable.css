@@ -1,0 +1,96 @@
+.employeesTableActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.employeesActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.employeesActionsNone,
+.employeesActionsNote {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.employeesActionsNone {
+  color: #9ca3af;
+}
+
+.employeesActionsNote {
+  color: #6b7280;
+}
+
+.employeesActionsGroup .buttonBase {
+  min-width: 72px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.employeesActionsGroup .buttonBase .buttonIconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.employeesActionsGroup .buttonBase .buttonLabel {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.employeesActionsGroup .buttonBase:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.employeesActionsGroup .buttonOutline {
+  border-color: #e5e7eb;
+  color: #374151;
+  background-color: #ffffff;
+}
+
+.employeesActionsGroup .buttonOutline:hover:not(:disabled) {
+  border-color: #221c46;
+  color: #221c46;
+  background-color: #f9fafb;
+}
+
+.employeesActionsGroup .buttonDanger {
+  border-color: #fecaca;
+  color: #b91c1c;
+  background-color: #fffefb;
+}
+
+.employeesActionsGroup .buttonDanger:hover:not(:disabled) {
+  border-color: #b91c1c;
+  color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.employeesActionsGroup .buttonPrimary {
+  border-color: #221c46;
+  color: #221c46;
+  background-color: #ffffff;
+}
+
+.employeesActionsGroup .buttonPrimary:hover:not(:disabled) {
+  border-color: #221c46;
+  color: #ffffff;
+  background-color: #221c46;
+}
+
+.employeesActionsGroup .buttonIconWrapper svg {
+  width: 14px;
+  height: 14px;
+}
