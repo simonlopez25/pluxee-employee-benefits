@@ -33,12 +33,12 @@
   list-style: none;
   background-color: var(--colorCardBg);
   border: 1px solid var(--colorBorder);
-  border-radius: 16px;
+  border-radius: var(--radiusLg);
 }
 
 .assignmentsPanelHint {
   margin: 0;
   text-align: right;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--colorTextSecondary);
 }

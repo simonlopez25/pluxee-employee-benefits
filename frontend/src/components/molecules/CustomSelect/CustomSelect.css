@@ -11,11 +11,11 @@
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-base);
   text-align: left;
-  color: #1e1b3a;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  color: var(--colorIndigoDeep);
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderStrong);
   border-radius: 10px;
   padding: 10px 14px;
   cursor: pointer;
@@ -26,26 +26,26 @@
 }
 
 .customSelectTrigger:focus {
-  border-color: #221c46;
-  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+  border-color: var(--colorTextPrimary);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
 .customSelectTriggerOpen {
-  border-color: #221c46;
+  border-color: var(--colorIndigo);
 }
 
 .customSelectTriggerError,
 .customSelectTriggerError:focus {
-  border-color: #dc2626;
+  border-color: var(--colorDanger);
 }
 
 .customSelectTriggerError:focus {
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  box-shadow: 0 0 0 3px var(--colorDanger10);
 }
 
 .customSelectTrigger:disabled {
-  background-color: #f9fafb;
-  color: #9ca3af;
+  background-color: var(--colorSurfaceLight);
+  color: var(--colorTextMuted);
   cursor: not-allowed;
 }
 
@@ -58,12 +58,12 @@
 }
 
 .customSelectPlaceholder {
-  color: #6b7280;
+  color: var(--colorTextSecondary);
 }
 
 .customSelectChevron {
   flex-shrink: 0;
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   transition: transform 0.15s ease;
 }
 
@@ -78,10 +78,10 @@
   margin: 0;
   padding: 4px;
   overflow-y: auto;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorder);
   border-radius: 10px;
-  box-shadow: 0 12px 28px rgba(34, 28, 70, 0.16);
+  box-shadow: 0 12px 28px var(--colorIndigo16);
   animation: customSelectPanelIn 0.12s ease-out;
 }
 
@@ -97,10 +97,10 @@
   border-radius: 6px;
   background-color: transparent;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-base);
   line-height: 1.3;
   text-align: left;
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
   cursor: pointer;
   user-select: none;
   transition: background-color 0.1s ease;
@@ -108,12 +108,12 @@
 
 .customSelectOption:hover,
 .customSelectOptionActive {
-  background-color: #f4f5f8;
+  background-color: var(--colorSurfaceCool);
 }
 
 .customSelectOptionSelected {
-  font-weight: 600;
-  color: #221c46;
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
 }
 
 .customSelectOptionLabel {
@@ -123,7 +123,7 @@
 
 .customSelectOptionCheck {
   flex-shrink: 0;
-  color: #221c46;
+  color: var(--colorTextPrimary);
 }
 
 @keyframes customSelectPanelIn {

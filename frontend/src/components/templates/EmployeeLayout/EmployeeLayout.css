@@ -8,3 +8,30 @@
   flex: 1;
   overflow-y: auto;
 }
+
+@media (max-width: 768px) {
+  .employeeLayout {
+    flex-direction: column;
+  }
+
+  .employeeLayoutContent {
+    overflow-y: visible;
+  }
+}
+
+.layoutBackdrop {
+  display: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .layoutBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background-color: var(--colorBlack45);
+  }
+}

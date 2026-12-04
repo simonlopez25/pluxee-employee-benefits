@@ -13,23 +13,23 @@
 
 .employeesActionsNone,
 .employeesActionsNote {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
 }
 
 .employeesActionsNone {
-  color: #9ca3af;
+  color: var(--colorTextMuted);
 }
 
 .employeesActionsNote {
-  color: #6b7280;
+  color: var(--colorTextSecondary);
 }
 
 .employeesActionsGroup .buttonBase {
   min-width: 72px;
   padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   border-radius: 8px;
   transition: all 0.15s ease;
   display: inline-flex;
@@ -45,8 +45,8 @@
 }
 
 .employeesActionsGroup .buttonBase .buttonLabel {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 
 .employeesActionsGroup .buttonBase:disabled {
@@ -55,39 +55,39 @@
 }
 
 .employeesActionsGroup .buttonOutline {
-  border-color: #e5e7eb;
-  color: #374151;
-  background-color: #ffffff;
+  border-color: var(--colorBorder);
+  color: var(--colorTextSlate);
+  background-color: var(--colorWhite);
 }
 
 .employeesActionsGroup .buttonOutline:hover:not(:disabled) {
-  border-color: #221c46;
-  color: #221c46;
-  background-color: #f9fafb;
+  border-color: var(--colorTextPrimary);
+  color: var(--colorTextPrimary);
+  background-color: var(--colorSurfaceLight);
 }
 
 .employeesActionsGroup .buttonDanger {
-  border-color: #fecaca;
-  color: #b91c1c;
-  background-color: #fffefb;
+  border-color: var(--colorDangerBorder);
+  color: var(--colorDangerText);
+  background-color: var(--colorSurfaceWarm);
 }
 
 .employeesActionsGroup .buttonDanger:hover:not(:disabled) {
-  border-color: #b91c1c;
-  color: #b91c1c;
-  background-color: #fef2f2;
+  border-color: var(--colorDangerText);
+  color: var(--colorDangerText);
+  background-color: var(--colorDangerBgSoft);
 }
 
 .employeesActionsGroup .buttonPrimary {
-  border-color: #221c46;
-  color: #221c46;
-  background-color: #ffffff;
+  border-color: var(--colorTextPrimary);
+  color: var(--colorTextPrimary);
+  background-color: var(--colorWhite);
 }
 
 .employeesActionsGroup .buttonPrimary:hover:not(:disabled) {
-  border-color: #221c46;
-  color: #ffffff;
-  background-color: #221c46;
+  border-color: var(--colorTextPrimary);
+  color: var(--colorWhite);
+  background-color: var(--colorTextPrimary);
 }
 
 .employeesActionsGroup .buttonIconWrapper svg {
