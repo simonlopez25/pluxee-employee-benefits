@@ -40,7 +40,6 @@ export function useAuditLogs(initialFilters = {}) {
 
   useEffect(() => {
     isMounted.current = true
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadLogs()
     return () => {
       isMounted.current = false

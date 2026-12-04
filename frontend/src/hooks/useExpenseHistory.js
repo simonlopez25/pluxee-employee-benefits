@@ -36,7 +36,6 @@ export function useExpenseHistory(expenseId) {
 
   useEffect(() => {
     isMounted.current = true
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadHistory()
     return () => {
       isMounted.current = false
