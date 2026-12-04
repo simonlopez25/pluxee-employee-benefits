@@ -22,13 +22,13 @@ function getInitials(name = '') {
     .join('')
 }
 
-export function AdminSidebar() {
+export function AdminSidebar({ open = false, onClose }) {
   const { user, logout } = useAuth()
   const initials = getInitials(user?.full_name || user?.fullName || '')
   const roleLabel = user?.role === 'ADMIN' ? 'Administrador' : 'Empleado'
 
   return (
-    <aside className="sidebarContainer">
+    <aside id="admin-sidebar" className={`sidebarContainer${open ? ' is-open' : ''}`}>
       <div className="sidebarHeader">
         <div className="sidebarBrand">
           <div className="sidebarBrandBadge">P</div>
@@ -47,6 +47,7 @@ export function AdminSidebar() {
           <NavLink
             key={item.key}
             to={item.path}
+            onClick={onClose}
             className={({ isActive }) =>
               `sidebarNavItemBase ${isActive ? 'sidebarNavItemActive' : 'sidebarNavItem'}`
             }

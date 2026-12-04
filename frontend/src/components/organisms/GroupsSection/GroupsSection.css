@@ -20,16 +20,16 @@
 
 .groupsTitle {
   margin: 0 0 6px 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: #221c46;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
   letter-spacing: -0.02em;
 }
 
 .groupsSubtitle {
   margin: 0;
-  font-size: 15px;
-  color: #6b7280;
+  font-size: var(--fs-lg);
+  color: var(--colorTextSecondary);
   line-height: 1.4;
 }
 
@@ -45,22 +45,22 @@
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   margin-bottom: 20px;
-  font-size: 14px;
+  font-size: var(--fs-base);
   animation: groupsAlertFadeIn 0.25s ease-out;
 }
 
 .groupsAlertSuccess {
-  background-color: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background-color: var(--colorSuccessBg);
+  border: 1px solid var(--colorSuccessBorder);
+  color: var(--colorSuccessText);
 }
 
 .groupsAlertError {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background-color: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
 }
 
 .groupsAlertIcon {
@@ -69,7 +69,7 @@
 
 .groupsAlertText {
   flex: 1;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .groupsAlertDismiss {
@@ -97,10 +97,10 @@
 }
 
 .groupsCountBadge {
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  background-color: #f4f5f8;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextSecondary);
+  background-color: var(--colorSurfaceSoft);
   padding: 4px 10px;
   border-radius: 9999px;
 }
@@ -124,9 +124,9 @@
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
-  background-color: #ffffff;
-  border: 2px dashed #e5e7eb;
-  border-radius: 16px;
+  background-color: var(--colorWhite);
+  border: 2px dashed var(--colorBorder);
+  border-radius: var(--radiusLg);
   text-align: center;
   margin-bottom: 32px;
 }
@@ -135,8 +135,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background-color: #f4f5f8;
-  color: #6b7280;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,15 +145,15 @@
 
 .groupsEmptyTitle {
   margin: 0 0 6px 0;
-  font-size: 17px;
-  font-weight: 600;
-  color: #1e1b3a;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--colorIndigoDeep);
 }
 
 .groupsEmptySubtitle {
   margin: 0 0 20px 0;
-  font-size: 14px;
-  color: #6b7280;
+  font-size: var(--fs-base);
+  color: var(--colorTextSecondary);
   max-width: 380px;
   line-height: 1.45;
 }
@@ -166,9 +166,9 @@
 }
 
 .groupsCardSkeleton {
-  background-color: #ffffff;
-  border: 1px solid #edf0f5;
-  border-radius: 16px;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
+  border-radius: var(--radiusLg);
   padding: 20px;
   min-height: 110px;
   display: flex;
@@ -186,7 +186,7 @@
   width: 50px;
   height: 20px;
   border-radius: 9999px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: groupsSkeletonPulse 1.5s ease-in-out infinite;
 }
 
@@ -194,7 +194,7 @@
   width: 60%;
   height: 18px;
   border-radius: 6px;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   animation: groupsSkeletonPulse 1.5s ease-in-out infinite;
 }
 

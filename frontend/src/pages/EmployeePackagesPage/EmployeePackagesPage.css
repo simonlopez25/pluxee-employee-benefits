@@ -15,13 +15,13 @@
 
 .employee-packages__header h1 {
   margin: 0;
-  color: #221c46;
-  font-size: 1.75rem;
+  color: var(--colorIndigo);
+  font-size: var(--fs-4xl);
 }
 
 .employee-packages__subtitle {
   margin: 4px 0 0;
-  color: #6b6b80;
+  color: var(--colorTextSecondary);
 }
 
 .employee-packages__list {
@@ -34,11 +34,11 @@
 }
 
 .employee-packages__state {
-  color: #6b6b80;
+  color: var(--colorTextSecondary);
   padding: 24px 0;
   text-align: center;
 }
 
 .employee-packages__state--error {
-  color: #b42318;
+  color: var(--colorDangerText);
 }

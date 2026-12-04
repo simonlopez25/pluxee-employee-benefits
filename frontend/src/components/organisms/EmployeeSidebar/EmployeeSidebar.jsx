@@ -3,7 +3,7 @@ import { Icon } from '../../atoms/Icon/Icon'
 import { useAuth } from '../../../context/AuthContext'
 import './EmployeeSidebar.css'
 
-export function EmployeeSidebar() {
+export function EmployeeSidebar({ open = false, onClose }) {
   const { user, logout } = useAuth()
 
   const menuItems = [
@@ -25,7 +25,7 @@ export function EmployeeSidebar() {
       .toUpperCase() || 'U'
 
   return (
-    <aside className="employee-sidebar">
+    <aside id="employee-sidebar" className={`employee-sidebar${open ? ' is-open' : ''}`}>
       <div className="employee-sidebar__header">
         <div className="employee-sidebar__brand">
           <div className="employee-sidebar__brand-badge">P</div>
@@ -45,6 +45,7 @@ export function EmployeeSidebar() {
             key={item.key}
             to={item.path}
             end
+            onClick={onClose}
             className={({ isActive }) =>
               `employee-sidebar__item-base ${isActive ? 'employee-sidebar__item--active' : 'employee-sidebar__item'}`
             }

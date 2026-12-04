@@ -84,7 +84,6 @@ export function AppRoutes() {
         </Route>
       </Route>
 
-      {/* NUEVAS: rutas antiguas del empleado, redirigidas a las nuevas */}
       <Route path="/empleado" element={<Navigate to="/employee" replace />} />
       <Route path="/empleado/beneficios" element={<Navigate to="/employee/benefits" replace />} />
 
