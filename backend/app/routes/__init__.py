@@ -4,12 +4,14 @@ from fastapi import APIRouter
 
 from app.core.config import settings
 from app.routes import (
+    audit,
     auth,
     balance,
     benefit,
     budget,
     department,
     employee_assignment,
+    expense,
     health,
     package,
     users,
@@ -22,6 +24,8 @@ api_router.include_router(benefit.router)
 api_router.include_router(budget.router)
 api_router.include_router(department.router)
 api_router.include_router(employee_assignment.router)
+api_router.include_router(expense.router)
+api_router.include_router(audit.router)
 api_router.include_router(health.router)
 api_router.include_router(package.router)
 api_router.include_router(users.router)

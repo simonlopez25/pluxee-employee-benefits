@@ -44,7 +44,6 @@ venv/
 *.egg-info/
 .coverage
 .coverage.*
-.neon
 .coverage
 *.cover
 htmlcov/

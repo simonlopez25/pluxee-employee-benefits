@@ -11,6 +11,13 @@ const ADMIN_MENU = [
   { key: 'catalog', label: 'Catálogo', path: '/catalog', icon: 'catalog' },
   { key: 'assignments', label: 'Asignaciones', path: '/assignments', icon: 'assignments' },
   { key: 'expenses', label: 'Gestión de gastos', path: '/expenses', icon: 'expenses' },
+  {
+    key: 'expenseHistory',
+    label: 'Historial de gastos',
+    path: '/expenses/history',
+    icon: 'history',
+  },
+  { key: 'auditLogs', label: 'Logs de auditoría', path: '/audit-logs', icon: 'audit' },
 ]
 
 function getInitials(name = '') {
@@ -47,6 +54,7 @@ export function AdminSidebar({ open = false, onClose }) {
           <NavLink
             key={item.key}
             to={item.path}
+            end
             onClick={onClose}
             className={({ isActive }) =>
               `sidebarNavItemBase ${isActive ? 'sidebarNavItemActive' : 'sidebarNavItem'}`

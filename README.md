@@ -32,6 +32,8 @@ pluxee-employee-benefits/
 │       ├── services/        ← lógica de negocio
 │       └── models/          ← queries SQL / acceso a datos
 │   └── alembic/           ← migraciones de BD (Alembic)
+├── functions/         ← Neon Functions (purga de logs)
+├── neon.ts            ← declara las functions y sus triggers
 ├── package.json       ← scripts de conveniencia
 └── README.md
 ```
@@ -45,13 +47,14 @@ routes → schema (Pydantic) → service → model (SQL) → PostgreSQL
 ## Requisitos
 
 - Python 3.11+ (probado con 3.14)
-- npm (solo para el frontend)
+- npm (frontend y dependencias de la raíz)
 - Cuenta Neon (la BD compartida vive en la nube; ver [Base de datos compartida](#base-de-datos-compartida-neon))
 
 ## Puesta en marcha
 
 ```bash
-# 1. Frontend
+# 1. Dependencias (la raíz las necesita neon deploy)
+npm install
 npm install --prefix frontend
 
 # 2. Backend: entorno virtual + dependencias
@@ -116,6 +119,39 @@ Comprobación: abre `http://localhost:4000/api/health` →
   (`DATABASE_URL_UNPOOLED`) automáticamente:
   `cd backend && .venv\Scripts\python -m alembic upgrade head`.
 
+### Limpieza automática de logs (Neon Functions)
+
+Dos funciones en la rama `production` purgan el histórico caducado. Corren en
+Neon, así que no dependen de que nadie tenga la máquina encendida.
+
+| Función | Slug | Cron (UTC) | Qué borra |
+| --- | --- | --- | --- |
+| `purge-expense-history` | `purgeexpensehist` | `0 3 * * *` | `expense_history` con más de **7 años** |
+| `purge-audit-log` | `purgeauditlog` | `0 4 * * *` | `audit_logs` con más de **1 año** |
+
+El cron está en UTC: 03:00 y 04:00 UTC son 04:00 y 05:00 en invierno
+peninsular.
+
+- El código está en `functions/` y se declara en `neon.ts`, junto a los
+  triggers. Ambas cosas se despliegan de una pasada con `npx neon deploy`.
+- Son puras e idempotentes: solo borran filas ya fuera de retención, por lo
+  que repetirlas no afecta a los datos vigentes.
+- Solo aceptan la entrega del trigger. Neon añade el header
+  `x-neon-trigger-invocation-id` al disparar el cron y el proxy lo borra de
+  cualquier cliente externo, así que un `POST` manual a la URL devuelve
+  `401` y no se puede falsificar. Para lanzarlas a mano está el botón
+  *Run now* del Console.
+- Comprobación: Console → **Functions** → ambas activas y con `next_run_at`;
+  el detalle de cada ejecución está en Console → **Logs** (filtro
+  `source=function`).
+
+`npx neon deploy` necesita las dependencias de la raíz instaladas
+(`npm install`) y tu propia sesión de `neon login`.
+
+Si la función cambia de base de datos, basta con que esa BD tenga las
+procedures `purge_expense_history()` y `purge_audit_log()`: las crea la
+migración `7eb95d857755` y las corrige `26f337cb8090`.
+
 ### Base de datos de tests
 
 Los tests **nunca** tocan la BD compartida: corren contra la rama `tests` de
@@ -134,6 +170,10 @@ npm run seed:test
 
 Si `backend/.env.test` no existe o apunta a la misma BD que `backend/.env`,
 pytest se niega a arrancar.
+
+La BD de tests se reutiliza entre corridas. Si una suite se interrumpe a
+mitad (timeout, Ctrl+C), puede quedar basura de test que haga fallar después
+un test de recuentos de seed; `npm run seed:test` la deja limpia.
 
 ## Datos de prueba (seed)
 
@@ -165,7 +205,8 @@ Copia y pega en orden (los pasos 4 y 8 son los que suelen olvidarse):
 git clone https://github.com/simonlopez25/pluxee-employee-benefits.git
 cd pluxee-employee-benefits
 
-# 2. Frontend
+# 2. Dependencias (la raíz las necesita neon deploy)
+npm install
 npm install --prefix frontend
 
 # 3. Backend (Linux/macOS: .venv/bin/pip y "cp" en lugar de "copy")
@@ -202,7 +243,7 @@ git commit -m "feat(scope): describe your change"
 git push
 ```
 
-> ⚠️ **Nunca subas** `backend/.env` ni `backend/.env.test` (ya están en `.gitignore`)
+> **Nunca subas** `backend/.env` ni `backend/.env.test` (ya están en `.gitignore`)
 > ni pegues claves en el código, los commits ni los chats.
 > **¿Tocas `app/models/`?** Aplica y verifica migraciones desde `backend/`:
 > `.venv\Scripts\python -m alembic upgrade head` y después
@@ -297,7 +338,7 @@ Frontend (localhost:5173)
 ```
 
 ------------------
-## 👩‍💻 Equipo de desarrollo
+## Equipo de desarrollo
 
 <table align="center">
   <tr>

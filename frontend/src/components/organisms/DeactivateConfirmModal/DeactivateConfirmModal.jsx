@@ -48,7 +48,7 @@ function DeactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmit
       </header>
 
       <div className="deactivateModalBody">
-        <div className="deactivateModalAlert" role="alert">
+        <div className="deactivateModalAlert">
           <span className="deactivateModalAlertIcon">
             <Icon name="alert" size={18} />
           </span>

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import or_, select
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 TEST_ENV_FILE = BACKEND_ROOT / ".env.test"
@@ -46,6 +46,7 @@ if os.environ["DATABASE_URL"] == _env_value(APP_ENV_FILE, "DATABASE_URL"):
 from app.core.database import SessionLocal, engine
 from app.core.security import create_access_token, get_current_user, hash_password
 from app.main import app
+from app.models.employee_assignment import EmployeeAssignment
 from app.models.user import User
 
 TEST_PASSWORD = "Prueba123!"
@@ -96,17 +97,28 @@ SEED_USER_EMAILS = frozenset({
     "pedro.sanchez@pluxee.test",
 })
 
+TEST_EMAIL_PREFIXES = ("test-", "alta.", "edited.")
+
 
 @pytest.fixture(autouse=True)
-def _cleanup_test_users():
+def _cleanup_test_employee_assignments():
+    """Borra employee_assignments de usuarios de test para evitar violación de FK.
+
+    No toca usuarios ni la semilla. Se ejecuta tras cada test.
+    """
     yield
     with SessionLocal() as db:
-        users = db.execute(
-            select(User).where(User.email.not_in(SEED_USER_EMAILS))
+        test_prefixes = [User.email.startswith(prefix) for prefix in TEST_EMAIL_PREFIXES]
+        user_ids = db.execute(
+            select(User.id).where(User.email.not_in(SEED_USER_EMAILS), or_(*test_prefixes))
         ).scalars().all()
-        for user in users:
-            db.delete(user)
-        db.commit()
+        if user_ids:
+            db.execute(
+                EmployeeAssignment.__table__.delete().where(
+                    EmployeeAssignment.user_id.in_(user_ids)
+                )
+            )
+            db.commit()
 
 
 @pytest.fixture()

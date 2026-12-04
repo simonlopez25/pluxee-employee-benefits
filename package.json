@@ -2,6 +2,13 @@
   "name": "pluxee-employee-benefits",
   "private": true,
   "version": "0.0.0",
+  "devDependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/functions": "^0.11.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1"
+  },
   "scripts": {
     "dev": "npm run dev --prefix frontend",
     "dev:api": "cd backend && .venv\\Scripts\\python -m app.server",

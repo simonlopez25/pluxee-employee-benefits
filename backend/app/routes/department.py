@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.department import Department
+from app.models.user import User
 from app.schemas.department import (
     DepartmentCreate,
     DepartmentListResponse,
@@ -55,10 +56,10 @@ def get_department(
 )
 def create_department(
     data: DepartmentCreate,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-    _=Depends(require_admin),
 ) -> Department:
-    return department_service.create_department(db, data)
+    return department_service.create_department(db, data, admin.id)
 
 
 @router.put(
@@ -69,7 +70,7 @@ def create_department(
 def update_department(
     department_id: int,
     data: DepartmentUpdate,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-    _=Depends(require_admin),
 ) -> Department:
-    return department_service.update_department(db, department_id, data)
+    return department_service.update_department(db, department_id, data, admin.id)
