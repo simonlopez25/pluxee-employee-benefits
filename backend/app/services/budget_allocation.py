@@ -200,7 +200,6 @@ def upsert_benefit_references(
             f"(créalo primero antes de añadir referencias de beneficios)"
         )
 
-    # Capture current references for audit
     before_refs = []
     if actor_id is not None:
         current_refs = db.execute(
