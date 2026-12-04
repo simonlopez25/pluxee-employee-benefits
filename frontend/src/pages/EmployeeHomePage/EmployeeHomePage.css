@@ -9,22 +9,22 @@
 
 .employee-home__header h1 {
   margin: 0;
-  color: #221c46;
-  font-size: 1.75rem;
+  color: var(--colorIndigo);
+  font-size: var(--fs-4xl);
 }
 
 .employee-home__subtitle {
   margin: 4px 0 0;
-  color: #6b6b80;
+  color: var(--colorTextSecondary);
 }
 
 .employee-home__state {
   padding: 24px;
-  color: #6b6b80;
+  color: var(--colorTextSecondary);
 }
 
 .employee-home__state--error {
-  color: #b42318;
+  color: var(--colorDangerText);
 }
 
 .employee-home__content {
@@ -34,7 +34,7 @@
   align-items: start;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .employee-home__content {
     grid-template-columns: 1fr;
   }
@@ -58,13 +58,13 @@
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  background: #ffffff;
-  border: 1px solid #eef0f4;
-  border-radius: 16px;
-  color: #221c46;
+  background: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
+  border-radius: var(--radiusLg);
+  color: var(--colorIndigo);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
@@ -73,7 +73,7 @@
 
 .employee-home__action-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(34, 28, 70, 0.08);
+  box-shadow: 0 6px 16px var(--colorIndigo8);
 }
 
 .employee-home__action-card-icon {
@@ -83,8 +83,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #f4f5f8;
-  color: #221c46;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorIndigo);
   flex-shrink: 0;
 }
 

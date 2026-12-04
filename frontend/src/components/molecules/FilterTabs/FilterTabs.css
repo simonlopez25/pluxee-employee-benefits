@@ -1,9 +1,9 @@
 .filterTabsContainer {
   display: inline-flex;
   align-items: center;
-  background-color: #f1f3f7;
+  background-color: var(--colorSurfaceSoft);
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radiusMd);
   gap: 2px;
 }
 
@@ -12,25 +12,25 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
   border-radius: 9px;
   border: none;
   cursor: pointer;
   background-color: transparent;
-  color: #6b7280;
+  color: var(--colorTextSecondary);
   transition: all 0.15s ease-in-out;
 }
 
 .filterTabButton:hover {
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .filterTabButtonActive {
-  background-color: #ffffff;
-  color: #1e1b3a;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: var(--colorWhite);
+  color: var(--colorIndigoDeep);
+  font-weight: var(--fw-semibold);
+  box-shadow: 0 1px 3px var(--colorBlack8);
 }
 
 .filterTabLabel {
@@ -41,17 +41,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
   border-radius: 9999px;
-  background-color: #e5e7eb;
-  color: #4b5563;
+  background-color: var(--colorBorder);
+  color: var(--colorTextBody);
 }
 
 .filterTabCountActive {
-  background-color: #221c46;
-  color: #ffffff;
+  background-color: var(--colorIndigo);
+  color: var(--colorWhite);
 }

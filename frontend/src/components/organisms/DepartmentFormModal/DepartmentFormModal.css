@@ -1,7 +1,7 @@
 .departmentModalBackdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(34, 28, 70, 0.45);
+  background-color: var(--colorIndigo45);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -12,11 +12,11 @@
 }
 
 .departmentModalContainer {
-  background-color: #ffffff;
+  background-color: var(--colorWhite);
   border-radius: 20px;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 20px 40px rgba(34, 28, 70, 0.18);
+  box-shadow: 0 20px 40px var(--colorIndigo18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 24px 24px 16px;
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
 }
 
 .departmentModalHeaderInfo {
@@ -38,16 +38,16 @@
 
 .departmentModalTitle {
   margin: 0 0 4px 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: #221c46;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
   letter-spacing: -0.01em;
 }
 
 .departmentModalSubtitle {
   margin: 0;
-  font-size: 13px;
-  color: #6b7280;
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
   line-height: 1.4;
 }
 
@@ -59,15 +59,15 @@
   height: 32px;
   border-radius: 8px;
   border: none;
-  background-color: #f4f5f8;
-  color: #6b7280;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .departmentModalCloseButton:hover {
-  background-color: #e5e7eb;
-  color: #1e1b3a;
+  background-color: var(--colorBorder);
+  color: var(--colorIndigoDeep);
 }
 
 .departmentModalForm {
@@ -90,10 +90,10 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
-  font-size: 13px;
+  background-color: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
+  font-size: var(--fs-md);
 }
 
 .departmentModalAlertIcon {
@@ -113,23 +113,23 @@
 }
 
 .departmentModalLabel {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1e1b3a;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--colorIndigoDeep);
 }
 
 .departmentModalRequiredMark {
-  color: #dc2626;
+  color: var(--colorDanger);
 }
 
 .departmentModalInput {
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 14px;
-  color: #1e1b3a;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  font-size: var(--fs-base);
+  color: var(--colorIndigoDeep);
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderStrong);
   border-radius: 10px;
   padding: 10px 14px;
   transition:
@@ -139,23 +139,23 @@
 }
 
 .departmentModalInput:focus {
-  border-color: #221c46;
-  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+  border-color: var(--colorIndigo);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
 .departmentModalInputError {
-  border-color: #dc2626;
+  border-color: var(--colorDanger);
 }
 
 .departmentModalInputError:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  border-color: var(--colorDanger);
+  box-shadow: 0 0 0 3px var(--colorDanger10);
 }
 
 .departmentModalErrorMessage {
-  font-size: 12px;
-  color: #dc2626;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  color: var(--colorDanger);
+  font-weight: var(--fw-medium);
 }
 
 .departmentModalFooter {
@@ -164,8 +164,8 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background-color: #fcfdfe;
-  border-top: 1px solid #f1f3f7;
+  background-color: var(--colorSurfaceBare);
+  border-top: 1px solid var(--colorSurfaceSoft);
 }
 
 @keyframes departmentModalBackdropFadeIn {

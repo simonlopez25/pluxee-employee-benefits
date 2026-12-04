@@ -10,7 +10,7 @@
 .assignmentRowName {
   flex: 1;
   min-width: 160px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   color: var(--colorTextPrimary);
 }
 

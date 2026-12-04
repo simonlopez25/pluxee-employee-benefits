@@ -7,8 +7,8 @@
 
 .assignmentsPageTitle {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
   color: var(--colorTextPrimary);
 }
 
@@ -25,6 +25,6 @@
 }
 
 .assignmentsPageLabel {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   color: var(--colorTextPrimary);
 }
