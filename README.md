@@ -140,7 +140,7 @@ peninsular (CET).
   Para invocarla a mano hay que usar el botón *Run now* del Console; si ese
   botón llegara a fallar, basta con mirar los logs de la siguiente ejecución
   programada.
-- Comprobación: Console → **Functions** → ambas en 🟢 y con `next_run_at`;
+- Comprobación: Console → **Functions** → ambas en OK y con `next_run_at`;
   el detalle de cada ejecución está en Console → **Logs** (filtro
   `source=function`).
 
@@ -329,7 +329,7 @@ Frontend (localhost:5173)
 ```
 
 ------------------
-## 👩‍💻 Equipo de desarrollo
+## Equipo de desarrollo
 
 <table align="center">
   <tr>
