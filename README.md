@@ -116,6 +116,38 @@ Comprobación: abre `http://localhost:4000/api/health` →
   (`DATABASE_URL_UNPOOLED`) automáticamente:
   `cd backend && .venv\Scripts\python -m alembic upgrade head`.
 
+### Limpieza automática de logs (Neon Functions)
+
+Dos funciones en la rama `production` purgan el histórico caducado sin que
+nadie tenga que lanzar nada: corren en Neon, no en la máquina de nadie.
+
+| Función | Slug | Cron (UTC) | Qué borra |
+| --- | --- | --- | --- |
+| `purge-expense-history` | `purgeexpensehist` | `0 3 * * *` | `expense_history` con más de **7 años** |
+| `purge-audit-log` | `purgeauditlog` | `0 4 * * *` | `audit_logs` con más de **1 año** |
+
+**El cron está en UTC**: 03:00 y 04:00 UTC son 04:00 y 05:00 en invierno
+peninsular (CET).
+
+- El código está en `functions/` y se declara en `neon.ts` junto a los
+  triggers. Redesplegar todo: `npx neon deploy`.
+- Son **puras e idempotentes**: solo borran filas ya fuera de retención, así
+  que ejecutarlas dos veces no pinta nada extra.
+- Solo aceptan la entrega del trigger. Neon añade el header
+  `x-neon-trigger-invocation-id` al disparar el cron y el proxy lo **borra de
+  cualquier cliente externo**: un `POST` a mano a la URL devuelve `401` y no
+  se puede falsificar (verificado: ni sin header ni con uno inventado pasa).
+  Para invocarla a mano hay que usar el botón *Run now* del Console; si ese
+  botón llegara a fallar, basta con mirar los logs de la siguiente ejecución
+  programada.
+- Comprobación: Console → **Functions** → ambas en 🟢 y con `next_run_at`;
+  el detalle de cada ejecución está en Console → **Logs** (filtro
+  `source=function`).
+
+Si la función cambia de base de datos, solo hace falta que esa BD tenga las
+procedures `purge_expense_history()` y `purge_audit_log()` — las crea la
+migración `7eb95d857755` y las corrige `26f337cb8090`.
+
 ### Base de datos de tests
 
 Los tests **nunca** tocan la BD compartida: corren contra la rama `tests` de
