@@ -334,13 +334,13 @@ Frontend (localhost:5173)
       <a href="https://github.com/oscarperezGR">GitHub</a>
     </td>
     <td align="center" width="20%">
-      <a href="https://github.com/Marisa-Ruiz">
-        <img src="https://github.com/Marisa-Ruiz.png" width="90" height="90" alt="Marisa Ruiz Torres" />
+      <a href="https://github.com/mry-rt">
+        <img src="https://github.com/mry-rt.png" width="90" height="90" alt="Marisa Ruiz Torres" />
       </a>
       <br />
       <sub><b>Marisa Ruiz Torres</b></sub>
       <br />
-      <a href="https://github.com/Marisa-Ruiz">GitHub</a>
+      <a href="https://github.com/mry-rt">GitHub</a>
     </td>
     <td align="center" width="20%">
       <a href="https://github.com/margaritabellidoroig">
