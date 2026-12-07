@@ -78,6 +78,7 @@ export function AppRoutes() {
               path="/employee/expenses"
               element={
                 <PlaceholderPage
+                  layout={null}
                   title="Historial de gastos"
                   description="Consulta el estado de tus gastos registrados."
                 />
