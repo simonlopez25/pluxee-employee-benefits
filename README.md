@@ -353,3 +353,7 @@ Frontend (localhost:5173)
     </td>
   </tr>
 </table>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:221144,50:1CE86B,100:221144&height=130§ion=footer&animation=twinkling" width="100%" alt="Footer Pluxee" />
+</div>
