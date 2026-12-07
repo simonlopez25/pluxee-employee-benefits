@@ -8,6 +8,7 @@ from app.routes import (
     balance,
     benefit,
     budget,
+    dashboard,
     department,
     employee_assignment,
     health,
@@ -20,6 +21,7 @@ api_router.include_router(auth.router)
 api_router.include_router(balance.router)
 api_router.include_router(benefit.router)
 api_router.include_router(budget.router)
+api_router.include_router(dashboard.router)
 api_router.include_router(department.router)
 api_router.include_router(employee_assignment.router)
 api_router.include_router(health.router)
