@@ -34,13 +34,13 @@
 .expense-form__header h1 {
   margin: 0;
   color: var(--colorTextPrimary);
-  font-size: 1.75rem;
+  font-size: var(--fs-4xl);
 }
 
 .expense-form__subtitle {
   margin: 0;
   color: var(--colorTextSecondary);
-  font-size: 15px;
+  font-size: var(--fs-lg);
 }
 
 .expense-form__card {
@@ -51,7 +51,7 @@
   background: var(--colorCardBg);
   border: 1px solid var(--colorBorder);
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px var(--colorBlack4);
 }
 
 .expense-form__alert {
@@ -60,7 +60,7 @@
   border: 1px solid var(--colorBorder);
   border-radius: 8px;
   background: var(--colorBg);
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 
 .expense-form__alert--error {
@@ -88,8 +88,8 @@
 
 .expense-form__label {
   color: var(--colorTextPrimary);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
 }
 
 .expense-form__input {
@@ -100,7 +100,7 @@
   border-radius: 8px;
   background: var(--colorCardBg);
   color: var(--colorTextPrimary);
-  font-size: 15px;
+  font-size: var(--fs-lg);
 }
 
 .expense-form__input::placeholder {
@@ -110,7 +110,7 @@
 .expense-form__input:focus {
   outline: none;
   border-color: var(--colorIndigo);
-  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
 .expense-form__input:disabled {
@@ -126,12 +126,12 @@
 .expense-form__hint {
   margin: 0;
   color: var(--colorTextMuted);
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .expense-form__error {
   color: var(--colorDanger);
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .expense-form__dropzone {
@@ -163,7 +163,7 @@
   border-radius: 10px;
   background: var(--colorBg);
   color: var(--colorTextSecondary);
-  font-size: 14px;
+  font-size: var(--fs-base);
   text-align: center;
 }
 
@@ -193,7 +193,7 @@
   border: 1px solid var(--colorBorder);
   border-radius: 8px;
   background: var(--colorCardBg);
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 
 .expense-form__fileName {
@@ -207,7 +207,7 @@
 
 .expense-form__fileSize {
   color: var(--colorTextMuted);
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 .expense-form__fileRemove {
@@ -238,7 +238,7 @@
   width: 100%;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .expense-form__row {
     grid-template-columns: 1fr;
   }
