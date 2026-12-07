@@ -354,6 +354,16 @@ Frontend (localhost:5173)
   </tr>
 </table>
 
+---
+
+<div align="center">
+  <sub>
+    🎓 <strong>Proyecto Pedagógico:</strong> Aplicación desarrollada únicamente con fines educativos y de formación técnica.<br />
+    Todas las marcas comerciales y referencias visuales pertenecen a sus respectivos propietarios y se utilizan sin ánimo de lucro.<br /><br />
+    © 2026 • Equipo de Desarrollo Full Stack
+  </sub>
+</div>
+
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:221144,50:1CE86B,100:221144&height=130§ion=footer&animation=twinkling" width="100%" alt="Footer Pluxee" />
 </div>
