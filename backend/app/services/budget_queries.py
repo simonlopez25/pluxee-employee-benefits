@@ -31,7 +31,7 @@ def first_day(period: date) -> date:
     return period.replace(day=1)
 
 
-def _month_range(period: date) -> tuple[date, date]:
+def month_range(period: date) -> tuple[date, date]:
     start = period.replace(day=1)
     if start.month == 12:
         end = date(start.year + 1, 1, 1)
@@ -41,7 +41,7 @@ def _month_range(period: date) -> tuple[date, date]:
 
 
 def _consumed_amount(db: Session, department_id: int, period: date) -> Decimal:
-    start, end = _month_range(period)
+    start, end = month_range(period)
     return (
         db.scalar(
             select(func.coalesce(func.sum(ExpenseAllocation.amount), 0))
@@ -65,7 +65,7 @@ def consumed_by_department(
 ) -> dict[int, Decimal]:
     if not department_ids:
         return {}
-    start, end = _month_range(period)
+    start, end = month_range(period)
     rows = db.execute(
         select(User.department_id, func.coalesce(func.sum(ExpenseAllocation.amount), 0))
         .join(EmployeeAssignment, EmployeeAssignment.id == ExpenseAllocation.employee_assignment_id)
