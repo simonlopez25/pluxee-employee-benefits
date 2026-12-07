@@ -21,5 +21,9 @@ export function PlaceholderPage({ title, description, layout }) {
     </div>
   )
 
-  return Layout ? <Layout>{content}</Layout> : <div className="placeholderPageStandalone">{content}</div>
+  return Layout ? (
+    <Layout>{content}</Layout>
+  ) : (
+    <div className="placeholderPageStandalone">{content}</div>
+  )
 }
