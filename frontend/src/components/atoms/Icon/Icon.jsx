@@ -255,7 +255,7 @@ export function Icon({ name, size = 20, className = '' }) {
           <path d="M17 8l-5-5-5 5" />
           <path d="M12 3v12" />
         </svg>
-      )  
+      )
     default:
       return (
         <svg {...iconProps}>
