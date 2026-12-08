@@ -1,0 +1,119 @@
+.dashboardPending {
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
+  border-radius: var(--radiusLg);
+  padding: 20px;
+  box-shadow: 0 1px 3px var(--colorBlack4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboardPendingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dashboardPendingTitle {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.dashboardPendingLink {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--colorIndigo);
+  text-decoration: none;
+}
+
+.dashboardPendingLink:hover {
+  text-decoration: underline;
+}
+
+.dashboardPendingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboardPendingItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--colorBorderSubtle);
+}
+
+.dashboardPendingItem:last-child {
+  border-bottom: none;
+}
+
+.dashboardPendingIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radiusMd);
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorIndigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboardPendingInfo {
+  min-width: 0;
+}
+
+.dashboardPendingName {
+  margin: 0;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--colorTextPrimary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboardPendingMeta {
+  margin: 2px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--colorTextMuted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboardPendingRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .dashboardPendingRight {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.dashboardPendingAmount {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+  white-space: nowrap;
+}
+
+.dashboardPendingEmpty {
+  margin: 0;
+  padding: 32px 0;
+  text-align: center;
+  font-size: var(--fs-base);
+  color: var(--colorTextMuted);
+}
