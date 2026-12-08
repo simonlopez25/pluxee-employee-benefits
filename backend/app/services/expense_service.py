@@ -92,7 +92,12 @@ async def create_expense(
     if amount > total:
         raise ValidationError(NO_BALANCE)
 
-    shares = allocation.split_expense(packages, amount)
+    try:
+        shares = allocation.split_expense(packages, amount)
+    except ValueError as exc:
+        # split_expense raises when the packages cannot cover the amount;
+        # surface it as a 4xx validation error instead of an unhandled 500.
+        raise ValidationError(str(exc)) from exc
 
     stored = await expense_storage.store(files, date.today())
     try:
