@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import os
+import uuid
+from datetime import date
+from decimal import Decimal
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query, status
+from fastapi import APIRouter, Depends, File, Form, Path, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
+from app.models.attachment import Attachment
 from app.models.user import User
 from app.routes._responses import error_not_found, error_validation
 from app.schemas.expense import (
@@ -33,15 +39,56 @@ ExpenseIdPath = Annotated[int, Path(description="Id del gasto", ge=1)]
     "/expenses",
     response_model=ExpenseResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Crea un gasto (empleado)",
+    summary="Crea un gasto (empleado) con adjuntos opcionales",
     responses={422: _ERROR_VALIDATION},
 )
-def create_expense(
-    payload: ExpenseCreate,
+async def create_expense(
+    benefit_id: Annotated[int, Form(description="Id del beneficio")],
+    amount: Annotated[str, Form(description="Importe del gasto")],
+    expense_date: Annotated[str, Form(description="Fecha del gasto (YYYY-MM-DD)")],
+    description: Annotated[
+        str,
+        Form(description="Descripcion del gasto", min_length=1, max_length=200),
+    ],
+    files: Annotated[list[UploadFile] | None, File(description="Archivos adjuntos")] = None,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> ExpenseResponse:
-    return expense_service.create_expense(db, payload, user.id)
+    payload = ExpenseCreate(
+        benefit_id=benefit_id,
+        amount=Decimal(amount),
+        expense_date=date.fromisoformat(expense_date),
+        description=description,
+    )
+
+    expense = expense_service.create_expense(db, payload, user.id)
+
+    if files:
+        upload_dir = settings.upload_dir
+        os.makedirs(upload_dir, exist_ok=True)
+
+        for file in files:
+            if file.filename:
+                ext = os.path.splitext(file.filename)[1]
+                storage_name = f"{uuid.uuid4()}{ext}"
+                storage_path = os.path.join(upload_dir, storage_name)
+
+                content = await file.read()
+                with open(storage_path, "wb") as f:
+                    f.write(content)
+
+                attachment = Attachment(
+                    expense_id=expense.id,
+                    storage_path=storage_path,
+                    original_name=file.filename,
+                    mime_type=file.content_type or "application/octet-stream",
+                )
+                db.add(attachment)
+
+        db.commit()
+        db.refresh(expense)
+
+    return expense_service.get_expense(db, expense.id, user)
 
 
 @router.get(

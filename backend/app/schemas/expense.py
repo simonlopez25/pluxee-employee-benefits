@@ -4,7 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
 class ExpenseBase(BaseModel):
@@ -33,6 +33,17 @@ class ExpenseReject(BaseModel):
     reason: Annotated[str, StringConstraints(min_length=1, max_length=500)]
 
 
+class AttachmentResponse(BaseModel):
+    id: int
+    expense_id: int
+    storage_path: str
+    original_name: str
+    mime_type: str
+    uploaded_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class ExpenseResponse(BaseModel):
     id: int
     user_id: int
@@ -45,9 +56,9 @@ class ExpenseResponse(BaseModel):
     reviewed_by_id: int | None = None
     reviewed_at: datetime | None = None
     created_at: datetime
+    attachments: list[AttachmentResponse] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ExpenseDetailResponse(ExpenseResponse):
@@ -60,14 +71,13 @@ class ExpenseHistoryResponse(BaseModel):
     id: int
     expense_id: int
     actor_id: int
-    previous_status: str
+    previous_status: str | None
     new_status: str
     reason: str | None = None
     created_at: datetime
     actor_full_name: str
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ExpenseListResponse(BaseModel):
