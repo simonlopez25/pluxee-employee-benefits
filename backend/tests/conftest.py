@@ -101,11 +101,7 @@ TEST_EMAIL_PREFIXES = ("test-", "alta.", "edited.")
 
 
 @pytest.fixture(autouse=True)
-def _cleanup_test_employee_assignments():
-    """Borra employee_assignments de usuarios de test para evitar violación de FK.
-
-    No toca usuarios ni la semilla. Se ejecuta tras cada test.
-    """
+def _cleanup_test_users_and_assignments():
     yield
     with SessionLocal() as db:
         test_prefixes = [User.email.startswith(prefix) for prefix in TEST_EMAIL_PREFIXES]
@@ -116,6 +112,11 @@ def _cleanup_test_employee_assignments():
             db.execute(
                 EmployeeAssignment.__table__.delete().where(
                     EmployeeAssignment.user_id.in_(user_ids)
+                )
+            )
+            db.execute(
+                User.__table__.delete().where(
+                    User.id.in_(user_ids)
                 )
             )
             db.commit()
