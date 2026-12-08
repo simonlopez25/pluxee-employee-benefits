@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     jwt_expires_minutes: int
     login_rate_limit: int = 5
     login_rate_window: int = 60
-    
+
     database_url: str = ""
     database_url_unpooled: str = ""
 
