@@ -1,0 +1,32 @@
+.dashboardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboardHeaderText {
+  min-width: 0;
+}
+
+.dashboardHeaderTitle {
+  margin: 0;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
+  letter-spacing: -0.02em;
+}
+
+.dashboardHeaderSubtitle {
+  margin: 4px 0 0;
+  font-size: var(--fs-base);
+  color: var(--colorTextSecondary);
+}
+
+.dashboardHeaderActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
