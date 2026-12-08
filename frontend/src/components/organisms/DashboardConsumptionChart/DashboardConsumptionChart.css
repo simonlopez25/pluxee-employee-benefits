@@ -1,0 +1,77 @@
+.dashboardChart {
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderSubtle);
+  border-radius: var(--radiusLg);
+  padding: 20px;
+  box-shadow: 0 1px 3px var(--colorBlack4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboardChartHeader {
+  margin-bottom: 16px;
+}
+
+.dashboardChartTitle {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.dashboardChartBars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  height: 240px;
+}
+
+.dashboardChartBarItem {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+}
+
+.dashboardChartBarValue {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextSecondary);
+  white-space: nowrap;
+}
+
+.dashboardChartBarSvg {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.dashboardChartBarRect {
+  fill: var(--colorIndigo);
+}
+
+.dashboardChartBarLabel {
+  font-size: var(--fs-xs);
+  color: var(--colorTextMuted);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.dashboardChartEmpty {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  font-size: var(--fs-base);
+  color: var(--colorTextMuted);
+}
