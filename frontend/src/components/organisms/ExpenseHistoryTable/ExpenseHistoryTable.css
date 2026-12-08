@@ -4,7 +4,7 @@
 
 .expenseHistoryReason {
   font-style: italic;
-  color: var(--color-text-secondary, #555);
+  color: var(--colorTextSecondary);
   max-width: 300px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -14,5 +14,5 @@
 }
 
 .expenseHistoryNone {
-  color: var(--color-text-muted, #999);
+  color: var(--colorTextMuted);
 }
