@@ -311,7 +311,7 @@ navegación y se irá completando con la consulta del histórico.
    la fecha, el comercio y los justificantes.
 
 2. **Validación en cliente**: importe mayor que 0, fecha limitada al mes en curso,
-   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 5 MB.
+   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 1,5 MB.
    Los ficheros se revisan por tipo y tamaño y se pueden descartar antes de enviar.
 
 3. **Envío**: `expenseService.createExpense` monta un `FormData` y lo envía con

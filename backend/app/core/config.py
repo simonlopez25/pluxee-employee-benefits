@@ -39,8 +39,11 @@ class Settings(BaseSettings):
     db_password: SecretStr = SecretStr("")
     db_name: str = ""
 
-    uploads_dir: Path = BACKEND_ROOT / "uploads"
-    upload_max_bytes: int = 5 * 1024 * 1024
+    # Vercel limita cada petición a 4.5 MB: 3 x 1.5 MB ya deja margen para
+    # el multipart, y el total se comprueba aparte para fallar con un 400
+    # amable en lugar de un 413 opaco.
+    upload_max_bytes: int = 1_572_864  # 1,5 MB por justificante
+    upload_max_total_bytes: int = 4 * 1024 * 1024  # 4 MB por gasto
     upload_max_files: int = 3
 
     api_prefix: str = "/api"
