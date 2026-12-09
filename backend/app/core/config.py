@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     jwt_algorithm: JwtAlgorithm
     jwt_expires_minutes: int
+    login_rate_limit: int = 5
+    login_rate_window: int = 60
 
     database_url: str = ""
     database_url_unpooled: str = ""
@@ -36,6 +38,10 @@ class Settings(BaseSettings):
     db_user: str = ""
     db_password: SecretStr = SecretStr("")
     db_name: str = ""
+
+    uploads_dir: Path = BACKEND_ROOT / "uploads"
+    upload_max_bytes: int = 5 * 1024 * 1024
+    upload_max_files: int = 3
 
     api_prefix: str = "/api"
     app_version: str = "0.1.0"
@@ -56,6 +62,10 @@ class Settings(BaseSettings):
     def validate_settings(self) -> Settings:
         if len(self.jwt_secret.get_secret_value()) < 32:
             raise ValueError("JWT_SECRET must be at least 32 characters long")
+        if self.login_rate_limit < 1:
+            raise ValueError("LOGIN_RATE_LIMIT must be a positive number")
+        if self.login_rate_window < 1:
+            raise ValueError("LOGIN_RATE_WINDOW must be a positive number")
         if self.jwt_expires_minutes < 1:
             raise ValueError("JWT_EXPIRES_MINUTES must be a positive number")
         if self.bcrypt_rounds < 4:

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, clearToken, getToken, postJson, request, setToken } from './http'
+import { ApiError, clearToken, getToken, postForm, postJson, request, setToken } from './http'
 
 function jsonResponse(status, body) {
   return {
@@ -163,5 +163,25 @@ describe('request', () => {
     expect(err.code).toBe('unknown_error')
     expect(err.message).toBe('Error inesperado')
     expect(err.status).toBe(500)
+  })
+})
+
+describe('postForm', () => {
+  it('envía FormData sin forzar Content-Type y conserva Authorization', async () => {
+    setToken('abc123')
+    fetchMock.mockResolvedValue(jsonResponse(201, { id: 7 }))
+
+    const form = new FormData()
+    form.append('description', 'Prueba')
+
+    const data = await postForm('/expenses', form)
+
+    expect(data).toEqual({ id: 7 })
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/expenses')
+    expect(opts.method).toBe('POST')
+    expect(opts.body).toBe(form)
+    expect(opts.headers.get('Content-Type')).toBeNull()
+    expect(opts.headers.get('Authorization')).toBe('Bearer abc123')
   })
 })

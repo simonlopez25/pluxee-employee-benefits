@@ -231,6 +231,14 @@ cd backend
 
 Migraciones de base de datos con **Alembic**: ver [backend/README.md](backend/README.md).
 
+## Convenciones de idioma
+
+**Los comentarios y los docstrings se escriben en español.** Son la parte del
+código que se lee para entenderlo, y todo el equipo escribe en español.
+
+El resto va en inglés: nombres de funciones, variables, rutas y mensajes de
+commit (estos últimos los exige el guardián, ver paso 9 de la checklist).
+
 ## Metodología UI y Frontend
 
 El frontend sigue **Atomic Design** organizado en carpetas modulares por componente (cada componente agrupa su `.jsx` y su `.css`; las importaciones apuntan al archivo, sin barriles `index.js`).

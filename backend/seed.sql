@@ -105,7 +105,7 @@ INSERT INTO packages (id, name, description, default_amount, department_id) VALU
     (3, 'Transporte',          NULL,                                          50.00, 2),
     (4, 'Formación',           NULL,                                         150.00, 2),
     (5, 'Guardería',           NULL,                                         300.00, 3),
-    -- Un paquete va dirigido a UN grupo de empleados: si Marketing necesita
+    -- Un paquete va dirigido a UN departamento de empleados: si Marketing necesita
     -- lo mismo que Ventas, se crea otro paquete (el nombre es único).
     (6, 'Comida y transporte flexible',
          'Saldo compartido entre comida y transporte',                       100.00, 3);
@@ -134,7 +134,7 @@ INSERT INTO department_budgets (id, global_budget_id, department_id, amount) VAL
 
 -- ---------------------------------------------------------------------
 -- 6. Paquetes de cada empleado activo (Pedro está de baja: no recibe)
---    Un paquete ⇒ un grupo; cada empleado puede tener varios paquetes.
+--    Un paquete ⇒ un departamento; cada empleado puede tener varios paquetes.
 -- ---------------------------------------------------------------------
 INSERT INTO employee_assignments (id, package_id, user_id, assigned_amount) VALUES
     -- Ventas: el ejemplo de Pablo (paquete de 100 € de comida y transporte + paquete de 60 € de comida)

@@ -14,6 +14,18 @@ export function EmployeeSidebar({ open = false, onClose }) {
       path: '/employee/benefits',
       icon: 'catalog',
     },
+    {
+      key: 'registrar-gasto',
+      label: 'Registrar gasto',
+      path: '/employee/expenses/new',
+      icon: 'expenses',
+    },
+    {
+      key: 'historial-gastos',
+      label: 'Historial de gastos',
+      path: '/employee/expenses',
+      icon: 'history',
+    },
   ]
 
   const initials =
