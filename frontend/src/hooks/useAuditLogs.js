@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getAuditLogs } from '../services/auditService'
 
 export function useAuditLogs(initialFilters = {}) {
@@ -10,52 +10,57 @@ export function useAuditLogs(initialFilters = {}) {
   const [errorMessage, setErrorMessage] = useState(null)
   const [filters, setFilters] = useState(initialFilters)
   const [refreshTrigger, setRefreshTrigger] = useState(0)
-  const isMounted = useRef(true)
-
-  const loadLogs = useCallback(async () => {
-    if (!isMounted.current) return
-    setIsLoading(true)
-    setErrorMessage(null)
-    try {
-      const currentFilters = {
-        ...filters,
-        page,
-        size,
-      }
-      const data = await getAuditLogs(currentFilters)
-      if (isMounted.current) {
-        setItems(data.items)
-        setTotal(data.total)
-      }
-    } catch (error) {
-      if (isMounted.current) {
-        setErrorMessage(error.message || 'Error al cargar los logs de auditoría')
-      }
-    } finally {
-      if (isMounted.current) {
-        setIsLoading(false)
-      }
-    }
-  }, [filters, page, size])
 
   useEffect(() => {
-    isMounted.current = true
-    loadLogs()
-    return () => {
-      isMounted.current = false
+    let isCancelled = false
+
+    const loadLogs = async () => {
+      try {
+        const currentFilters = {
+          ...filters,
+          page,
+          size,
+        }
+        const data = await getAuditLogs(currentFilters)
+        if (!isCancelled) {
+          setItems(data.items)
+          setTotal(data.total)
+          setErrorMessage(null)
+        }
+      } catch (error) {
+        if (!isCancelled) {
+          setErrorMessage(error.message || 'Error al cargar los logs de auditoría')
+        }
+      } finally {
+        if (!isCancelled) {
+          setIsLoading(false)
+        }
+      }
     }
-  }, [loadLogs, refreshTrigger])
+
+    loadLogs()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [filters, page, size, refreshTrigger])
 
   const refetch = useCallback(() => {
+    setIsLoading(true)
+    setErrorMessage(null)
     setRefreshTrigger((prev) => prev + 1)
   }, [])
 
   const handleFilterChange = useCallback((newFilters) => {
-    setFilters((prev) => ({ ...prev, ...newFilters }))
+    setIsLoading(true)
+    setErrorMessage(null)
+    setFilters(newFilters)
     setPage(1)
   }, [])
 
   const handlePageChange = useCallback((newPage) => {
+    setIsLoading(true)
+    setErrorMessage(null)
     setPage(newPage)
   }, [])
 
