@@ -158,6 +158,84 @@ def _scenario(suffix: str, assigned: str) -> tuple[User, Benefit]:
         return user, benefit
 
 
+def _scenario_pablo(suffix: str) -> tuple[User, Benefit, int, int]:
+    with SessionLocal() as db:
+        gb = _ensure_period(db)
+        dep = Department(name=f"{TEST_NAME_PREFIX} {suffix}")
+        db.add(dep)
+        db.flush()
+        db.add(
+            DepartmentBudget(
+                global_budget_id=gb.id,
+                department_id=dep.id,
+                amount=Decimal("160.00"),
+            )
+        )
+        user = User(
+            full_name=f"{TEST_NAME_PREFIX} {suffix}",
+            email=f"test-expenses-hu14-{suffix.lower()}@pluxee.test",
+            password_hash=hash_password("Prueba123!"),
+            role="EMPLOYEE",
+            department_id=dep.id,
+            must_change_password=False,
+            is_active=True,
+        )
+        db.add(user)
+        comida = Benefit(
+            name=f"{TEST_NAME_PREFIX} {suffix} Comida",
+            description=suffix,
+            is_basic=True,
+            is_active=True,
+        )
+        transporte = Benefit(
+            name=f"{TEST_NAME_PREFIX} {suffix} Transporte",
+            description=suffix,
+            is_basic=True,
+            is_active=True,
+        )
+        db.add_all([comida, transporte])
+        db.flush()
+        multi = Package(
+            name=f"{TEST_NAME_PREFIX} {suffix} Multi",
+            default_amount=Decimal("100.00"),
+            department_id=dep.id,
+            is_active=True,
+        )
+        mono = Package(
+            name=f"{TEST_NAME_PREFIX} {suffix} Mono",
+            default_amount=Decimal("60.00"),
+            department_id=dep.id,
+            is_active=True,
+        )
+        db.add_all([multi, mono])
+        db.flush()
+        db.add_all(
+            [
+                PackageBenefit(package_id=multi.id, benefit_id=comida.id),
+                PackageBenefit(package_id=multi.id, benefit_id=transporte.id),
+                PackageBenefit(package_id=mono.id, benefit_id=comida.id),
+            ]
+        )
+        db.add_all(
+            [
+                EmployeeAssignment(
+                    package_id=multi.id,
+                    user_id=user.id,
+                    assigned_amount=Decimal("100.00"),
+                    is_active=True,
+                ),
+                EmployeeAssignment(
+                    package_id=mono.id,
+                    user_id=user.id,
+                    assigned_amount=Decimal("60.00"),
+                    is_active=True,
+                ),
+            ]
+        )
+        db.commit()
+        return user, comida, mono.id, multi.id
+
+
 def _next_period() -> date:
     if date.today().month == 12:
         return date(date.today().year + 1, 1, 1)
@@ -298,3 +376,29 @@ def test_create_expense_persists_and_decreases_balance() -> None:
     assert Decimal(after["available_total"]) == (
         Decimal(before["available_total"]) - Decimal("30.00")
     )
+
+
+def test_allocation_consumes_single_benefit_package_first() -> None:
+    user, benefit, mono_id, multi_id = _scenario_pablo("RepartoPrioritario")
+    headers = _auth_header(user.id)
+
+    response = _post_expense(
+        headers,
+        benefit_id=benefit.id,
+        amount="80.00",
+        expense_date=date.today(),
+    )
+
+    assert response.status_code == 201
+
+    with SessionLocal() as db:
+        rows = db.execute(
+            select(ExpenseAllocation.package_id, ExpenseAllocation.amount).where(
+                ExpenseAllocation.expense_id == response.json()["id"]
+            )
+        ).all()
+
+    allocations = dict(rows)
+
+    assert allocations == {mono_id: Decimal("60.00"), multi_id: Decimal("20.00")}
+    assert sum(allocations.values(), Decimal("0.00")) == Decimal("80.00")

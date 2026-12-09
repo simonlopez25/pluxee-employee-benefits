@@ -13,9 +13,8 @@ from app.models.benefit import Benefit
 from app.models.employee_assignment import EmployeeAssignment
 from app.models.expense import Expense
 from app.models.expense_allocation import ExpenseAllocation
-from app.schemas.balance import PackageBalance
 from app.schemas.expense import ExpenseResponse
-from app.services import balance_service, expense_storage
+from app.services import allocation, balance_service, expense_storage
 
 ZERO = Decimal("0.00")
 CENT = Decimal("0.01")
@@ -32,24 +31,6 @@ def _check_period(expense_date: date, period: date | None) -> None:
         return
     if (expense_date.year, expense_date.month) != (period.year, period.month):
         raise ValidationError(OUT_OF_PERIOD)
-
-
-def _split(
-    amount: Decimal, packages: list[PackageBalance], total: Decimal
-) -> list[tuple[int, Decimal]]:
-    shares: list[tuple[int, Decimal]] = []
-    accumulated_available = ZERO
-    accumulated_share = ZERO
-    for package in packages:
-        accumulated_available += package.available
-        target = (amount * accumulated_available / total).quantize(
-            CENT, rounding=ROUND_HALF_UP
-        )
-        share = target - accumulated_share
-        accumulated_share = target
-        if share > ZERO:
-            shares.append((package.package_id, share))
-    return shares
 
 
 def _assignments_by_package(
@@ -111,7 +92,12 @@ async def create_expense(
     if amount > total:
         raise ValidationError(NO_BALANCE)
 
-    shares = _split(amount, packages, total)
+    try:
+        shares = allocation.split_expense(packages, amount)
+    except ValueError as exc:
+        # split_expense raises when the packages cannot cover the amount;
+        # surface it as a 4xx validation error instead of an unhandled 500.
+        raise ValidationError(str(exc)) from exc
 
     stored = await expense_storage.store(files, date.today())
     try:

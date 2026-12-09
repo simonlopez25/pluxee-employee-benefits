@@ -142,18 +142,53 @@ revision --autogenerate` contra una BD al día debe quedar **vacío**.
 | PUT | `/api/budgets/departments/{id}` | Admin | Fija/actualiza el presupuesto de un departamento en un mes (409 si excede el techo global) |
 | PUT | `/api/budgets/departments/{id}/references` | Admin | Guarda/actualiza referencias orientativas por beneficio (solo informativo) |
 | GET | `/api/departments` | Usuario | Lista los departamentos (con filtros) |
+| GET | `/api/balance/me` | Usuario | Saldo del mes del empleado, paquete a paquete |
+| POST | `/api/expenses` | Usuario | Registra un gasto con justificantes (`multipart/form-data`) |
 | GET | `/docs` | — | Documentación OpenAPI (Swagger) |
 
 Auth: `—` = sin token · `Usuario` = cualquier usuario logueado · `Admin` = solo rol ADMIN.
 
 
-### Presupuestos en 2 niveles (HU-11 / PEB-19)
+### Presupuestos en 2 niveles
 
 - **Presupuesto global mensual** (`global_budgets`): un `period` (día 1 del mes) y un `total_amount`. Cada mes es independiente; el saldo no gastado no se traslada al mes siguiente.
 - **Presupuesto por departamento** (`department_budgets`): requiere que exista el global del mes. La suma de todos los departamentos de un mes no puede superar el `total_amount` global (regla de techo). Al reducir el global, no puede bajar de lo ya repartido (regla de suelo).
 - **Referencia informativa por beneficio** (`benefit_budget_references`): `indicative_amount` puramente orientativo; no suma al presupuesto del departamento ni bloquea nada.
 
 Las fechas de `period` se normalizan automáticamente al día 1 del mes (ej. `2026-11-15` → `2026-11-01`).
+
+### Registro de gastos
+
+`POST /api/expenses` acepta `multipart/form-data` con `benefit_id`, `amount`,
+`expense_date`, `description` y uno o varios `files` (PDF, PNG o JPEG, hasta 5 MB
+por fichero).
+
+Antes de escribir nada se comprueba que el beneficio esté activo, que el importe sea
+mayor que 0, que la fecha caiga dentro del mes en curso y que el saldo disponible del
+empleado alcance; si no, devuelve `400` con el motivo.
+
+Los justificantes se guardan en `uploads/` y sus metadatos en `attachments`. El gasto
+se crea en estado `PENDING` junto con sus imputaciones en `expense_allocations` dentro
+de una única transacción: si algo falla, se revierte el conjunto y se eliminan los
+ficheros ya escritos en disco.
+
+### Reparto del gasto entre paquetes
+
+Un mismo beneficio puede estar cubierto por varios paquetes del empleado. El módulo
+`app/services/allocation.py` decide cómo imputar el importe y lo hace siguiendo dos
+criterios:
+
+- **Prioridad**: primero se agotan los paquetes monobeneficio, que son los más
+  restrictivos, y después los multibeneficio, que son los más flexibles. Así el saldo
+  flexible sigue disponible para los beneficios que solo admiten un paquete.
+- **Cobertura exacta**: cada paquete se consume antes de pasar al siguiente y la suma
+  de las imputaciones coincide siempre con el importe del gasto, sin céntimos
+  huérfanos.
+
+Si el saldo disponible total no llega al importe, el gasto se rechaza antes de crear
+ningún registro. La función es pura —no accede a la base de datos—, lo que permite
+probarla de forma aislada en `tests/test_allocation.py`; la persistencia se verifica
+en `tests/test_expenses.py`.
 
 ## Datos de prueba (seed)
 
