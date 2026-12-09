@@ -34,3 +34,9 @@
   color: var(--colorTextSecondary);
   border: 1px solid var(--colorBorder);
 }
+
+.badgeDanger {
+  background-color: var(--colorDangerBg);
+  color: var(--colorDangerText);
+  border: 1px solid var(--colorDangerBorder);
+}

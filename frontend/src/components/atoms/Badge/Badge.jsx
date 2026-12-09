@@ -6,6 +6,7 @@ export function Badge({ variant = 'default', children, className = '' }) {
     basic: 'badgeBasic',
     active: 'badgeActive',
     inactive: 'badgeInactive',
+    danger: 'badgeDanger',
   }
 
   const selectedClass = variantClassMap[variant] || 'badgeDefault'
