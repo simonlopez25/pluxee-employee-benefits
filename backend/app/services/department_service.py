@@ -90,6 +90,7 @@ def create_department(
     department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
     if actor_id is not None:
         audit_department_create(db, actor_id, department)
+        db.commit()
     return department
 
 
@@ -118,4 +119,5 @@ def update_department(
     department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
     if actor_id is not None:
         audit_department_update(db, actor_id, department, before_data)
+        db.commit()
     return department

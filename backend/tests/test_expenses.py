@@ -12,12 +12,14 @@ from app.core.security import create_access_token, hash_password
 from app.main import app
 from app.models import (
     Attachment,
+    AuditLog,
     Benefit,
     Department,
     DepartmentBudget,
     EmployeeAssignment,
     Expense,
     ExpenseAllocation,
+    ExpenseHistory,
     GlobalBudget,
     Package,
     PackageBenefit,
@@ -49,11 +51,17 @@ def _delete_test_data() -> None:
         expense_ids = select(Expense.id).where(Expense.user_id.in_(test_users))
 
         db.execute(
+            delete(ExpenseHistory).where(ExpenseHistory.expense_id.in_(expense_ids))
+        )
+        db.execute(
             delete(ExpenseAllocation).where(
                 ExpenseAllocation.expense_id.in_(expense_ids)
             )
         )
         db.execute(delete(Attachment).where(Attachment.expense_id.in_(expense_ids)))
+        db.execute(
+            delete(ExpenseHistory).where(ExpenseHistory.actor_id.in_(test_users))
+        )
         db.execute(delete(Expense).where(Expense.user_id.in_(test_users)))
         db.execute(
             delete(EmployeeAssignment).where(
@@ -70,6 +78,7 @@ def _delete_test_data() -> None:
         )
         db.execute(delete(Package).where(Package.id.in_(test_pkgs)))
         db.execute(delete(Benefit).where(Benefit.id.in_(test_benefits)))
+        db.execute(delete(AuditLog).where(AuditLog.actor_id.in_(test_users)))
         db.execute(delete(User).where(User.id.in_(test_users)))
         db.execute(delete(Department).where(Department.id.in_(test_deps)))
         db.commit()

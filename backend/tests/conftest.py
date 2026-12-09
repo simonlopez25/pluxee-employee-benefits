@@ -48,7 +48,12 @@ if os.environ["DATABASE_URL"] == _env_value(APP_ENV_FILE, "DATABASE_URL"):
 from app.core.database import SessionLocal, engine
 from app.core.security import create_access_token, get_current_user, hash_password
 from app.main import app
+from app.models.attachment import Attachment
+from app.models.audit_log import AuditLog
 from app.models.employee_assignment import EmployeeAssignment
+from app.models.expense import Expense
+from app.models.expense_allocation import ExpenseAllocation
+from app.models.expense_history import ExpenseHistory
 from app.models.user import User
 
 TEST_PASSWORD = "Prueba123!"
@@ -102,6 +107,34 @@ SEED_USER_EMAILS = frozenset({
 TEST_EMAIL_PREFIXES = ("test-", "alta.", "edited.")
 
 
+def _delete_users_by_ids(db, user_ids: list[int]) -> None:
+    if not user_ids:
+        return
+    expense_ids = db.scalars(
+        select(Expense.id).where(
+            or_(Expense.user_id.in_(user_ids), Expense.reviewed_by_id.in_(user_ids))
+        )
+    ).all()
+    if expense_ids:
+        db.execute(
+            ExpenseHistory.__table__.delete().where(ExpenseHistory.expense_id.in_(expense_ids))
+        )
+        db.execute(
+            ExpenseAllocation.__table__.delete().where(
+                ExpenseAllocation.expense_id.in_(expense_ids)
+            )
+        )
+        db.execute(Attachment.__table__.delete().where(Attachment.expense_id.in_(expense_ids)))
+        db.execute(Expense.__table__.delete().where(Expense.id.in_(expense_ids)))
+    db.execute(ExpenseHistory.__table__.delete().where(ExpenseHistory.actor_id.in_(user_ids)))
+    db.execute(AuditLog.__table__.delete().where(AuditLog.actor_id.in_(user_ids)))
+    db.execute(
+        EmployeeAssignment.__table__.delete().where(EmployeeAssignment.user_id.in_(user_ids))
+    )
+    db.execute(User.__table__.delete().where(User.id.in_(user_ids)))
+    db.commit()
+
+
 @pytest.fixture(autouse=True)
 def _cleanup_test_users_and_assignments():
     yield
@@ -110,18 +143,7 @@ def _cleanup_test_users_and_assignments():
         user_ids = db.execute(
             select(User.id).where(User.email.not_in(SEED_USER_EMAILS), or_(*test_prefixes))
         ).scalars().all()
-        if user_ids:
-            db.execute(
-                EmployeeAssignment.__table__.delete().where(
-                    EmployeeAssignment.user_id.in_(user_ids)
-                )
-            )
-            db.execute(
-                User.__table__.delete().where(
-                    User.id.in_(user_ids)
-                )
-            )
-            db.commit()
+        _delete_users_by_ids(db, list(user_ids))
 
 
 @pytest.fixture()
@@ -191,11 +213,10 @@ def user_factory() -> Callable[..., User]:
 @pytest.fixture()
 def delete_users() -> Callable[..., None]:
     def _delete(*emails: str) -> None:
+        if not emails:
+            return
         with SessionLocal() as db:
-            for email in emails:
-                user = db.scalar(select(User).where(User.email == email))
-                if user:
-                    db.delete(user)
-            db.commit()
+            user_ids = db.scalars(select(User.id).where(User.email.in_(emails))).all()
+            _delete_users_by_ids(db, list(user_ids))
 
     return _delete

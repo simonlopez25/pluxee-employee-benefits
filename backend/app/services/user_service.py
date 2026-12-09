@@ -78,6 +78,7 @@ def create_employee(db: Session, payload: UserCreate, actor_id: int | None = Non
 
     if actor_id is not None:
         audit_user_create(db, actor_id, user)
+        db.commit()
 
     return to_public(user)
 
@@ -125,6 +126,7 @@ def update_employee(
     db.refresh(user)
 
     audit_user_update(db, current_user.id, user, before_data)
+    db.commit()
 
     return to_public(user)
 
@@ -156,6 +158,7 @@ def deactivate_employee(
     db.refresh(user)
 
     audit_user_deactivate(db, current_user.id, user)
+    db.commit()
 
     return to_public(user)
 
@@ -187,6 +190,7 @@ def reactivate_employee(
     db.refresh(user)
 
     audit_user_reactivate(db, current_user.id, user)
+    db.commit()
 
     return to_public(user)
 

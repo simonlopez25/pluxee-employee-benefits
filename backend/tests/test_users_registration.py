@@ -2,11 +2,17 @@ from __future__ import annotations
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import or_, select
+from sqlalchemy import delete, or_, select
 
 from app.core.database import SessionLocal
 from app.core.security import verify_password
+from app.models.attachment import Attachment
+from app.models.audit_log import AuditLog
 from app.models.department import Department
+from app.models.employee_assignment import EmployeeAssignment
+from app.models.expense import Expense
+from app.models.expense_allocation import ExpenseAllocation
+from app.models.expense_history import ExpenseHistory
 from app.models.user import User
 
 DEPARTMENT_NAME = "Test PEB15 Dept"
@@ -27,16 +33,45 @@ TEST_EMAILS = (
 def _purge() -> None:
     with SessionLocal() as db:
         department = db.scalar(select(Department).where(Department.name == DEPARTMENT_NAME))
-        statement = select(User).where(User.email.in_(TEST_EMAILS))
+        statement = select(User.id).where(User.email.in_(TEST_EMAILS))
         if department is not None:
-            statement = select(User).where(
+            statement = select(User.id).where(
                 or_(
                     User.email.in_(TEST_EMAILS),
                     User.department_id == department.id,
                 )
             )
-        for user in db.scalars(statement).all():
-            db.delete(user)
+        user_ids = list(db.scalars(statement).all())
+        if user_ids:
+            expense_ids = list(
+                db.scalars(
+                    select(Expense.id).where(
+                        or_(
+                            Expense.user_id.in_(user_ids),
+                            Expense.reviewed_by_id.in_(user_ids),
+                        )
+                    )
+                ).all()
+            )
+            if expense_ids:
+                db.execute(
+                    delete(ExpenseHistory).where(
+                        ExpenseHistory.expense_id.in_(expense_ids)
+                    )
+                )
+                db.execute(
+                    delete(ExpenseAllocation).where(
+                        ExpenseAllocation.expense_id.in_(expense_ids)
+                    )
+                )
+                db.execute(delete(Attachment).where(Attachment.expense_id.in_(expense_ids)))
+                db.execute(delete(Expense).where(Expense.id.in_(expense_ids)))
+            db.execute(delete(ExpenseHistory).where(ExpenseHistory.actor_id.in_(user_ids)))
+            db.execute(delete(AuditLog).where(AuditLog.actor_id.in_(user_ids)))
+            db.execute(
+                delete(EmployeeAssignment).where(EmployeeAssignment.user_id.in_(user_ids))
+            )
+            db.execute(delete(User).where(User.id.in_(user_ids)))
         db.commit()
 
         if department is not None:

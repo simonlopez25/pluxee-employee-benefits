@@ -44,6 +44,7 @@ def upsert_global_budget(
         db.refresh(row)
         if actor_id is not None:
             audit_global_budget_create(db, actor_id, row)
+            db.commit()
         return row
 
     before_data = {
@@ -69,6 +70,7 @@ def upsert_global_budget(
     db.refresh(row)
     if actor_id is not None:
         audit_global_budget_update(db, actor_id, row, before_data)
+        db.commit()
     return row
 
 
@@ -136,6 +138,7 @@ def upsert_department_budget(
         db.refresh(row)
         if actor_id is not None:
             audit_department_budget_create(db, actor_id, row)
+            db.commit()
     else:
         before_data = {
             "id": existing.id,
@@ -149,6 +152,7 @@ def upsert_department_budget(
         row = existing
         if actor_id is not None:
             audit_department_budget_update(db, actor_id, row, before_data)
+            db.commit()
     return row
 
 
@@ -251,5 +255,6 @@ def upsert_benefit_references(
             for ref in references
         ]
         audit_benefit_reference_update(db, actor_id, department_budget.id, before_refs, after_refs)
+        db.commit()
 
     return department_budget_detail(db, department_budget)
