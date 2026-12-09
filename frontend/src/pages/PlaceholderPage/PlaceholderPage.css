@@ -13,16 +13,16 @@
 
 .placeholderPageTitle {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: #221c46;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
   letter-spacing: -0.02em;
 }
 
 .placeholderPageSubtitle {
   margin: 0;
-  font-size: 15px;
-  color: #6b7280;
+  font-size: var(--fs-lg);
+  color: var(--colorTextSecondary);
 }
 
 .placeholderPageContent {
@@ -31,23 +31,32 @@
 }
 
 .placeholderPageCard {
-  background-color: #ffffff;
-  border: 1px dashed #d1d5db;
-  border-radius: 16px;
+  background-color: var(--colorWhite);
+  border: 1px dashed var(--colorBorderStrong);
+  border-radius: var(--radiusLg);
   padding: 40px;
   text-align: center;
 }
 
 .placeholderCardHeading {
   margin: 0 0 8px 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #221c46;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--colorIndigo);
 }
 
 .placeholderCardText {
   margin: 0;
-  font-size: 14px;
-  color: #6b7280;
+  font-size: var(--fs-base);
+  color: var(--colorTextSecondary);
 }
 
+.placeholderPageStandalone {
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .placeholderPageStandalone {
+    padding: 16px;
+  }
+}

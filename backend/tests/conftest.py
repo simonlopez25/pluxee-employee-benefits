@@ -34,6 +34,8 @@ if not TEST_ENV_FILE.is_file():
 
 load_dotenv(TEST_ENV_FILE, override=True)
 
+os.environ["APP_ENV"] = "test"
+
 if not os.environ.get("DATABASE_URL"):
     raise pytest.UsageError("backend/.env.test must define DATABASE_URL")
 
@@ -60,9 +62,7 @@ def _dispose_engine():
 def _seed_user(role: str) -> User:
     db = SessionLocal()
     try:
-        user = db.scalar(
-            select(User).where(User.role == role, User.is_active.is_(True)).limit(1)
-        )
+        user = db.scalar(select(User).where(User.role == role, User.is_active.is_(True)).limit(1))
     finally:
         db.close()
     assert user is not None, f"No hay usuario {role} activo en la BD (¿falta el seed?)"
@@ -77,6 +77,7 @@ def _act_as_admin_by_default(request):
         "test_users_registration.py",
         "test_employees_edit.py",
         "test_employees_deactivate.py",
+        "test_employees_reactivate.py",
     }
     if request.node.fspath.basename in excluded:
         yield
@@ -85,6 +86,29 @@ def _act_as_admin_by_default(request):
     app.dependency_overrides[get_current_user] = lambda: user
     yield
     app.dependency_overrides.pop(get_current_user, None)
+
+
+SEED_USER_EMAILS = frozenset({
+    "admin@pluxee.test",
+    "lucia.garcia@pluxee.test",
+    "carlos.martin@pluxee.test",
+    "javier.lopez@pluxee.test",
+    "sara.diaz@pluxee.test",
+    "elena.torres@pluxee.test",
+    "pedro.sanchez@pluxee.test",
+})
+
+
+@pytest.fixture(autouse=True)
+def _cleanup_test_users():
+    yield
+    with SessionLocal() as db:
+        users = db.execute(
+            select(User).where(User.email.not_in(SEED_USER_EMAILS))
+        ).scalars().all()
+        for user in users:
+            db.delete(user)
+        db.commit()
 
 
 @pytest.fixture()
@@ -118,6 +142,7 @@ def auth_headers() -> Callable[[User], dict[str, str]]:
     def _headers(user: User) -> dict[str, str]:
         token = create_access_token(user.id, user.role)
         return {"Authorization": f"Bearer {token}"}
+
     return _headers
 
 
@@ -146,6 +171,7 @@ def user_factory() -> Callable[..., User]:
             db.commit()
             db.refresh(user)
             return user
+
     return _create
 
 
@@ -158,4 +184,5 @@ def delete_users() -> Callable[..., None]:
                 if user:
                     db.delete(user)
             db.commit()
+
     return _delete

@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
+import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
 import './DepartmentFormModal.css'
 
 const CURRENCY_OPTIONS = ['EUR', 'USD', 'GBP']
 
-function DepartmentFormDialogContent({
-  onClose,
-  onSubmit,
-  initialData,
-  isSubmitting,
-  apiError,
-}) {
+function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
   const [currency, setCurrency] = useState(initialData?.currency || 'EUR')
   const [validationError, setValidationError] = useState('')
@@ -42,7 +37,6 @@ function DepartmentFormDialogContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="departmentModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
       <header className="departmentModalHeader">
         <div className="departmentModalHeaderInfo">
@@ -95,7 +89,6 @@ function DepartmentFormDialogContent({
               }}
               className={`departmentModalInput ${validationError ? 'departmentModalInputError' : ''}`}
               disabled={isSubmitting}
-              autoFocus
             />
             {validationError && (
               <span className="departmentModalErrorMessage">{validationError}</span>
@@ -106,29 +99,18 @@ function DepartmentFormDialogContent({
             <label htmlFor="departmentCurrency" className="departmentModalLabel">
               Divisa
             </label>
-            <select
+            <CustomSelect
               id="departmentCurrency"
               value={currency}
-              onChange={(event) => setCurrency(event.target.value)}
-              className="departmentModalInput"
+              onChange={setCurrency}
+              options={CURRENCY_OPTIONS.map((option) => ({ value: option, label: option }))}
               disabled={isSubmitting}
-            >
-              {CURRENCY_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+            />
           </div>
         </div>
 
         <footer className="departmentModalFooter">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             Cancelar
           </Button>
           <Button
@@ -137,11 +119,7 @@ function DepartmentFormDialogContent({
             disabled={isSubmitting}
             icon={isSubmitting ? <Icon name="spinner" size={16} /> : null}
           >
-            {isSubmitting
-              ? 'Guardando...'
-              : isEditMode
-                ? 'Guardar cambios'
-                : 'Crear departamento'}
+            {isSubmitting ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear departamento'}
           </Button>
         </footer>
       </form>
@@ -174,7 +152,16 @@ export function DepartmentFormModal({
   const formKey = initialData?.id ? `edit-${initialData.id}` : 'create-new'
 
   return (
-    <div className="departmentModalBackdrop" onClick={onClose}>
+    <div
+      className="departmentModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <DepartmentFormDialogContent
         key={formKey}
         onClose={onClose}

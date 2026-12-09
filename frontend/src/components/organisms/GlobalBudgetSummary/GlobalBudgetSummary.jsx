@@ -18,8 +18,7 @@ export function GlobalBudgetSummary({
   const allocatedToDepartments = overview?.allocatedToDepartments || 0
   const unallocatedAmount = overview?.unallocatedAmount || 0
 
-  const allocatedPercentage =
-    totalAmount > 0 ? (allocatedToDepartments / totalAmount) * 100 : 0
+  const allocatedPercentage = totalAmount > 0 ? (allocatedToDepartments / totalAmount) * 100 : 0
 
   return (
     <section className="budgetSummarySection">
@@ -32,10 +31,7 @@ export function GlobalBudgetSummary({
         </div>
 
         <div className="budgetSummaryHeaderActions">
-          <MonthSelector
-            selectedPeriod={selectedPeriod}
-            onPeriodChange={onPeriodChange}
-          />
+          <MonthSelector selectedPeriod={selectedPeriod} onPeriodChange={onPeriodChange} />
           <Button
             variant="secondary"
             size="md"
@@ -73,12 +69,8 @@ export function GlobalBudgetSummary({
               <Icon name="groups" size={20} />
             </div>
           </div>
-          <div className="budgetMetricValue">
-            {formatCurrency(allocatedToDepartments)}
-          </div>
-          <span className="budgetMetricHint">
-            Suma de asignaciones departamentales
-          </span>
+          <div className="budgetMetricValue">{formatCurrency(allocatedToDepartments)}</div>
+          <span className="budgetMetricHint">Suma de asignaciones departamentales</span>
         </article>
 
         <article className="budgetMetricCard">
@@ -95,9 +87,7 @@ export function GlobalBudgetSummary({
           >
             {formatCurrency(unallocatedAmount)}
           </div>
-          <span className="budgetMetricHint">
-            Margen libre para nuevos departamentos
-          </span>
+          <span className="budgetMetricHint">Margen libre para nuevos departamentos</span>
         </article>
 
         <article className="budgetMetricCard">

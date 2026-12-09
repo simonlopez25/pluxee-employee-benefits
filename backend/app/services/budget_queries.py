@@ -46,7 +46,10 @@ def _consumed_amount(db: Session, department_id: int, period: date) -> Decimal:
         db.scalar(
             select(func.coalesce(func.sum(ExpenseAllocation.amount), 0))
             .join(Expense, Expense.id == ExpenseAllocation.expense_id)
-            .join(EmployeeAssignment, EmployeeAssignment.id == ExpenseAllocation.employee_assignment_id)
+            .join(
+                EmployeeAssignment,
+                EmployeeAssignment.id == ExpenseAllocation.employee_assignment_id,
+            )
             .join(User, User.id == EmployeeAssignment.user_id)
             .where(Expense.status == "APPROVED")
             .where(Expense.expense_date >= start)

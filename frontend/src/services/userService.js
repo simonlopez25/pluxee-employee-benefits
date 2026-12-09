@@ -53,3 +53,8 @@ export const deactivateUser = async (userId) => {
   const data = await patchJson(`/users/${userId}/deactivate`, {})
   return mapUserFromApi(data)
 }
+
+export const reactivateUser = async (userId) => {
+  const data = await patchJson(`/users/${userId}/reactivate`, {})
+  return mapUserFromApi(data)
+}

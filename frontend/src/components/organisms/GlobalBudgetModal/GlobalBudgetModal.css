@@ -1,7 +1,7 @@
 .globalModalBackdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(34, 28, 70, 0.45);
+  background-color: var(--colorIndigo45);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -12,11 +12,11 @@
 }
 
 .globalModalContainer {
-  background-color: #ffffff;
+  background-color: var(--colorWhite);
   border-radius: 20px;
   width: 100%;
   max-width: 480px;
-  box-shadow: 0 20px 40px rgba(34, 28, 70, 0.18);
+  box-shadow: 0 20px 40px var(--colorIndigo18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 24px 24px 16px;
-  border-bottom: 1px solid #f1f3f7;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
 }
 
 .globalModalHeaderInfo {
@@ -38,15 +38,15 @@
 
 .globalModalTitle {
   margin: 0 0 4px 0;
-  font-size: 19px;
-  font-weight: 700;
-  color: #221c46;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
 }
 
 .globalModalSubtitle {
   margin: 0;
-  font-size: 13px;
-  color: #6b7280;
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
   line-height: 1.4;
 }
 
@@ -58,15 +58,15 @@
   height: 32px;
   border-radius: 8px;
   border: none;
-  background-color: #f4f5f8;
-  color: #6b7280;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .globalModalCloseButton:hover {
-  background-color: #e5e7eb;
-  color: #1e1b3a;
+  background-color: var(--colorBorder);
+  color: var(--colorIndigoDeep);
 }
 
 .globalModalForm {
@@ -87,10 +87,10 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
-  font-size: 13px;
+  background-color: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
+  font-size: var(--fs-md);
 }
 
 .globalModalFloorNotice {
@@ -98,27 +98,27 @@
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  background-color: #f9fafb;
-  border: 1px solid #eef0f4;
-  border-radius: 12px;
-  font-size: 13px;
-  color: #4b5563;
+  background-color: var(--colorSurfaceMuted);
+  border: 1px solid var(--colorBorderSubtle);
+  border-radius: var(--radiusMd);
+  font-size: var(--fs-md);
+  color: var(--colorTextBody);
 }
 
 .globalModalFloorIcon {
-  color: #221c46;
+  color: var(--colorIndigo);
   margin-top: 2px;
   flex-shrink: 0;
 }
 
 .globalModalFloorText strong {
-  color: #1e1b3a;
+  color: var(--colorIndigoDeep);
 }
 
 .globalModalFloorHint {
   margin: 4px 0 0 0;
-  font-size: 11px;
-  color: #6b7280;
+  font-size: var(--fs-xs);
+  color: var(--colorTextSecondary);
 }
 
 .globalFormField {
@@ -128,47 +128,49 @@
 }
 
 .globalFormLabel {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1e1b3a;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--colorIndigoDeep);
 }
 
 .globalFormRequired {
-  color: #dc2626;
+  color: var(--colorDanger);
 }
 
 .globalFormInput {
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 15px;
-  color: #1e1b3a;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  font-size: var(--fs-lg);
+  color: var(--colorIndigoDeep);
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorderStrong);
   border-radius: 10px;
   padding: 10px 14px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   outline: none;
 }
 
 .globalFormInput:focus {
-  border-color: #221c46;
-  box-shadow: 0 0 0 3px rgba(34, 28, 70, 0.1);
+  border-color: var(--colorIndigo);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
 }
 
 .globalFormInputError {
-  border-color: #dc2626;
+  border-color: var(--colorDanger);
 }
 
 .globalFormInputError:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  border-color: var(--colorDanger);
+  box-shadow: 0 0 0 3px var(--colorDanger10);
 }
 
 .globalFormErrorMessage {
-  font-size: 12px;
-  color: #dc2626;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  color: var(--colorDanger);
+  font-weight: var(--fw-medium);
 }
 
 .globalModalFooter {
@@ -177,8 +179,8 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background-color: #fcfdfe;
-  border-top: 1px solid #f1f3f7;
+  background-color: var(--colorSurfaceBare);
+  border-top: 1px solid var(--colorSurfaceSoft);
 }
 
 @keyframes globalModalFadeIn {

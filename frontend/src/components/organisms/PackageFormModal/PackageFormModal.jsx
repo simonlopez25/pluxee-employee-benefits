@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
+import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
 import '../BenefitFormModal/BenefitFormModal.css'
 import './PackageFormModal.css'
 
@@ -27,8 +28,7 @@ export function PackageFormModal({
     }
   }
 
-  const packageTypeLabel =
-    selectedBenefitIds.length === 1 ? 'Monobeneficio' : 'Multibeneficio'
+  const packageTypeLabel = selectedBenefitIds.length === 1 ? 'Monobeneficio' : 'Multibeneficio'
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -66,13 +66,21 @@ export function PackageFormModal({
   }
 
   return (
-    <div className="modalBackdrop" onClick={onClose}>
+    <div
+      className="modalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <div
         className="modalContainer"
         role="dialog"
         aria-modal="true"
         aria-labelledby="packageModalTitle"
-        onClick={(event) => event.stopPropagation()}
       >
         <header className="modalHeader">
           <div className="modalHeaderInfo">
@@ -153,20 +161,20 @@ export function PackageFormModal({
               <label htmlFor="packageDepartment" className="formLabel">
                 Departamento <span className="formRequiredMark">*</span>
               </label>
-              <select
+              <CustomSelect
                 id="packageDepartment"
                 value={departmentId}
-                onChange={(event) => setDepartmentId(event.target.value)}
-                className="formInput"
+                onChange={setDepartmentId}
+                options={[
+                  { value: '', label: 'Elige un departamento' },
+                  ...departments.map((department) => ({
+                    value: department.id,
+                    label: department.name,
+                  })),
+                ]}
+                placeholder="Elige un departamento"
                 disabled={isSubmitting}
-              >
-                <option value="">Elige un departamento</option>
-                {departments.map((department) => (
-                  <option key={department.id} value={department.id}>
-                    {department.name}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
             <div className="formField">

@@ -1,7 +1,7 @@
 import { cleanup, renderHook, act } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider, useAuth } from './AuthContext'
-import { postJson, setToken } from '../services/http'
+import { AUTH_EXPIRED_EVENT, postJson, setToken } from '../services/http'
 
 vi.mock('../services/http', async (importOriginal) => {
   const actual = await importOriginal()
@@ -10,7 +10,12 @@ vi.mock('../services/http', async (importOriginal) => {
 
 const wrapper = ({ children }) => <AuthProvider>{children}</AuthProvider>
 
-const lucia = { id: 2, full_name: 'Lucía García', email: 'lucia.garcia@pluxee.test', role: 'EMPLOYEE' }
+const lucia = {
+  id: 2,
+  full_name: 'Lucía García',
+  email: 'lucia.garcia@pluxee.test',
+  role: 'EMPLOYEE',
+}
 
 beforeEach(() => {
   sessionStorage.clear()
@@ -82,6 +87,23 @@ describe('AuthContext', () => {
     expect(sessionStorage.getItem('pluxee_user')).toBeNull()
   })
 
+  it('expira la sesión globalmente al recibir AUTH_EXPIRED_EVENT', () => {
+    setToken('token-vigente')
+    sessionStorage.setItem('pluxee_user', JSON.stringify(lucia))
+    const { result } = renderHook(() => useAuth(), { wrapper })
+
+    expect(result.current.isAuthenticated).toBe(true)
+
+    act(() => {
+      window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT))
+    })
+
+    expect(result.current.user).toBeNull()
+    expect(result.current.isAuthenticated).toBe(false)
+    expect(sessionStorage.getItem('pluxee_token')).toBeNull()
+    expect(sessionStorage.getItem('pluxee_user')).toBeNull()
+  })
+
   it('logout limpia token, usuario y estado', async () => {
     setToken('token-vigente')
     sessionStorage.setItem('pluxee_user', JSON.stringify(lucia))
@@ -98,8 +120,6 @@ describe('AuthContext', () => {
   })
 
   it('useAuth fuera de AuthProvider lanza error claro', () => {
-    expect(() => renderHook(() => useAuth())).toThrow(
-      'useAuth must be used within an AuthProvider',
-    )
+    expect(() => renderHook(() => useAuth())).toThrow('useAuth must be used within an AuthProvider')
   })
 })

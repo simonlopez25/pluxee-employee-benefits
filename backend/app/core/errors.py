@@ -24,6 +24,11 @@ class ConflictError(AppError):
         super().__init__(message, status_code=409, code="conflict")
 
 
+class ValidationError(AppError):
+    def __init__(self, message: str = "Datos de entrada inválidos") -> None:
+        super().__init__(message, status_code=400, code="validation_error")
+
+
 _VALIDATION_MESSAGES = {
     "missing": "es obligatorio",
     "string_type": "debe ser texto",
@@ -61,7 +66,7 @@ def _translate_error(error: dict) -> dict:
         else:
             message = error.get("msg", "")
             if message.startswith("Value error, "):
-                message = message[len("Value error, "):]
+                message = message[len("Value error, ") :]
     else:
         template = _VALIDATION_MESSAGES.get(error_type)
         if template is None:

@@ -36,12 +36,8 @@ describe('PackageBalanceCard', () => {
   it('muestra el nombre del paquete y el total asignado', () => {
     render(<PackageBalanceCard packageBalance={COMBO_PACKAGE} />)
 
-    expect(
-      screen.getByRole('heading', { name: 'Comida y transporte' }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('Total asignado').nextElementSibling).toHaveTextContent(
-      '100,00 €',
-    )
+    expect(screen.getByRole('heading', { name: 'Comida y transporte' })).toBeInTheDocument()
+    expect(screen.getByText('Total asignado').nextElementSibling).toHaveTextContent('100,00 €')
   })
 
   it('en un paquete multibeneficio todos los beneficios comparten el mismo disponible', () => {

@@ -21,6 +21,10 @@ def create_app() -> FastAPI:
         docs_url="/docs" if settings.docs_enabled else None,
         openapi_tags=[
             {
+                "name": "assignments",
+                "description": "Asignación de paquetes a los empleados de un departamento.",
+            },
+            {
                 "name": "balance",
                 "description": "Saldo disponible del empleado.",
             },
@@ -30,7 +34,9 @@ def create_app() -> FastAPI:
             },
             {
                 "name": "budgets",
-                "description": "Presupuestos en 2 niveles y referencias informativas por beneficio.",
+                "description": (
+                    "Presupuestos en 2 niveles y referencias informativas por beneficio."
+                ),
             },
             {
                 "name": "departments",

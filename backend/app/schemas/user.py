@@ -38,10 +38,12 @@ class UserCreate(BaseModel):
     temporary_password: str = Field(
         min_length=10,
         max_length=128,
-        description="Contraseña temporal que el empleado debe cambiar en el primer inicio de sesión",
+        description=(
+            "Contraseña temporal que el empleado debe cambiar en el primer inicio de sesión"
+        ),
     )
     department_id: int = Field(
-        description="Id del departamento (grupo) asignado",
+        description="Id del departamento asignado",
     )
 
     @field_validator("email")

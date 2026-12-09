@@ -37,7 +37,7 @@ def list_benefits(
     is_basic: Annotated[bool | None, Query(description="Filtra por tipo básico")] = None,
     order_by: Annotated[Literal["id", "name"], Query(description="Orden: id o name")] = "id",
     db: Session = Depends(get_db),
-    _= Depends(get_current_user),
+    _=Depends(get_current_user),
 ) -> list[Benefit]:
     return benefit_service.list_benefits(
         db,
@@ -56,7 +56,7 @@ def list_benefits(
 def get_benefit(
     benefit_id: BenefitIdPath,
     db: Session = Depends(get_db),
-    _= Depends(get_current_user),
+    _=Depends(get_current_user),
 ) -> Benefit:
     return benefit_service.get_benefit(db, benefit_id)
 
@@ -71,7 +71,7 @@ def get_benefit(
 def create_benefit(
     payload: BenefitCreate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> Benefit:
     return benefit_service.create_benefit(db, payload)
 
@@ -86,7 +86,7 @@ def update_benefit(
     benefit_id: BenefitIdPath,
     payload: BenefitUpdate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> Benefit:
     return benefit_service.update_benefit(db, benefit_id, payload)
 
@@ -101,6 +101,6 @@ def update_benefit_status(
     benefit_id: BenefitIdPath,
     payload: BenefitStatusUpdate,
     db: Session = Depends(get_db),
-    _= Depends(require_admin),
+    _=Depends(require_admin),
 ) -> Benefit:
     return benefit_service.update_benefit_status(db, benefit_id, payload)

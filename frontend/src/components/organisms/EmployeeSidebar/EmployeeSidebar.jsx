@@ -3,23 +3,41 @@ import { Icon } from '../../atoms/Icon/Icon'
 import { useAuth } from '../../../context/AuthContext'
 import './EmployeeSidebar.css'
 
-export function EmployeeSidebar() {
+export function EmployeeSidebar({ open = false, onClose }) {
   const { user, logout } = useAuth()
 
   const menuItems = [
-    { key: 'inicio', label: 'Inicio', path: '/empleado', icon: 'home' },
-    { key: 'beneficios', label: 'Beneficios y paquetes', path: '/empleado/beneficios', icon: 'catalog' },
+    { key: 'inicio', label: 'Inicio', path: '/employee', icon: 'home' },
+    {
+      key: 'beneficios',
+      label: 'Beneficios y paquetes',
+      path: '/employee/benefits',
+      icon: 'catalog',
+    },
+    {
+      key: 'registrar-gasto',
+      label: 'Registrar gasto',
+      path: '/employee/expenses/new',
+      icon: 'expenses',
+    },
+    {
+      key: 'historial-gastos',
+      label: 'Historial de gastos',
+      path: '/employee/expenses',
+      icon: 'history',
+    },
   ]
 
-  const initials = user?.full_name
-    ?.split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase() || 'U'
+  const initials =
+    user?.full_name
+      ?.split(' ')
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'U'
 
   return (
-    <aside className="employee-sidebar">
+    <aside id="employee-sidebar" className={`employee-sidebar${open ? ' is-open' : ''}`}>
       <div className="employee-sidebar__header">
         <div className="employee-sidebar__brand">
           <div className="employee-sidebar__brand-badge">P</div>
@@ -39,6 +57,7 @@ export function EmployeeSidebar() {
             key={item.key}
             to={item.path}
             end
+            onClick={onClose}
             className={({ isActive }) =>
               `employee-sidebar__item-base ${isActive ? 'employee-sidebar__item--active' : 'employee-sidebar__item'}`
             }

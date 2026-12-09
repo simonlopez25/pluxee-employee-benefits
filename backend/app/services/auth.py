@@ -7,7 +7,8 @@ from app.core.config import settings
 from app.core.errors import AppError
 from app.core.security import create_access_token, verify_password
 from app.models.user import User
-from app.schemas.auth import LoginRequest, LoginResponse, UserPublic
+from app.schemas.auth import LoginRequest, LoginResponse
+from app.services._mapping import to_public  # noqa: F401  (reexportado para routes/auth.py)
 
 
 def login(db: Session, data: LoginRequest) -> LoginResponse:
@@ -30,5 +31,5 @@ def login(db: Session, data: LoginRequest) -> LoginResponse:
     return LoginResponse(
         access_token=create_access_token(user.id, user.role),
         expires_in=settings.jwt_expires_minutes * 60,
-        user=UserPublic.model_validate(user),
+        user=to_public(user),
     )

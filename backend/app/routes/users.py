@@ -41,9 +41,7 @@ def register_employee(
     return user_service.create_employee(db, payload)
 
 
-@router.patch(
-    "/users/me/password", response_model=UserPublic, summary="Cambiar contraseña"
-)
+@router.patch("/users/me/password", response_model=UserPublic, summary="Cambiar contraseña")
 def change_password(
     data: ChangePasswordRequest,
     user: User = Depends(get_current_user),
@@ -82,3 +80,17 @@ def deactivate_employee(
     db: Session = Depends(get_db),
 ) -> UserPublic:
     return user_service.deactivate_employee(db, user_id, admin)
+
+
+@router.patch(
+    "/users/{user_id}/reactivate",
+    response_model=UserPublic,
+    status_code=status.HTTP_200_OK,
+    summary="Reactiva un empleado (admin)",
+)
+def reactivate_employee(
+    user_id: UserIdPath,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> UserPublic:
+    return user_service.reactivate_employee(db, user_id, admin)

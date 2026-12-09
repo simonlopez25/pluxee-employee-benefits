@@ -75,16 +75,11 @@ def _package_response(package: Package, benefits: list[Benefit]) -> PackageRespo
         default_amount=package.default_amount,
         department_id=package.department_id,
         is_active=package.is_active,
-        benefits=[
-            PackageBenefitItem(id=benefit.id, name=benefit.name)
-            for benefit in benefits
-        ],
+        benefits=[PackageBenefitItem(id=benefit.id, name=benefit.name) for benefit in benefits],
     )
 
 
-def _load_benefits_by_package(
-    db: Session, package_ids: list[int]
-) -> dict[int, list[Benefit]]:
+def _load_benefits_by_package(db: Session, package_ids: list[int]) -> dict[int, list[Benefit]]:
     if not package_ids:
         return {}
     rows = db.execute(
@@ -121,12 +116,7 @@ def list_packages(
     statement = statement.order_by(Package.id)
 
     packages = list(db.scalars(statement).all())
-    benefits_by_package = _load_benefits_by_package(
-        db, [package.id for package in packages]
-    )
+    benefits_by_package = _load_benefits_by_package(db, [package.id for package in packages])
     return [
-        _package_response(
-            package, benefits_by_package.get(package.id, [])
-        )
-        for package in packages
+        _package_response(package, benefits_by_package.get(package.id, [])) for package in packages
     ]

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, clearToken, getToken, postJson, request, setToken } from './http'
+import { ApiError, clearToken, getToken, postForm, postJson, request, setToken } from './http'
 
 function jsonResponse(status, body) {
   return {
@@ -50,9 +50,7 @@ describe('request', () => {
 
     await request('/me')
 
-    expect(fetchMock.mock.calls[0][1].headers.get('Authorization')).toBe(
-      'Bearer token-de-prueba',
-    )
+    expect(fetchMock.mock.calls[0][1].headers.get('Authorization')).toBe('Bearer token-de-prueba')
   })
 
   it('envía POST con el body en JSON', async () => {
@@ -69,7 +67,7 @@ describe('request', () => {
   it('ante 401 fuera de /login borra el token y lanza session_expired', async () => {
     setToken('caducado')
     fetchMock.mockResolvedValue(
-      jsonResponse(401, { error: { code: 'invalid_token', message: 'Sesión no válida' } }),
+      jsonResponse(401, { error: { code: 'invalid_token', message: 'Sesión no válida' } })
     )
 
     const err = await request('/me').catch((e) => e)
@@ -84,7 +82,7 @@ describe('request', () => {
     fetchMock.mockResolvedValue(
       jsonResponse(401, {
         error: { code: 'invalid_credentials', message: 'Correo o contraseña incorrectos' },
-      }),
+      })
     )
 
     const err = await postJson('/login', { email: 'a@b.c', password: 'mala' }).catch((e) => e)
@@ -100,8 +98,11 @@ describe('request', () => {
 
     fetchMock.mockResolvedValue(
       jsonResponse(403, {
-        error: { code: 'account_inactive', message: 'Tu cuenta está desactivada. Contacta con administración' },
-      }),
+        error: {
+          code: 'account_inactive',
+          message: 'Tu cuenta está desactivada. Contacta con administración',
+        },
+      })
     )
 
     const err = await request('/me').catch((e) => e)
@@ -119,7 +120,7 @@ describe('request', () => {
         detail: [
           { type: 'string_type', loc: ['body', 'name'], msg: 'Input should be a valid string' },
         ],
-      }),
+      })
     )
 
     const err = await postJson('/benefits', { name: 1 }).catch((e) => e)
@@ -137,7 +138,7 @@ describe('request', () => {
           { type: 'missing', loc: ['body', 'name'], msg: 'Field required' },
           { type: 'missing', loc: ['body', 'currency'], msg: 'Field required' },
         ],
-      }),
+      })
     )
 
     const err = await postJson('/departments', {}).catch((e) => e)
@@ -162,5 +163,25 @@ describe('request', () => {
     expect(err.code).toBe('unknown_error')
     expect(err.message).toBe('Error inesperado')
     expect(err.status).toBe(500)
+  })
+})
+
+describe('postForm', () => {
+  it('envía FormData sin forzar Content-Type y conserva Authorization', async () => {
+    setToken('abc123')
+    fetchMock.mockResolvedValue(jsonResponse(201, { id: 7 }))
+
+    const form = new FormData()
+    form.append('description', 'Prueba')
+
+    const data = await postForm('/expenses', form)
+
+    expect(data).toEqual({ id: 7 })
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/expenses')
+    expect(opts.method).toBe('POST')
+    expect(opts.body).toBe(form)
+    expect(opts.headers.get('Content-Type')).toBeNull()
+    expect(opts.headers.get('Authorization')).toBe('Bearer abc123')
   })
 })

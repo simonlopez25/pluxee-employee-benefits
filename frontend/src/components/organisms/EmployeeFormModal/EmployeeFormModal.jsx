@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { EmployeeFormDialogContent } from './EmployeeFormDialogContent'
+import './EmployeeFormModal.css'
 
 export function EmployeeFormModal({
   mode = 'edit',
@@ -28,7 +29,16 @@ export function EmployeeFormModal({
   const formKey = `${mode}-${initialData?.id ?? 'new'}`
 
   return (
-    <div className="employeeModalBackdrop" onClick={onClose}>
+    <div
+      className="employeeModalBackdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose()
+      }}
+    >
       <EmployeeFormDialogContent
         key={formKey}
         mode={mode}

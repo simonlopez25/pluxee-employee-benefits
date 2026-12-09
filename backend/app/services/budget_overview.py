@@ -37,22 +37,20 @@ def get_monthly_budget_overview(db: Session, period: date) -> MonthlyBudgetOverv
             .join(Department, Department.id == DepartmentBudget.department_id)
             .where(DepartmentBudget.global_budget_id == global_budget.id)
             .order_by(Department.name)
-        ).scalars().all()
+        )
+        .scalars()
+        .all()
     )
 
     allocated_total = sum((row.amount for row in department_budgets), ZERO)
 
     department_ids = [row.department_id for row in department_budgets]
     consumed_map = consumed_by_department(db, department_ids, period)
-    references_map = benefit_references_by_budget(
-        db, [row.id for row in department_budgets]
-    )
+    references_map = benefit_references_by_budget(db, [row.id for row in department_budgets])
 
     departments_by_id = {
         department.id: department
-        for department in db.scalars(
-            select(Department).where(Department.id.in_(department_ids))
-        )
+        for department in db.scalars(select(Department).where(Department.id.in_(department_ids)))
     }
 
     departments_detail = [

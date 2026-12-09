@@ -1,5 +1,13 @@
 const TOKEN_KEY = 'pluxee_token'
 export const USER_KEY = 'pluxee_user'
+export const AUTH_EXPIRED_EVENT = 'pluxee:auth-expired'
+
+function notifyAuthExpired(redirectTo) {
+  if (typeof window === 'undefined' || typeof window.dispatchEvent !== 'function') {
+    return
+  }
+  window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT, { detail: { redirectTo } }))
+}
 
 export function getToken() {
   return sessionStorage.getItem(TOKEN_KEY)
@@ -26,6 +34,14 @@ export class ApiError extends Error {
   }
 }
 
+export class AuthError extends ApiError {
+  constructor(code, message, status, redirectTo = '/login') {
+    super(code, message, status)
+    this.name = 'AuthError'
+    this.redirectTo = redirectTo
+  }
+}
+
 function formatDetail(detail) {
   if (!Array.isArray(detail)) {
     return detail
@@ -41,8 +57,9 @@ function formatDetail(detail) {
 export async function request(path, options = {}) {
   const token = getToken()
   const headers = new Headers(options.headers || {})
-  headers.set('Content-Type', 'application/json')
-
+  if (!(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json')
+  }
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
   }
@@ -57,33 +74,25 @@ export async function request(path, options = {}) {
   if (response.status === 401 && path !== '/login') {
     clearToken()
     clearUser()
-    window.location.assign('/login')
-    throw new ApiError('session_expired', 'La sesión ha caducado. Vuelve a iniciar sesión', 401)
+    notifyAuthExpired('/login')
+    throw new AuthError('session_expired', 'La sesión ha caducado. Vuelve a iniciar sesión', 401)
   }
 
-  if (
-    response.status === 403 &&
-    body?.error?.code === 'account_inactive' &&
-    path !== '/login'
-  ) {
+  if (response.status === 403 && body?.error?.code === 'account_inactive' && path !== '/login') {
     clearToken()
     clearUser()
-    window.location.assign('/login')
-    throw new ApiError(
+    notifyAuthExpired('/login')
+    throw new AuthError(
       'account_inactive',
       'Tu cuenta está desactivada. Contacta con administración',
-      403,
+      403
     )
   }
 
   if (!response.ok) {
     const error = body?.error
     const message = error?.message || formatDetail(body?.detail) || 'Error inesperado'
-    throw new ApiError(
-      error?.code || 'unknown_error',
-      message,
-      response.status,
-    )
+    throw new ApiError(error?.code || 'unknown_error', message, response.status)
   }
 
   return body
@@ -93,6 +102,13 @@ export function postJson(path, data) {
   return request(path, {
     method: 'POST',
     body: JSON.stringify(data),
+  })
+}
+
+export function postForm(path, formData) {
+  return request(path, {
+    method: 'POST',
+    body: formData,
   })
 }
 

@@ -20,9 +20,7 @@ export function EmployeeFormDialogContent({
   const [fullName, setFullName] = useState(initialData?.fullName || '')
   const [email, setEmail] = useState(initialData?.email || '')
   const [temporaryPassword, setTemporaryPassword] = useState('')
-  const [departmentId, setDepartmentId] = useState(
-    initialData?.departmentId ?? null,
-  )
+  const [departmentId, setDepartmentId] = useState(initialData?.departmentId ?? null)
   const [role, setRole] = useState(initialData?.role || 'EMPLOYEE')
   const [validationError, setValidationError] = useState('')
   const [errorField, setErrorField] = useState(null)
@@ -42,8 +40,7 @@ export function EmployeeFormDialogContent({
     setValidationError(message)
   }
 
-  const handleRoleChange = (event) => {
-    const newRole = event.target.value
+  const handleRoleChange = (newRole) => {
     setRole(newRole)
     if (newRole === 'ADMIN') {
       setDepartmentId(null)
@@ -103,13 +100,8 @@ export function EmployeeFormDialogContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="employeeModalTitle"
-      onClick={(event) => event.stopPropagation()}
     >
-      <EmployeeModalHeader
-        isCreate={isCreate}
-        onClose={onClose}
-        isSubmitting={isSubmitting}
-      />
+      <EmployeeModalHeader isCreate={isCreate} onClose={onClose} isSubmitting={isSubmitting} />
 
       <form onSubmit={handleSubmit} className="employeeModalForm">
         <div className="employeeModalBody">
@@ -166,11 +158,7 @@ export function EmployeeFormDialogContent({
           />
         </div>
 
-        <EmployeeModalFooter
-          isCreate={isCreate}
-          isSubmitting={isSubmitting}
-          onClose={onClose}
-        />
+        <EmployeeModalFooter isCreate={isCreate} isSubmitting={isSubmitting} onClose={onClose} />
       </form>
     </div>
   )

@@ -37,9 +37,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    connectable = create_engine(
-        settings.migration_database_url, poolclass=pool.NullPool
-    )
+    connectable = create_engine(settings.migration_database_url, poolclass=pool.NullPool)
 
     with connectable.connect() as connection:
         context.configure(

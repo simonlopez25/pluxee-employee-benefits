@@ -26,9 +26,7 @@ TEST_EMAILS = (
 
 def _purge() -> None:
     with SessionLocal() as db:
-        department = db.scalar(
-            select(Department).where(Department.name == DEPARTMENT_NAME)
-        )
+        department = db.scalar(select(Department).where(Department.name == DEPARTMENT_NAME))
         statement = select(User).where(User.email.in_(TEST_EMAILS))
         if department is not None:
             statement = select(User).where(
@@ -61,9 +59,7 @@ def department():
 
 @pytest.fixture()
 def admin_headers(auth_headers, user_factory) -> dict[str, str]:
-    admin = user_factory(
-        ADMIN_EMAIL, full_name="Test Admin", role="ADMIN", department_id=None
-    )
+    admin = user_factory(ADMIN_EMAIL, full_name="Test Admin", role="ADMIN", department_id=None)
     return auth_headers(admin)
 
 
@@ -115,9 +111,7 @@ def test_register_employee_creates_account_with_security_defaults(
 def test_register_duplicate_email_returns_409(
     client: TestClient, department, admin_headers
 ) -> None:
-    first = client.post(
-        "/api/users", headers=admin_headers, json=_payload(department["id"])
-    )
+    first = client.post("/api/users", headers=admin_headers, json=_payload(department["id"]))
     assert first.status_code == 201
 
     second = client.post(
@@ -134,9 +128,7 @@ def test_register_duplicate_email_returns_409(
 def test_register_unknown_department_returns_404(
     client: TestClient, department, admin_headers
 ) -> None:
-    response = client.post(
-        "/api/users", headers=admin_headers, json=_payload(99999)
-    )
+    response = client.post("/api/users", headers=admin_headers, json=_payload(99999))
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
@@ -151,18 +143,14 @@ def test_register_inactive_department_returns_404(
         dept.is_active = False
         db.commit()
 
-    response = client.post(
-        "/api/users", headers=admin_headers, json=_payload(department["id"])
-    )
+    response = client.post("/api/users", headers=admin_headers, json=_payload(department["id"]))
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
     assert _stored_user(EMPLOYEE_EMAIL) is None
 
 
-def test_register_requires_department(
-    client: TestClient, department, admin_headers
-) -> None:
+def test_register_requires_department(client: TestClient, department, admin_headers) -> None:
     payload = _payload(department["id"])
     del payload["department_id"]
 
@@ -184,9 +172,7 @@ def test_register_rejects_short_temporary_password(
     assert _stored_user(EMPLOYEE_EMAIL) is None
 
 
-def test_register_rejects_invalid_email(
-    client: TestClient, department, admin_headers
-) -> None:
+def test_register_rejects_invalid_email(client: TestClient, department, admin_headers) -> None:
     response = client.post(
         "/api/users",
         headers=admin_headers,
@@ -196,9 +182,7 @@ def test_register_rejects_invalid_email(
     assert response.status_code == 422
 
 
-def test_register_without_token_returns_401(
-    client: TestClient, department
-) -> None:
+def test_register_without_token_returns_401(client: TestClient, department) -> None:
     response = client.post("/api/users", json=_payload(department["id"]))
 
     assert response.status_code == 401
@@ -223,9 +207,7 @@ def test_register_as_employee_returns_403(
 def test_registered_employee_must_change_password_on_login(
     client: TestClient, department, admin_headers
 ) -> None:
-    created = client.post(
-        "/api/users", headers=admin_headers, json=_payload(department["id"])
-    )
+    created = client.post("/api/users", headers=admin_headers, json=_payload(department["id"]))
     assert created.status_code == 201
 
     login = client.post(

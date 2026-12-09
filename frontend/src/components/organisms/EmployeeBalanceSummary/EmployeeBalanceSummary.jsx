@@ -20,11 +20,7 @@ export function EmployeeBalanceSummary({ balance }) {
         </strong>
 
         <div className="employee-balance-summary__progress-wrapper">
-          <ProgressBar
-            value={ratio * 100}
-            showLabel={false}
-            variant="inverted"
-          />
+          <ProgressBar value={ratio * 100} showLabel={false} variant="inverted" />
         </div>
 
         <div className="employee-balance-summary__metrics">

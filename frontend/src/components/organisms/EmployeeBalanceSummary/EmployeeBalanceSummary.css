@@ -1,7 +1,7 @@
 .employee-balance-summary__hero {
-  background: #221c46;
-  color: #ffffff;
-  border-radius: 16px;
+  background: var(--colorIndigo);
+  color: var(--colorWhite);
+  border-radius: var(--radiusLg);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -9,15 +9,15 @@
 }
 
 .employee-balance-summary__label {
-  font-size: 0.85rem;
+  font-size: var(--fs-base);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #c9c6e2;
+  color: var(--colorTextOnIndigoSoft);
 }
 
 .employee-balance-summary__amount {
-  font-size: 2.25rem;
-  color: #ffffff;
+  font-size: var(--fs-5xl);
+  color: var(--colorWhite);
   line-height: 1;
 }
 
@@ -37,13 +37,13 @@
 
 .employee-balance-summary__metric-label {
   display: block;
-  font-size: 0.75rem;
-  color: #c9c6e2;
+  font-size: var(--fs-sm);
+  color: var(--colorTextOnIndigoSoft);
 }
 
 .employee-balance-summary__metric-value {
   display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--colorWhite);
 }

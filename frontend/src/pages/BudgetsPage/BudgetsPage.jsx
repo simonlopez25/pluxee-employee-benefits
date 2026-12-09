@@ -64,9 +64,7 @@ export function BudgetsPage() {
       setIsGlobalModalOpen(false)
       refetch()
     } catch (error) {
-      setGlobalApiError(
-        error.message || 'Error al guardar el presupuesto global'
-      )
+      setGlobalApiError(error.message || 'Error al guardar el presupuesto global')
     } finally {
       setIsSubmittingGlobal(false)
     }
@@ -92,18 +90,10 @@ export function BudgetsPage() {
     setIsSubmittingDept(true)
     setDeptApiError(null)
     try {
-      await saveDepartmentBudget(
-        selectedDeptForModal.departmentId,
-        selectedPeriod,
-        allocatedAmount
-      )
+      await saveDepartmentBudget(selectedDeptForModal.departmentId, selectedPeriod, allocatedAmount)
 
       if (Array.isArray(references) && references.length > 0) {
-        await saveBenefitReferences(
-          selectedDeptForModal.departmentId,
-          selectedPeriod,
-          references
-        )
+        await saveBenefitReferences(selectedDeptForModal.departmentId, selectedPeriod, references)
       }
 
       setSuccessMessage(
@@ -113,9 +103,7 @@ export function BudgetsPage() {
       setSelectedDeptForModal(null)
       refetch()
     } catch (error) {
-      setDeptApiError(
-        error.message || 'Error al guardar el presupuesto del departamento'
-      )
+      setDeptApiError(error.message || 'Error al guardar el presupuesto del departamento')
     } finally {
       setIsSubmittingDept(false)
     }
