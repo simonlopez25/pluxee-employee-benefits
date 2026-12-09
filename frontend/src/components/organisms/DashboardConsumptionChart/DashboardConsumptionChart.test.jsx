@@ -56,4 +56,12 @@ describe('DashboardConsumptionChart', () => {
 
     expect(screen.getByText('Sin consumo registrado este mes.')).toBeInTheDocument()
   })
+
+  it('muestra los céntimos en el tooltip cuando el importe no es entero', () => {
+    render(
+      <DashboardConsumptionChart items={[{ benefitId: 1, benefitName: 'Comida', amount: 62.5 }]} />
+    )
+
+    expect(screen.getByText('total : 62,50 €')).toBeInTheDocument()
+  })
 })

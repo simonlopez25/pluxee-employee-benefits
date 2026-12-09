@@ -7,8 +7,10 @@ const formatTick = (value) =>
     ? String(value)
     : value.toLocaleString('es-ES', { maximumFractionDigits: 1 })
 
-const formatWholeAmount = (amount) =>
-  formatCurrency(amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+const formatTooltipAmount = (amount) => {
+  const digits = Number.isInteger(amount) ? 0 : 2
+  return formatCurrency(amount, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+}
 
 export function DashboardConsumptionChart({ items = [] }) {
   const bars = buildChartBars(items)
@@ -48,7 +50,7 @@ export function DashboardConsumptionChart({ items = [] }) {
                         {bar.benefitName}
                       </span>
                       <span className="dashboardChartTooltipValue">
-                        total : {formatWholeAmount(bar.amount)}
+                        total : {formatTooltipAmount(bar.amount)}
                       </span>
                     </div>
                   </div>
