@@ -1,9 +1,18 @@
 import { formatCurrency } from '../../../utils/format'
-import { buildChartBars } from './dashboardChartFormatters'
+import { buildAxisTicks, buildChartBars } from './dashboardChartFormatters'
 import './DashboardConsumptionChart.css'
+
+const formatTick = (value) =>
+  Number.isInteger(value)
+    ? String(value)
+    : value.toLocaleString('es-ES', { maximumFractionDigits: 1 })
+
+const formatWholeAmount = (amount) =>
+  formatCurrency(amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
 
 export function DashboardConsumptionChart({ items = [] }) {
   const bars = buildChartBars(items)
+  const ticks = buildAxisTicks(items)
 
   return (
     <section className="dashboardChart" aria-label="Consumo por categoría">
@@ -14,30 +23,41 @@ export function DashboardConsumptionChart({ items = [] }) {
       {bars.length === 0 ? (
         <p className="dashboardChartEmpty">Sin consumo registrado este mes.</p>
       ) : (
-        <ul className="dashboardChartBars">
-          {bars.map((bar) => (
-            <li key={bar.benefitId} className="dashboardChartBarItem">
-              <span className="dashboardChartBarValue">
-                {formatCurrency(bar.amount, { style: 'decimal' })}
+        <div className="dashboardChartBody">
+          <div className="dashboardChartAxis" aria-hidden="true">
+            {ticks.map((tick) => (
+              <span key={tick} className="dashboardChartTick">
+                {formatTick(tick)}
               </span>
-              <svg
-                className="dashboardChartBarSvg"
-                viewBox="0 0 10 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <rect
-                  className="dashboardChartBarRect"
-                  x="0"
-                  y={100 - bar.heightPercent}
-                  width="10"
-                  height={bar.heightPercent}
-                />
-              </svg>
-              <span className="dashboardChartBarLabel">{bar.benefitName}</span>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+
+          <div className="dashboardChartPlot">
+            <ul className="dashboardChartBars">
+              {bars.map((bar) => (
+                <li key={bar.benefitId} className="dashboardChartBarItem">
+                  <div className="dashboardChartBarArea">
+                    <span className="dashboardChartBarHighlight" aria-hidden="true" />
+                    <div
+                      className="dashboardChartBar"
+                      style={{ height: `${bar.heightPercent}%` }}
+                      aria-hidden="true"
+                    />
+                    <div className="dashboardChartTooltip">
+                      <span className="dashboardChartTooltipName" aria-hidden="true">
+                        {bar.benefitName}
+                      </span>
+                      <span className="dashboardChartTooltipValue">
+                        total : {formatWholeAmount(bar.amount)}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="dashboardChartBarLabel">{bar.benefitName}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       )}
     </section>
   )

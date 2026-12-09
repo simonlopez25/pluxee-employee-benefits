@@ -7,12 +7,12 @@ afterEach(() => {
 })
 
 describe('DashboardConsumptionChart', () => {
-  it('pinta una barra por beneficio, de mayor a menor, con su importe', () => {
+  it('pinta una barra por beneficio en el orden recibido, con su importe en el tooltip', () => {
     const { container } = render(
       <DashboardConsumptionChart
         items={[
           { benefitId: 1, benefitName: 'Comida', amount: 100 },
-          { benefitId: 2, benefitName: 'Transporte', amount: 300 },
+          { benefitId: 2, benefitName: 'Transporte', amount: 400 },
         ]}
       />
     )
@@ -20,17 +20,33 @@ describe('DashboardConsumptionChart', () => {
     const labels = [...container.querySelectorAll('.dashboardChartBarLabel')].map(
       (label) => label.textContent
     )
-    expect(labels).toEqual(['Transporte', 'Comida'])
-    expect(screen.getByText('300,00')).toBeInTheDocument()
-    expect(screen.getByText('100,00')).toBeInTheDocument()
+    expect(labels).toEqual(['Comida', 'Transporte'])
+    expect(screen.queryByText('100,00')).not.toBeInTheDocument()
+    expect(screen.queryByText('400,00')).not.toBeInTheDocument()
+    expect(screen.getByText('total : 100 €')).toBeInTheDocument()
+    expect(screen.getByText('total : 400 €')).toBeInTheDocument()
   })
 
-  it('la barra más alta ocupa todo el alto del gráfico', () => {
-    const { container } = render(
-      <DashboardConsumptionChart items={[{ benefitId: 1, benefitName: 'Comida', amount: 50 }]} />
+  it('pinta los ticks del eje Y', () => {
+    render(
+      <DashboardConsumptionChart
+        items={[
+          { benefitId: 1, benefitName: 'Comida', amount: 100 },
+          { benefitId: 2, benefitName: 'Transporte', amount: 400 },
+        ]}
+      />
     )
 
-    expect(container.querySelector('rect')).toHaveAttribute('height', '100')
+    expect(screen.getByText('400')).toBeInTheDocument()
+    expect(screen.getByText('0')).toBeInTheDocument()
+  })
+
+  it('la barra con máximo redondo ocupa todo el alto del área de trazado', () => {
+    const { container } = render(
+      <DashboardConsumptionChart items={[{ benefitId: 1, benefitName: 'Comida', amount: 100 }]} />
+    )
+
+    expect(container.querySelector('.dashboardChartBar')).toHaveStyle({ height: '100%' })
   })
 
   it('muestra un mensaje si no hay consumo', () => {
