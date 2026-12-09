@@ -144,7 +144,7 @@ async def create_expense(
         created_at=expense.created_at,
         attachments=attachments,
     )
-    
+
 def list_my_expenses(
     db: Session,
     *,
@@ -182,6 +182,6 @@ def list_my_expenses(
             created_at=expense.created_at,
         )
         for expense, benefit_name in db.execute(statement)
-    ]  
-    
-    
+    ]
+
+

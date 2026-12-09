@@ -65,7 +65,7 @@ class ExpenseResponse(BaseModel):
     attachments: list[AttachmentResponse] = Field(
         description="Justificantes adjuntos al gasto"
     )
-    
+
 class ExpenseHistoryItemResponse(BaseModel):
     """Fila del historial de gastos del empleado, sin justificantes."""
 
@@ -96,4 +96,4 @@ class ExpenseHistoryItemResponse(BaseModel):
     rejection_reason: str | None = Field(
         default=None, description="Motivo del rechazo si la RR. HH. lo denegó"
     )
-    created_at: datetime = Field(description="Momento en que se registró")    
+    created_at: datetime = Field(description="Momento en que se registró")
