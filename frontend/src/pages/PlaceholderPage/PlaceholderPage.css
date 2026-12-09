@@ -50,3 +50,13 @@
   font-size: var(--fs-base);
   color: var(--colorTextSecondary);
 }
+
+.placeholderPageStandalone {
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .placeholderPageStandalone {
+    padding: 16px;
+  }
+}

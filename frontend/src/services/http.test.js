@@ -4,6 +4,7 @@ import {
   AuthError,
   clearToken,
   getToken,
+  postForm,
   postJson,
   request,
   requestBlob,
@@ -205,5 +206,25 @@ describe('requestBlob', () => {
     expect(err).toBeInstanceOf(ApiError)
     expect(err.status).toBe(403)
     expect(err.message).toBe('Acceso denegado')
+  })
+})
+
+describe('postForm', () => {
+  it('envía FormData sin forzar Content-Type y conserva Authorization', async () => {
+    setToken('abc123')
+    fetchMock.mockResolvedValue(jsonResponse(201, { id: 7 }))
+
+    const form = new FormData()
+    form.append('description', 'Prueba')
+
+    const data = await postForm('/expenses', form)
+
+    expect(data).toEqual({ id: 7 })
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/expenses')
+    expect(opts.method).toBe('POST')
+    expect(opts.body).toBe(form)
+    expect(opts.headers.get('Content-Type')).toBeNull()
+    expect(opts.headers.get('Authorization')).toBe('Bearer abc123')
   })
 })

@@ -231,13 +231,21 @@ cd backend
 
 Migraciones de base de datos con **Alembic**: ver [backend/README.md](backend/README.md).
 
+## Convenciones de idioma
+
+**Los comentarios y los docstrings se escriben en español.** Son la parte del
+código que se lee para entenderlo, y todo el equipo escribe en español.
+
+El resto va en inglés: nombres de funciones, variables, rutas y mensajes de
+commit (estos últimos los exige el guardián, ver paso 9 de la checklist).
+
 ## Metodología UI y Frontend
 
 El frontend sigue **Atomic Design** organizado en carpetas modulares por componente (cada componente agrupa su `.jsx` y su `.css`; las importaciones apuntan al archivo, sin barriles `index.js`).
 
 Ver detalle en [frontend/src/components/README.md](frontend/src/components/README.md).
 
-### Catálogo de Beneficios (HU-09 / PEB-48)
+### Catálogo de Beneficios
 
 La pantalla principal de administración de beneficios incluye:
 
@@ -251,9 +259,9 @@ La pantalla principal de administración de beneficios incluye:
    * Filtros rápidos por estado con contadores dinámicos: *Todos*, *Activos*, *Inactivos*, *Básicos*.
    * Cuadrícula responsiva de tarjetas (`BenefitCard`) con badges de estado, atenuación visual para inactivos, acción rápida de activación/desactivación sin borrado físico y botón de edición.
    * Modal de formulario (`BenefitFormModal`) para crear y editar beneficios con validación en cliente y captura de errores del backend (especialmente `409 Conflict` cuando el nombre ya existe).
-   * Contenedor inferior preparado para la integración de paquetes (**HU-10**).
+   * Contenedor inferior preparado para la integración de paquetes.
 
-### Gestión de Presupuestos (HU-11 / PEB-19)
+### Gestión de Presupuestos
 
 La vista de control presupuestario (`/budgets`) permite gestionar techos de gasto y reparto por departamento:
 
@@ -269,7 +277,7 @@ La vista de control presupuestario (`/budgets`) permite gestionar techos de gast
    * Badges de estado (*"Sin asignar"*) para departamentos aún no dotados de presupuesto en el mes seleccionado.
    * Modal (`DepartmentBudgetModal`) para asignar o reajustar presupuesto departamental (limitado por el remanente global) y definir referencias orientativas por beneficio con validación informativa.
 
-### Gestión de Empleados (HU-08 / PEB-16)
+### Gestión de Empleados
 
 La vista de administración de plantilla (`/employees`) permite la gestión de usuarios y su ciclo de vida:
 
@@ -286,6 +294,32 @@ La vista de administración de plantilla (`/employees`) permite la gestión de u
    * Desactivación segura (`PATCH /api/users/{id}/deactivate`): marca `is_active = False` y registra la fecha de baja en UTC sin borrar el registro ni perder históricos.
    * Protección contra auto-baja: el administrador actual no puede darse de baja a sí mismo.
    * Revocación de sesión en caliente: si un usuario dado de baja realiza una petición, `http.js` captura el error 403 `account_inactive`, borra el token de sesión y lo redirige a login.
+
+### Gastos de empleados
+
+El empleado registra un gasto contra el saldo de sus paquetes desde **Registrar
+gasto** (`/employee/expenses/new`); **Historial de gastos** apunta a la misma zona de
+navegación y se irá completando con la consulta del histórico.
+
+1. **Carga**: `useMyBalance` trae el saldo del mes desde `GET /api/balance/me` y la
+   pantalla ofrece los beneficios disponibles en un `CustomSelect`, junto al importe,
+   la fecha, el comercio y los justificantes.
+
+2. **Validación en cliente**: importe mayor que 0, fecha limitada al mes en curso,
+   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 5 MB.
+   Los ficheros se revisan por tipo y tamaño y se pueden descartar antes de enviar.
+
+3. **Envío**: `expenseService.createExpense` monta un `FormData` y lo envía con
+   `postForm('/expenses', ...)`. `http.js` no fuerza el `Content-Type` cuando el body
+   es un `FormData` —deja que el navegador incluya su boundary— y mantiene la cabecera
+   `Authorization`.
+
+4. **Respuesta**: en éxito se confirma que el gasto queda pendiente de revisión por
+   RR.HH. y el formulario se resetea; en error se muestra el mensaje que devuelve la
+   API.
+
+La imputación del importe entre los paquetes que cubren el beneficio se detalla en la
+documentación del backend.
 
 ### Flujo de comunicación completa
 

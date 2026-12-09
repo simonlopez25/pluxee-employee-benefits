@@ -248,6 +248,14 @@ export function Icon({ name, size = 20, className = '' }) {
           <path d="M21 12a9 9 0 1 1-6.219-8.56" />
         </svg>
       )
+    case 'upload':
+      return (
+        <svg {...iconProps}>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="M17 8l-5-5-5 5" />
+          <path d="M12 3v12" />
+        </svg>
+      )
     default:
       return (
         <svg {...iconProps}>

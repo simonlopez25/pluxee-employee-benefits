@@ -45,6 +45,7 @@ venv/
 .coverage
 .coverage.*
 .neon
+backend/uploads/
 .coverage
 *.cover
 htmlcov/

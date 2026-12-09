@@ -43,7 +43,7 @@ class UserCreate(BaseModel):
         ),
     )
     department_id: int = Field(
-        description="Id del departamento (grupo) asignado",
+        description="Id del departamento asignado",
     )
 
     @field_validator("email")
