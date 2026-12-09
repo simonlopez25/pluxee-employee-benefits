@@ -12,10 +12,16 @@
 
 .dashboardHeaderTitle {
   margin: 0;
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-3xl);
   font-weight: var(--fw-bold);
   color: var(--colorIndigo);
   letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .dashboardHeaderTitle {
+    font-size: 30px;
+  }
 }
 
 .dashboardHeaderSubtitle {

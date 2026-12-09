@@ -1,6 +1,6 @@
 .dashboardDepartments {
   background-color: var(--colorWhite);
-  border: 1px solid var(--colorBorderSubtle);
+  border: 1px solid var(--colorBorder);
   border-radius: var(--radiusLg);
   padding: 20px;
   box-shadow: 0 1px 3px var(--colorBlack4);
@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
 
 .dashboardDepartmentsTitle {
@@ -32,7 +32,7 @@
 }
 
 .dashboardDepartmentsLink:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .dashboardDepartmentsList {
