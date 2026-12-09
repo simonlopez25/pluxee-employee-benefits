@@ -160,17 +160,19 @@ Las fechas de `period` se normalizan automáticamente al día 1 del mes (ej. `20
 ### Registro de gastos
 
 `POST /api/expenses` acepta `multipart/form-data` con `benefit_id`, `amount`,
-`expense_date`, `description` y uno o varios `files` (PDF, PNG o JPEG, hasta 5 MB
-por fichero).
+`expense_date`, `description` y uno o varios `files` (PDF, PNG o JPEG, hasta 1,5 MB
+por fichero y 4 MB en total, para no superar el límite de 4.5 MB por petición
+de Vercel).
 
 Antes de escribir nada se comprueba que el beneficio esté activo, que el importe sea
 mayor que 0, que la fecha caiga dentro del mes en curso y que el saldo disponible del
 empleado alcance; si no, devuelve `400` con el motivo.
 
-Los justificantes se guardan en `uploads/` y sus metadatos en `attachments`. El gasto
-se crea en estado `PENDING` junto con sus imputaciones en `expense_allocations` dentro
-de una única transacción: si algo falla, se revierte el conjunto y se eliminan los
-ficheros ya escritos en disco.
+Los justificantes se guardan en la columna `content` (bytea) de `attachments`,
+junto con sus metadatos; no se escribe nada en disco, porque en Vercel el
+sistema de archivos de la función es de solo lectura. El gasto se crea en
+estado `PENDING` junto con sus imputaciones en `expense_allocations` dentro de
+una única transacción: si algo falla, se revierte el conjunto.
 
 ### Reparto del gasto entre paquetes
 

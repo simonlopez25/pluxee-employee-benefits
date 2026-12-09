@@ -8,8 +8,10 @@ import { ApiError } from '../../services/http'
 import './ExpenseFormPage.css'
 
 const MAX_FILES = 3
-const MAX_BYTES = 5 * 1024 * 1024
+const MAX_BYTES = 1.5 * 1024 * 1024
 const MAX_MB = MAX_BYTES / 1048576
+const TOTAL_BYTES = 4 * 1024 * 1024
+const TOTAL_MB = TOTAL_BYTES / 1048576
 const DESCRIPTION_MAX = 200
 const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg']
 const ACCEPT = '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg'
@@ -75,6 +77,9 @@ export function ExpenseFormPage() {
     }
     if (files.length === 0) errors.files = 'Adjunta al menos un justificante'
     else if (files.length > MAX_FILES) errors.files = `Máximo ${MAX_FILES} justificantes`
+    else if (files.reduce((sum, file) => sum + file.size, 0) > TOTAL_BYTES) {
+      errors.files = `Los justificantes suman más de ${TOTAL_MB} MB en total`
+    }
 
     return errors
   }
@@ -293,7 +298,7 @@ export function ExpenseFormPage() {
               </label>
             </div>
             <p id="expenseFilesHint" className="expense-form__hint">
-              PDF, PNG o JPEG. Máximo {MAX_FILES} ficheros de {MAX_MB} MB.
+              PDF, PNG o JPEG. Máximo {MAX_FILES} ficheros de {MAX_MB} MB y {TOTAL_MB} MB en total.
             </p>
             {fieldErrors.files && (
               <span id="expenseFilesError" className="expense-form__error" role="alert">
