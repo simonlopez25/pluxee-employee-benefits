@@ -1,18 +1,23 @@
 export const formatCurrency = (amount, options = {}) => {
   const num = typeof amount === 'string' ? Number(amount) : amount
-  const { currency = 'EUR', style = 'currency' } = options
+  const {
+    currency = 'EUR',
+    style = 'currency',
+    minimumFractionDigits,
+    maximumFractionDigits,
+  } = options
 
   if (style === 'decimal') {
     return num.toLocaleString('es-ES', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: minimumFractionDigits ?? 2,
+      maximumFractionDigits: maximumFractionDigits ?? 2,
     })
   }
 
   return num.toLocaleString('es-ES', {
     style,
     currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: minimumFractionDigits ?? 2,
+    maximumFractionDigits: maximumFractionDigits ?? 2,
   })
 }
