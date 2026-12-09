@@ -1,7 +1,12 @@
-<img width="2172" height="724" alt="Plataforma Pluxee de beneficios laborales" src="https://github.com/user-attachments/assets/fcad27ef-6ff8-46df-88c8-d176b007d153" />
+<!-- Banner Principal -->
+  <img src="https://github.com/user-attachments/assets/fcad27ef-6ff8-46df-88c8-d176b007d153" alt="Banner Pluxee Beneficios" width="100%" />
+<div align="center">
+ 
 
+  <br/>
 
-
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=21&pause=1000&color=1CE86B¢er=true&vCenter=true&width=850&lines=Digitalizando+la+experiencia+de+beneficios+corporativos;Comida+%7C+Transporte+%7C+Guarderia+%7C+Bienestar+integral;Gestion+agil%2C+flexible+y+100%25+pensada+para+las+personas;Impulsando+el+compromiso+y+el+valor+de+cada+equipo" alt="Typing SVG" />
+</div>
 
 # Pluxee Employee Benefits
 
@@ -306,7 +311,7 @@ navegación y se irá completando con la consulta del histórico.
    la fecha, el comercio y los justificantes.
 
 2. **Validación en cliente**: importe mayor que 0, fecha limitada al mes en curso,
-   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 5 MB.
+   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 1,5 MB.
    Los ficheros se revisan por tipo y tamaño y se pueden descartar antes de enviar.
 
 3. **Envío**: `expenseService.createExpense` monta un `FormData` y lo envía con
@@ -363,13 +368,13 @@ Frontend (localhost:5173)
       <a href="https://github.com/oscarperezGR">GitHub</a>
     </td>
     <td align="center" width="20%">
-      <a href="https://github.com/Marisa-Ruiz">
-        <img src="https://github.com/Marisa-Ruiz.png" width="90" height="90" alt="Marisa Ruiz Torres" />
+      <a href="https://github.com/mry-rt">
+        <img src="https://github.com/mry-rt.png" width="90" height="90" alt="Marisa Ruiz Torres" />
       </a>
       <br />
       <sub><b>Marisa Ruiz Torres</b></sub>
       <br />
-      <a href="https://github.com/Marisa-Ruiz">GitHub</a>
+      <a href="https://github.com/mry-rt">GitHub</a>
     </td>
     <td align="center" width="20%">
       <a href="https://github.com/margaritabellidoroig">
@@ -382,3 +387,17 @@ Frontend (localhost:5173)
     </td>
   </tr>
 </table>
+
+---
+
+<div align="center">
+  <sub>
+    🎓 <strong>Proyecto Pedagógico:</strong> Aplicación desarrollada únicamente con fines educativos y de formación técnica.<br />
+    Todas las marcas comerciales y referencias visuales pertenecen a sus respectivos propietarios y se utilizan sin ánimo de lucro.<br /><br />
+    © 2026 • Equipo de Desarrollo Full Stack
+  </sub>
+</div>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:221144,50:1CE86B,100:221144&height=130§ion=footer&animation=twinkling" width="100%" alt="Footer Pluxee" />
+</div>

@@ -187,15 +187,16 @@ INSERT INTO expense_allocations (id, expense_id, employee_assignment_id, package
 
 
 -- ---------------------------------------------------------------------
--- 8. Justificantes (solo la ruta; los archivos no existen en estos datos de prueba)
+-- 8. Justificantes (el contenido es solo la cabecera del formato: son datos
+--    de prueba, no justificantes reales)
 -- ---------------------------------------------------------------------
-INSERT INTO attachments (id, expense_id, storage_path, original_name, mime_type, uploaded_at) VALUES
-    (1, 1, 'uploads/2026/11/expense_1_abono_tren.pdf',      'abono_tren_noviembre.pdf', 'application/pdf', '2026-11-03 09:15:00+01'),
-    (2, 2, 'uploads/2026/11/expense_2_ticket.jpg',          'ticket_restaurante.jpg',   'image/jpeg',      '2026-11-05 14:40:00+01'),
-    (3, 3, 'uploads/2026/11/expense_3_ticket.jpg',          'ticket_cena.jpg',          'image/jpeg',      '2026-11-07 22:10:00+01'),
-    (4, 4, 'uploads/2026/11/expense_4_proforma.pdf',        'proforma_curso_python.pdf','application/pdf', '2026-11-10 12:00:00+01'),
-    (5, 5, 'uploads/2026/11/expense_5_guarderia.pdf',       'recibo_guarderia.pdf',     'application/pdf', '2026-11-02 08:30:00+01'),
-    (6, 6, 'uploads/2026/11/expense_6_ticket.png',          'ticket_desayuno.png',      'image/png',       '2026-11-12 10:20:00+01');
+INSERT INTO attachments (id, expense_id, content, original_name, mime_type, uploaded_at) VALUES
+    (1, 1, '\x255044462d'::bytea,          'abono_tren_noviembre.pdf', 'application/pdf', '2026-11-03 09:15:00+01'),
+    (2, 2, '\xffd8ff'::bytea,              'ticket_restaurante.jpg',   'image/jpeg',      '2026-11-05 14:40:00+01'),
+    (3, 3, '\xffd8ff'::bytea,              'ticket_cena.jpg',          'image/jpeg',      '2026-11-07 22:10:00+01'),
+    (4, 4, '\x255044462d'::bytea,          'proforma_curso_python.pdf','application/pdf', '2026-11-10 12:00:00+01'),
+    (5, 5, '\x255044462d'::bytea,          'recibo_guarderia.pdf',     'application/pdf', '2026-11-02 08:30:00+01'),
+    (6, 6, '\x89504e470d0a1a0a'::bytea,    'ticket_desayuno.png',      'image/png',       '2026-11-12 10:20:00+01');
 
 
 -- ---------------------------------------------------------------------

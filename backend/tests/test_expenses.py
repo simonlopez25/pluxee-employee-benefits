@@ -7,7 +7,6 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
 
-from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.security import create_access_token, hash_password
 from app.main import app
@@ -49,13 +48,6 @@ def _delete_test_data() -> None:
         )
         expense_ids = select(Expense.id).where(Expense.user_id.in_(test_users))
 
-        storage_paths = list(
-            db.scalars(
-                select(Attachment.storage_path).where(
-                    Attachment.expense_id.in_(expense_ids)
-                )
-            )
-        )
         db.execute(
             delete(ExpenseAllocation).where(
                 ExpenseAllocation.expense_id.in_(expense_ids)
@@ -81,9 +73,6 @@ def _delete_test_data() -> None:
         db.execute(delete(User).where(User.id.in_(test_users)))
         db.execute(delete(Department).where(Department.id.in_(test_deps)))
         db.commit()
-
-    for path in storage_paths:
-        (settings.uploads_dir / path).unlink(missing_ok=True)
 
 
 @pytest.fixture(autouse=True)
@@ -370,7 +359,11 @@ def test_create_expense_persists_and_decreases_balance() -> None:
                 ExpenseAllocation.expense_id == body["id"]
             )
         )
+        attachment = db.scalar(
+            select(Attachment).where(Attachment.expense_id == body["id"])
+        )
     assert Decimal(allocated) == Decimal("30.00")
+    assert attachment.content == _PDF_BYTES
 
     after = client.get("/api/balance/me", headers=headers).json()
     assert Decimal(after["available_total"]) == (

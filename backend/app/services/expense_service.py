@@ -99,44 +99,40 @@ async def create_expense(
         # surface it as a 4xx validation error instead of an unhandled 500.
         raise ValidationError(str(exc)) from exc
 
-    stored = await expense_storage.store(files, date.today())
-    try:
-        expense = Expense(
-            user_id=user_id,
-            benefit_id=benefit.id,
-            amount=amount,
-            expense_date=expense_date,
-            description=description,
+    stored = await expense_storage.collect(files)
+
+    expense = Expense(
+        user_id=user_id,
+        benefit_id=benefit.id,
+        amount=amount,
+        expense_date=expense_date,
+        description=description,
+    )
+    db.add(expense)
+    db.flush()
+    attachments = [
+        Attachment(
+            expense_id=expense.id,
+            content=item.content,
+            original_name=item.original_name,
+            mime_type=item.mime_type,
         )
-        db.add(expense)
-        db.flush()
-        attachments = [
-            Attachment(
+        for item in stored
+    ]
+    db.add_all(attachments)
+    db.add_all(
+        [
+            ExpenseAllocation(
                 expense_id=expense.id,
-                storage_path=item.storage_path,
-                original_name=item.original_name,
-                mime_type=item.mime_type,
+                employee_assignment_id=assignment_ids[package_id],
+                package_id=package_id,
+                benefit_id=benefit.id,
+                amount=share,
             )
-            for item in stored
+            for package_id, share in shares
         ]
-        db.add_all(attachments)
-        db.add_all(
-            [
-                ExpenseAllocation(
-                    expense_id=expense.id,
-                    employee_assignment_id=assignment_ids[package_id],
-                    package_id=package_id,
-                    benefit_id=benefit.id,
-                    amount=share,
-                )
-                for package_id, share in shares
-            ]
-        )
-        db.commit()
-    except Exception:
-        expense_storage.remove(stored)
-        db.rollback()
-        raise
+    )
+    db.commit()
 
     return ExpenseResponse(
         id=expense.id,
