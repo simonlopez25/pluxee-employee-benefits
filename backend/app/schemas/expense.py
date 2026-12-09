@@ -7,17 +7,6 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
-class ExpenseBase(BaseModel):
-    benefit_id: int
-    amount: Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)]
-    expense_date: date
-    description: Annotated[str, StringConstraints(min_length=1, max_length=200)]
-
-
-class ExpenseCreate(ExpenseBase):
-    pass
-
-
 class ExpenseUpdate(BaseModel):
     benefit_id: int | None = None
     amount: Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)] | None = None
@@ -34,31 +23,70 @@ class ExpenseReject(BaseModel):
 
 
 class AttachmentResponse(BaseModel):
-    id: int
-    expense_id: int
-    storage_path: str
-    original_name: str
-    mime_type: str
-    uploaded_at: datetime
+    """Justificante adjunto a un gasto."""
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(
+        from_attributes=True,
+        json_schema_extra={
+            "example": {
+                "id": 1,
+                "original_name": "ticket_restaurante.pdf",
+                "mime_type": "application/pdf",
+                "uploaded_at": "2026-11-20T13:45:00+00:00",
+            }
+        },
+    )
+
+    id: int = Field(description="Identificador único del justificante")
+    original_name: str = Field(description="Nombre original del fichero subido")
+    mime_type: str = Field(
+        description="Tipo del fichero (application/pdf, image/png o image/jpeg)"
+    )
+    uploaded_at: datetime = Field(description="Momento en que se subió")
 
 
 class ExpenseResponse(BaseModel):
-    id: int
-    user_id: int
-    benefit_id: int
-    amount: Decimal
-    expense_date: date
-    description: str
-    status: str
+    """Gasto registrado, pendiente de revisión por RR.HH."""
+
+    model_config = ConfigDict(
+        from_attributes=True,
+        json_schema_extra={
+            "example": {
+                "id": 1,
+                "user_id": 2,
+                "benefit_id": 1,
+                "amount": "10.00",
+                "expense_date": "2026-11-20",
+                "description": "Restaurante La Plaza",
+                "status": "PENDING",
+                "created_at": "2026-11-20T13:45:00+00:00",
+                "attachments": [
+                    {
+                        "id": 1,
+                        "original_name": "ticket_restaurante.pdf",
+                        "mime_type": "application/pdf",
+                        "uploaded_at": "2026-11-20T13:45:00+00:00",
+                    }
+                ],
+            }
+        },
+    )
+
+    id: int = Field(description="Identificador único del gasto")
+    user_id: int = Field(description="Identificador del empleado")
+    benefit_id: int = Field(description="Beneficio elegido (nunca el paquete)")
+    amount: Decimal = Field(description="Importe del gasto")
+    expense_date: date = Field(description="Fecha en la que se gastó")
+    description: str = Field(max_length=200, description="Comercio donde se realizó el gasto")
+    status: str = Field(description="PENDING, APPROVED o REJECTED")
     rejection_reason: str | None = None
     reviewed_by_id: int | None = None
     reviewed_at: datetime | None = None
-    created_at: datetime
-    attachments: list[AttachmentResponse] = []
-
-    model_config = ConfigDict(from_attributes=True)
+    created_at: datetime = Field(description="Momento en que se registró")
+    attachments: list[AttachmentResponse] = Field(
+        default_factory=list,
+        description="Justificantes adjuntos al gasto",
+    )
 
 
 class ExpenseDetailResponse(ExpenseResponse):

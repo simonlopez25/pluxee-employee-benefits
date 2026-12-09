@@ -13,6 +13,7 @@ import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
 import { AssignmentsPage } from '../pages/AssignmentsPage/AssignmentsPage'
 import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
 import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
+import { ExpenseFormPage } from '../pages/ExpenseFormPage/ExpenseFormPage'
 import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout'
 import { AuditLogsPage } from '../pages/AuditLogsPage/AuditLogsPage'
 import { ExpenseHistoryPage } from '../pages/ExpenseHistoryPage/ExpenseHistoryPage'
@@ -77,6 +78,17 @@ export function AppRoutes() {
           <Route element={<EmployeeLayout />}>
             <Route path="/employee" element={<EmployeeHomePage />} />
             <Route path="/employee/benefits" element={<EmployeePackagesPage />} />
+            <Route
+              path="/employee/expenses"
+              element={
+                <PlaceholderPage
+                  layout={null}
+                  title="Historial de gastos"
+                  description="Consulta el estado de tus gastos registrados."
+                />
+              }
+            />
+            <Route path="/employee/expenses/new" element={<ExpenseFormPage />} />
           </Route>
         </Route>
       </Route>

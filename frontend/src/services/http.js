@@ -57,8 +57,9 @@ function formatDetail(detail) {
 export async function request(path, options = {}) {
   const token = getToken()
   const headers = new Headers(options.headers || {})
-  headers.set('Content-Type', 'application/json')
-
+  if (!(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json')
+  }
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
   }
@@ -101,6 +102,13 @@ export function postJson(path, data) {
   return request(path, {
     method: 'POST',
     body: JSON.stringify(data),
+  })
+}
+
+export function postForm(path, formData) {
+  return request(path, {
+    method: 'POST',
+    body: formData,
   })
 }
 

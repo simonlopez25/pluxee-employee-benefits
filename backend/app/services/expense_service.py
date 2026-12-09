@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
-from sqlalchemy import select
+from fastapi import UploadFile
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.constants import UserRole
-from app.core.errors import AppError, NotFoundError
+from app.core.errors import AppError, NotFoundError, ValidationError
 from app.models import (
     Attachment,
     Benefit,
@@ -15,11 +16,9 @@ from app.models import (
     Expense,
     ExpenseAllocation,
     ExpenseHistory,
-    PackageBenefit,
     User,
 )
 from app.schemas.expense import (
-    ExpenseCreate,
     ExpenseDetailResponse,
     ExpenseHistoryResponse,
     ExpenseListResponse,
@@ -27,52 +26,159 @@ from app.schemas.expense import (
     ExpenseResponse,
     ExpenseUpdate,
 )
+from app.services import allocation, balance_service, expense_storage
 
+ZERO = Decimal("0.00")
+CENT = Decimal("0.01")
 EXPENSE_NOT_FOUND = "El gasto no existe"
-BENEFIT_NOT_FOUND = "El beneficio no existe"
-BENEFIT_INACTIVE = "El beneficio no estÃ¡ activo"
+BENEFIT_NOT_FOUND = "Beneficio no encontrado"
+BENEFIT_UNAVAILABLE = "Beneficio no disponible"
+INVALID_AMOUNT = "El importe debe ser mayor que 0"
+EMPTY_DESCRIPTION = "Indica el comercio donde realizaste el gasto"
+NO_BALANCE = "No tienes saldo restante"
+OUT_OF_PERIOD = "La fecha del gasto debe estar dentro del mes en curso"
 EXPENSE_ALREADY_REVIEWED = "El gasto ya ha sido revisado"
-INVALID_STATUS_TRANSITION = "TransiciÃ³n de estado no vÃ¡lida"
 REJECTION_REASON_REQUIRED = "El motivo de rechazo es obligatorio"
-UNAUTHORIZED_ACTION = "No tienes permisos para esta acciÃ³n"
-INSUFFICIENT_BALANCE = "Saldo insuficiente para el gasto"
-NO_ACTIVE_ASSIGNMENT = "No tienes asignaciÃ³n activa para este beneficio"
+UNAUTHORIZED_ACTION = "No tienes permisos para esta acción"
 
 
-def create_expense(db: Session, payload: ExpenseCreate, user_id: int) -> ExpenseResponse:
-    benefit = db.get(Benefit, payload.benefit_id)
+def _check_period(expense_date: date, period: date | None) -> None:
+    if period is None:
+        return
+    if (expense_date.year, expense_date.month) != (period.year, period.month):
+        raise ValidationError(OUT_OF_PERIOD)
+
+
+def _assignments_by_package(
+    db: Session, user_id: int, package_ids: list[int]
+) -> dict[int, int]:
+    if not package_ids:
+        return {}
+    rows = db.scalars(
+        select(EmployeeAssignment).where(
+            EmployeeAssignment.user_id == user_id,
+            EmployeeAssignment.package_id.in_(package_ids),
+            EmployeeAssignment.is_active.is_(True),
+        )
+    ).all()
+    return {row.package_id: row.id for row in rows}
+
+
+def _plan_expense_allocations(
+    db: Session,
+    *,
+    user_id: int,
+    benefit_id: int,
+    amount: Decimal,
+    expense_date: date,
+) -> tuple[list[tuple[int, Decimal]], dict[int, int]]:
+    benefit = db.get(Benefit, benefit_id)
     if benefit is None:
         raise NotFoundError(BENEFIT_NOT_FOUND)
     if not benefit.is_active:
-        raise AppError(BENEFIT_INACTIVE, status_code=400, code="benefit_inactive")
+        raise ValidationError(BENEFIT_UNAVAILABLE)
 
-    _validate_balance_and_assignment(db, user_id, benefit, payload.amount, payload.expense_date)
+    balance = balance_service.get_balance(db, user_id)
+    _check_period(expense_date, balance.period)
+
+    candidates = [
+        package
+        for package in balance.packages
+        if any(item.benefit_id == benefit.id for item in package.benefits)
+    ]
+    assignment_ids = _assignments_by_package(
+        db, user_id, [package.package_id for package in candidates]
+    )
+    packages = [
+        package
+        for package in candidates
+        if package.package_id in assignment_ids and package.available > ZERO
+    ]
+    total = sum((package.available for package in packages), ZERO)
+    if amount > total:
+        raise ValidationError(NO_BALANCE)
+
+    try:
+        shares = allocation.split_expense(packages, amount)
+    except ValueError as exc:
+        raise ValidationError(str(exc)) from exc
+
+    return shares, assignment_ids
+
+
+async def create_expense(
+    db: Session,
+    *,
+    user_id: int,
+    benefit_id: int,
+    amount: Decimal,
+    expense_date: date,
+    description: str,
+    files: list[UploadFile],
+) -> ExpenseResponse:
+    amount = amount.quantize(CENT, rounding=ROUND_HALF_UP)
+    if amount <= 0:
+        raise ValidationError(INVALID_AMOUNT)
+
+    description = description.strip()
+    if not description:
+        raise ValidationError(EMPTY_DESCRIPTION)
+
+    shares, assignment_ids = _plan_expense_allocations(
+        db,
+        user_id=user_id,
+        benefit_id=benefit_id,
+        amount=amount,
+        expense_date=expense_date,
+    )
+
+    stored = await expense_storage.collect(files)
 
     expense = Expense(
         user_id=user_id,
-        benefit_id=payload.benefit_id,
-        amount=payload.amount,
-        expense_date=payload.expense_date,
-        description=payload.description.strip(),
-        status="PENDING",
+        benefit_id=benefit_id,
+        amount=amount,
+        expense_date=expense_date,
+        description=description,
     )
     db.add(expense)
     db.flush()
 
-    _create_expense_allocations(db, expense, user_id, benefit)
-
-    history = ExpenseHistory(
-        expense_id=expense.id,
-        actor_id=user_id,
-        previous_status=None,
-        new_status="PENDING",
-        reason=None,
+    attachments = [
+        Attachment(
+            expense_id=expense.id,
+            content=item.content,
+            original_name=item.original_name,
+            mime_type=item.mime_type,
+        )
+        for item in stored
+    ]
+    db.add_all(attachments)
+    db.add_all(
+        [
+            ExpenseAllocation(
+                expense_id=expense.id,
+                employee_assignment_id=assignment_ids[package_id],
+                package_id=package_id,
+                benefit_id=benefit_id,
+                amount=share,
+            )
+            for package_id, share in shares
+        ]
     )
-    db.add(history)
-
+    db.add(
+        ExpenseHistory(
+            expense_id=expense.id,
+            actor_id=user_id,
+            previous_status=None,
+            new_status="PENDING",
+            reason=None,
+        )
+    )
     db.commit()
     db.refresh(expense)
-    return to_response(expense, db)
+
+    return to_response(expense, db, attachments=attachments)
 
 
 def list_expenses(
@@ -151,12 +257,13 @@ def approve_expense(
     expense.reviewed_by_id = admin.id
     expense.reviewed_at = datetime.now(UTC)
 
+    cleaned_reason = reason.strip() if reason else None
     history = ExpenseHistory(
         expense_id=expense.id,
         actor_id=admin.id,
         previous_status=previous_status,
         new_status="APPROVED",
-        reason=reason,
+        reason=cleaned_reason,
     )
     db.add(history)
 
@@ -176,9 +283,13 @@ def reject_expense(
     if expense.status != "PENDING":
         raise AppError(EXPENSE_ALREADY_REVIEWED, status_code=400, code="already_reviewed")
 
+    reason = payload.reason.strip()
+    if not reason:
+        raise ValidationError(REJECTION_REASON_REQUIRED)
+
     previous_status = expense.status
     expense.status = "REJECTED"
-    expense.rejection_reason = payload.reason.strip()
+    expense.rejection_reason = reason
     expense.reviewed_by_id = admin.id
     expense.reviewed_at = datetime.now(UTC)
 
@@ -187,7 +298,7 @@ def reject_expense(
         actor_id=admin.id,
         previous_status=previous_status,
         new_status="REJECTED",
-        reason=payload.reason.strip(),
+        reason=reason,
     )
     db.add(history)
 
@@ -242,32 +353,51 @@ def update_expense(
 
     update_data = payload.model_dump(exclude_unset=True)
 
+    if "description" in update_data:
+        cleaned_description = update_data["description"].strip()
+        if not cleaned_description:
+            raise ValidationError(EMPTY_DESCRIPTION)
+        update_data["description"] = cleaned_description
+
+    if "amount" in update_data:
+        quantized_amount = update_data["amount"].quantize(CENT, rounding=ROUND_HALF_UP)
+        if quantized_amount <= 0:
+            raise ValidationError(INVALID_AMOUNT)
+        update_data["amount"] = quantized_amount
+
     if "benefit_id" in update_data or "amount" in update_data or "expense_date" in update_data:
         new_benefit_id = update_data.get("benefit_id", expense.benefit_id)
         new_amount = update_data.get("amount", expense.amount)
         new_expense_date = update_data.get("expense_date", expense.expense_date)
 
-        benefit = db.get(Benefit, new_benefit_id)
-        if benefit is None:
-            raise NotFoundError(BENEFIT_NOT_FOUND)
-        if not benefit.is_active:
-            raise AppError(BENEFIT_INACTIVE, status_code=400, code="benefit_inactive")
+        # Remove current allocations in the uncommitted transaction so balance
+        # calculation reflects all other expenses when splitting the updated amount.
+        db.execute(
+            delete(ExpenseAllocation).where(ExpenseAllocation.expense_id == expense_id)
+        )
+        db.flush()
 
-        _validate_balance_and_assignment(
-            db, user.id, benefit, new_amount, new_expense_date
+        shares, assignment_ids = _plan_expense_allocations(
+            db,
+            user_id=user.id,
+            benefit_id=new_benefit_id,
+            amount=new_amount,
+            expense_date=new_expense_date,
+        )
+        db.add_all(
+            [
+                ExpenseAllocation(
+                    expense_id=expense.id,
+                    employee_assignment_id=assignment_ids[package_id],
+                    package_id=package_id,
+                    benefit_id=new_benefit_id,
+                    amount=share,
+                )
+                for package_id, share in shares
+            ]
         )
 
-        if "benefit_id" in update_data:
-            db.execute(
-                ExpenseAllocation.__table__.delete().where(
-                    ExpenseAllocation.expense_id == expense_id
-                )
-            )
-            _create_expense_allocations(db, expense, user.id, benefit)
-
     for field, value in update_data.items():
-        if isinstance(value, str):
-            value = value.strip()
         setattr(expense, field, value)
 
     db.commit()
@@ -282,101 +412,6 @@ def _get_expense_or_404(db: Session, expense_id: int) -> Expense:
     return expense
 
 
-def _validate_balance_and_assignment(
-    db: Session,
-    user_id: int,
-    benefit: Benefit,
-    amount: Decimal,
-    expense_date: date,
-) -> None:
-    assignments = db.scalars(
-        select(EmployeeAssignment).where(
-            EmployeeAssignment.user_id == user_id,
-            EmployeeAssignment.is_active.is_(True),
-        )
-    ).all()
-
-    if not assignments:
-        raise AppError(NO_ACTIVE_ASSIGNMENT, status_code=400, code="no_active_assignment")
-
-    package_benefits = db.scalars(
-        select(PackageBenefit).where(
-            PackageBenefit.benefit_id == benefit.id,
-            PackageBenefit.package_id.in_([a.package_id for a in assignments]),
-        )
-    ).all()
-
-    if not package_benefits:
-        raise AppError(NO_ACTIVE_ASSIGNMENT, status_code=400, code="no_active_assignment")
-
-    from app.services.balance_service import _current_period, _load_consumption
-
-    current = _current_period(db)
-    if current is None:
-        raise AppError(
-            "No hay periodo de presupuesto activo",
-            status_code=400,
-            code="no_active_period",
-        )
-
-    first_day, next_first_day = current
-    if expense_date < first_day or expense_date >= next_first_day:
-        raise AppError(
-            "La fecha del gasto debe estar en el periodo de presupuesto actual",
-            status_code=400,
-            code="expense_date_out_of_period",
-        )
-
-    package_ids = {pb.package_id for pb in package_benefits}
-    assignment_ids = [a.id for a in assignments if a.package_id in package_ids]
-    consumption = _load_consumption(db, assignment_ids, first_day, next_first_day)
-
-    total_available = Decimal("0")
-    for assignment_id in assignment_ids:
-        assignment = next(a for a in assignments if a.id == assignment_id)
-        assigned = assignment.assigned_amount
-        consumed = consumption.get(assignment_id, {}).get("approved", Decimal("0")) + \
-                   consumption.get(assignment_id, {}).get("pending", Decimal("0"))
-        available = assigned - consumed
-        if available > 0:
-            total_available += available
-
-    if total_available < amount:
-        raise AppError(INSUFFICIENT_BALANCE, status_code=400, code="insufficient_balance")
-
-
-def _create_expense_allocations(
-    db: Session,
-    expense: Expense,
-    user_id: int,
-    benefit: Benefit,
-) -> None:
-    assignments = db.scalars(
-        select(EmployeeAssignment).where(
-            EmployeeAssignment.user_id == user_id,
-            EmployeeAssignment.is_active.is_(True),
-        )
-    ).all()
-
-    package_benefits = db.scalars(
-        select(PackageBenefit).where(
-            PackageBenefit.benefit_id == benefit.id,
-            PackageBenefit.package_id.in_([a.package_id for a in assignments]),
-        )
-    ).all()
-
-    for pb in package_benefits:
-        assignment = next(a for a in assignments if a.package_id == pb.package_id)
-        allocation = ExpenseAllocation(
-            expense_id=expense.id,
-            employee_assignment_id=assignment.id,
-            package_id=pb.package_id,
-            benefit_id=benefit.id,
-            amount=expense.amount,
-        )
-        db.add(allocation)
-
-
 def _get_attachments(db: Session, expense_id: int) -> list[Attachment]:
     return list(
         db.scalars(
@@ -385,10 +420,14 @@ def _get_attachments(db: Session, expense_id: int) -> list[Attachment]:
     )
 
 
-def to_response(expense: Expense, db: Session | None = None) -> ExpenseResponse:
-    attachments = []
-    if db:
-        attachments = _get_attachments(db, expense.id)
+def to_response(
+    expense: Expense,
+    db: Session | None = None,
+    *,
+    attachments: list[Attachment] | None = None,
+) -> ExpenseResponse:
+    if attachments is None:
+        attachments = _get_attachments(db, expense.id) if db else []
     return ExpenseResponse(
         id=expense.id,
         user_id=expense.user_id,

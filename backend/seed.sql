@@ -105,7 +105,7 @@ INSERT INTO packages (id, name, description, default_amount, department_id) VALU
     (3, 'Transporte',          NULL,                                          50.00, 2),
     (4, 'Formación',           NULL,                                         150.00, 2),
     (5, 'Guardería',           NULL,                                         300.00, 3),
-    -- Un paquete va dirigido a UN grupo de empleados: si Marketing necesita
+    -- Un paquete va dirigido a UN departamento de empleados: si Marketing necesita
     -- lo mismo que Ventas, se crea otro paquete (el nombre es único).
     (6, 'Comida y transporte flexible',
          'Saldo compartido entre comida y transporte',                       100.00, 3);
@@ -134,7 +134,7 @@ INSERT INTO department_budgets (id, global_budget_id, department_id, amount) VAL
 
 -- ---------------------------------------------------------------------
 -- 6. Paquetes de cada empleado activo (Pedro está de baja: no recibe)
---    Un paquete ⇒ un grupo; cada empleado puede tener varios paquetes.
+--    Un paquete ⇒ un departamento; cada empleado puede tener varios paquetes.
 -- ---------------------------------------------------------------------
 INSERT INTO employee_assignments (id, package_id, user_id, assigned_amount) VALUES
     -- Ventas: el ejemplo de Pablo (paquete de 100 € de comida y transporte + paquete de 60 € de comida)
@@ -187,15 +187,16 @@ INSERT INTO expense_allocations (id, expense_id, employee_assignment_id, package
 
 
 -- ---------------------------------------------------------------------
--- 8. Justificantes (solo la ruta; los archivos no existen en estos datos de prueba)
+-- 8. Justificantes (el contenido es solo la cabecera del formato: son datos
+--    de prueba, no justificantes reales)
 -- ---------------------------------------------------------------------
-INSERT INTO attachments (id, expense_id, storage_path, original_name, mime_type, uploaded_at) VALUES
-    (1, 1, 'uploads/2026/11/expense_1_abono_tren.pdf',      'abono_tren_noviembre.pdf', 'application/pdf', '2026-11-03 09:15:00+01'),
-    (2, 2, 'uploads/2026/11/expense_2_ticket.jpg',          'ticket_restaurante.jpg',   'image/jpeg',      '2026-11-05 14:40:00+01'),
-    (3, 3, 'uploads/2026/11/expense_3_ticket.jpg',          'ticket_cena.jpg',          'image/jpeg',      '2026-11-07 22:10:00+01'),
-    (4, 4, 'uploads/2026/11/expense_4_proforma.pdf',        'proforma_curso_python.pdf','application/pdf', '2026-11-10 12:00:00+01'),
-    (5, 5, 'uploads/2026/11/expense_5_guarderia.pdf',       'recibo_guarderia.pdf',     'application/pdf', '2026-11-02 08:30:00+01'),
-    (6, 6, 'uploads/2026/11/expense_6_ticket.png',          'ticket_desayuno.png',      'image/png',       '2026-11-12 10:20:00+01');
+INSERT INTO attachments (id, expense_id, content, original_name, mime_type, uploaded_at) VALUES
+    (1, 1, '\x255044462d'::bytea,          'abono_tren_noviembre.pdf', 'application/pdf', '2026-11-03 09:15:00+01'),
+    (2, 2, '\xffd8ff'::bytea,              'ticket_restaurante.jpg',   'image/jpeg',      '2026-11-05 14:40:00+01'),
+    (3, 3, '\xffd8ff'::bytea,              'ticket_cena.jpg',          'image/jpeg',      '2026-11-07 22:10:00+01'),
+    (4, 4, '\x255044462d'::bytea,          'proforma_curso_python.pdf','application/pdf', '2026-11-10 12:00:00+01'),
+    (5, 5, '\x255044462d'::bytea,          'recibo_guarderia.pdf',     'application/pdf', '2026-11-02 08:30:00+01'),
+    (6, 6, '\x89504e470d0a1a0a'::bytea,    'ticket_desayuno.png',      'image/png',       '2026-11-12 10:20:00+01');
 
 
 -- ---------------------------------------------------------------------
