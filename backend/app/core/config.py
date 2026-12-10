@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     bcrypt_rounds: int = 12
     cors_methods: list[str] = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
     cors_headers: list[str] = ["Accept", "Authorization", "Content-Type"]
+    upload_dir: str = "/tmp/uploads"  # noqa: S108
 
     @field_validator("cors_origins", mode="before")
     @classmethod

@@ -24,7 +24,7 @@ class ExpenseHistory(Base):
             ondelete="RESTRICT",
         ),
         CheckConstraint(
-            "previous_status IN ('PENDING', 'APPROVED', 'REJECTED')",
+            "previous_status IS NULL OR previous_status IN ('PENDING', 'APPROVED', 'REJECTED')",
             name="ck_expense_history_previous_status",
         ),
         CheckConstraint(
@@ -36,7 +36,7 @@ class ExpenseHistory(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     expense_id: Mapped[int]
     actor_id: Mapped[int]
-    previous_status: Mapped[str] = mapped_column(String(20))
+    previous_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
     new_status: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default="NOW()")

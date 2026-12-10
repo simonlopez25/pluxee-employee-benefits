@@ -15,6 +15,7 @@ from app.schemas.department import (
     DepartmentUpdate,
 )
 from app.services._persistence import ensure_name_is_available, save_or_conflict
+from app.services.audit_service import audit_department_create, audit_department_update
 
 NAME_TAKEN_MESSAGE = "Ya existe un departamento con ese nombre."
 
@@ -79,14 +80,33 @@ def get_department(db: Session, department_id: int) -> Department:
     return department
 
 
-def create_department(db: Session, data: DepartmentCreate) -> Department:
+def create_department(
+    db: Session,
+    data: DepartmentCreate,
+    actor_id: int | None = None,
+) -> Department:
     ensure_name_is_available(db, Department, data.name, message=NAME_TAKEN_MESSAGE)
     department = Department(name=data.name, currency=data.currency)
-    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
+    department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
+    if actor_id is not None:
+        audit_department_create(db, actor_id, department)
+        db.commit()
+    return department
 
 
-def update_department(db: Session, department_id: int, data: DepartmentUpdate) -> Department:
+def update_department(
+    db: Session,
+    department_id: int,
+    data: DepartmentUpdate,
+    actor_id: int | None = None,
+) -> Department:
     department = get_department(db, department_id)
+    before_data = {
+        "id": department.id,
+        "name": department.name,
+        "currency": department.currency,
+        "is_active": department.is_active,
+    }
     ensure_name_is_available(
         db,
         Department,
@@ -96,4 +116,8 @@ def update_department(db: Session, department_id: int, data: DepartmentUpdate) -
     )
     department.name = data.name
     department.currency = data.currency
-    return save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
+    department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
+    if actor_id is not None:
+        audit_department_update(db, actor_id, department, before_data)
+        db.commit()
+    return department
