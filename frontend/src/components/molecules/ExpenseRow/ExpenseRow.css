@@ -1,0 +1,44 @@
+.expenseRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--colorBorder);
+}
+
+.expenseRowInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.expenseRowEmployee {
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.expenseRowDetail {
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
+}
+
+.expenseRowReason {
+  font-size: var(--fs-md);
+  color: var(--colorDanger);
+}
+
+.expenseRowAmount {
+  min-width: 90px;
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+  text-align: right;
+}
+
+.expenseRowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,52 @@
+.rejectModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--colorIndigo45);
+}
+
+.rejectModalContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: var(--radiusLg);
+  background-color: var(--colorWhite);
+}
+
+.rejectModalTitle {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorTextPrimary);
+}
+
+.rejectModalLabel {
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.rejectModalTextarea {
+  padding: 10px;
+  border: 1px solid var(--colorInputBorder);
+  border-radius: var(--radiusMd);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.rejectModalError {
+  margin: 0;
+  color: var(--colorDanger);
+}
+
+.rejectModalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
