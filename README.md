@@ -8,334 +8,221 @@
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=21&pause=1000&color=1CE86B¢er=true&vCenter=true&width=850&lines=Digitalizando+la+experiencia+de+beneficios+corporativos;Comida+%7C+Transporte+%7C+Guarderia+%7C+Bienestar+integral;Gestion+agil%2C+flexible+y+100%25+pensada+para+las+personas;Impulsando+el+compromiso+y+el+valor+de+cada+equipo" alt="Typing SVG" />
 </div>
 
+
 # Pluxee Employee Benefits
 
-Monorepo con el frontend y el backend de la aplicación de beneficios para empleados.
+Plataforma web para la gestión de beneficios para empleados (comida, transporte, formación y guardería). Permite a RR. HH. administrar catálogo, presupuestos, paquetes y asignaciones, y a las personas empleadas consultar su saldo y registrar gastos con justificante.
 
-## Estructura
+> Estado del proyecto: **en progreso (WIP)**.
 
-```
-pluxee-employee-benefits/
-├── frontend/          ← React 19 + Vite (JavaScript)
-│   └── src/
-│       ├── components/    ← Atomic Design (atoms, molecules, organisms, templates)
-│       ├── pages/         ← páginas de la app
-│       ├── hooks/         ← hooks personalizados
-│       ├── services/      ← cliente de la API
-│       ├── styles/        ← estilos globales
-│       └── assets/        ← imágenes y estáticos
-├── backend/           ← Python + FastAPI (API REST)
-│   └── app/
-│       ├── main.py          ← instancia FastAPI + middlewares + handlers
-│       ├── server.py        ← arranque del servidor (uvicorn)
-│       ├── core/            ← infraestructura transversal
-│       │   ├── config.py        ← variables de entorno (pydantic-settings)
-│       │   ├── database.py      ← engine + sesión PostgreSQL (SQLAlchemy 2.0)
-│       │   └── errors.py        ← AppError y errores centralizados
-│       ├── routes/          ← endpoints (capa API)
-│       ├── schemas/         ← validación de entrada/salida (Pydantic)
-│       ├── services/        ← lógica de negocio
-│       └── models/          ← queries SQL / acceso a datos
-│   └── alembic/           ← migraciones de BD (Alembic)
-├── package.json       ← scripts de conveniencia
+## Demo
+
+- Aplicación (Vercel): <!-- TODO: pegar aquí el enlace de Vercel -->
+- API / Swagger: http://localhost:4000/docs
+
+## Descripción
+
+El proyecto centraliza en una sola aplicación procesos que suelen gestionarse de forma manual: configuración de beneficios, reparto de presupuesto, asignación de paquetes por empleado y seguimiento de gastos. La aplicación diferencia dos roles:
+
+- **ADMIN (RR. HH.):** gestión de empleados, departamentos, catálogo de beneficios, paquetes, presupuestos y asignaciones.
+- **EMPLOYEE:** consulta de saldo/disponible y registro de gastos con justificante.
+
+La documentación funcional (reglas de negocio, historias de usuario, épicas y acuerdos de producto) se mantiene en el espacio de documentación del equipo.
+
+## Tecnologías
+
+**Frontend**
+- React 19 + Vite
+- JavaScript (ESM)
+- React Router
+- Vitest + Testing Library + ESLint
+
+**Backend**
+- Python + FastAPI
+- SQLAlchemy 2.0 + Alembic
+- Pydantic / pydantic-settings
+- Pytest + Ruff
+
+**Base de datos e infraestructura**
+- PostgreSQL (Neon)
+- Vercel (configuración de despliegue)
+- Git/GitHub (control de versiones y Pull Requests)
+
+## Arquitectura y patrones
+
+El repositorio es un **monorepo** con dos aplicaciones (`frontend/` y `backend/`) que se comunican mediante una API REST (`/api`).
+
+### Backend (API por capas)
+
+Se implementó una **arquitectura modular por capas** para separar responsabilidades y facilitar el mantenimiento:
+
+- **Routes (capa API):** definen endpoints HTTP y validan entrada/salida con esquemas. Resuelven el problema de acoplar HTTP con lógica de negocio.
+- **Schemas (DTO/validación):** modelos Pydantic para contratos de entrada y respuesta. Evitan exponer modelos de BD y centralizan validación.
+- **Services (capa de negocio):** contienen reglas y casos de uso (presupuestos, saldo, registro de gastos, reparto). Permiten reutilizar lógica sin depender del framework web.
+- **Models (capa de datos):** modelos SQLAlchemy y acceso a persistencia. Aíslan la BD del resto de capas.
+- **Core (transversal):** configuración, seguridad (JWT), errores y base de datos. Centraliza concerns comunes y evita duplicación.
+
+Patrones/decisiones aplicadas:
+- **Inyección de dependencias (FastAPI `Depends`):** para sesión de BD y autenticación/autorización; facilita pruebas y desacopla componentes.
+- **Manejo centralizado de errores:** excepciones de dominio se traducen a respuestas HTTP consistentes.
+- **Autenticación JWT + control de roles:** protege endpoints y separa permisos de ADMIN/EMPLOYEE.
+
+### Frontend (SPA modular)
+
+Se implementó **Atomic Design** para la UI (atoms, molecules, organisms, templates, pages):
+
+- **Por qué:** mejora la reutilización de componentes y mantiene consistencia visual.
+- **Problema que resuelve:** evita duplicar UI y facilita escalar pantallas sin perder coherencia.
+
+Además se usan:
+- **Custom hooks:** encapsulan carga de datos y estado de vista (p. ej. saldo, catálogo, historial), separando lógica de renderizado.
+- **Módulos de servicio HTTP/API:** centralizan llamadas a la API y el manejo de token/errores.
+- **Rutas protegidas / guards:** controlan acceso por autenticación y rol.
+
+## Estructura del proyecto
+
+```text
+.
+├── frontend/                 # Aplicación React (Vite)
+│   ├── src/
+│   │   ├── components/       # UI (Atomic Design)
+│   │   ├── pages/            # Páginas/rutas
+│   │   ├── hooks/            # Hooks de datos/estado
+│   │   ├── services/         # Cliente API
+│   │   ├── routes/           # Definición de rutas
+│   │   ├── context/          # Estado global (auth)
+│   │   └── styles/           # Estilos globales
+│   └── package.json
+├── backend/                  # API FastAPI
+│   ├── app/
+│   │   ├── routes/           # Endpoints
+│   │   ├── schemas/          # Esquemas Pydantic
+│   │   ├── services/         # Lógica de negocio
+│   │   ├── models/           # Modelos SQLAlchemy
+│   │   ├── core/             # Config, seguridad, BD, errores
+│   │   └── main.py           # Entrada de la aplicación
+│   ├── alembic/              # Migraciones
+│   ├── tests/                # Tests backend
+│   └── requirements.txt
+├── .pre-commit-config.yaml
+├── vercel.json
 └── README.md
-```
-
-Flujo de una petición:
-
-```
-routes → schema (Pydantic) → service → model (SQL) → PostgreSQL
 ```
 
 ## Requisitos
 
-- Python 3.11+ (probado con 3.14)
-- npm (solo para el frontend)
-- Cuenta Neon (la BD compartida vive en la nube; ver [Base de datos compartida](#base-de-datos-compartida-neon))
+- Node.js + npm
+- Python 3.11+ (recomendado usar el entorno virtual del proyecto)
+- Acceso a una base de datos PostgreSQL (Neon o local)
 
-## Puesta en marcha
+## Instalación y ejecución
 
-```bash
-# 1. Frontend
-npm install --prefix frontend
-
-# 2. Backend: entorno virtual + dependencias
-cd backend
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt   # Linux/macOS: .venv/bin/pip install -r requirements.txt
-copy .env.example .env                          # Linux/macOS: cp .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"   # pega el valor en JWT_SECRET
-cd ..
-
-# 3. Arrancar (cada servicio en su terminal)
-npm run dev        # frontend → http://localhost:5173
-npm run dev:api    # backend  → http://localhost:4000  (docs en /docs)
-```
-
-El frontend tiene configurado un **proxy** en `vite.config.js`: las llamadas a `/api/*` se redirigen al backend en el puerto `4000`.
-
-## Base de datos compartida (Neon)
-
-La BD es **Postgres 18 en la nube (Neon)**: todos los compañeros trabajan
-contra los mismos datos desde su máquina local. La CLI de Neon escribe las
-credenciales en `backend/.env` y solo toca las variables de Neon: el resto de
-líneas (`PORT`, `JWT_SECRET`, …) se conservan.
-
-**Proyecto**: `pluxee` (`fancy-glitter-51900277`) · **rama**: `production` ·
-**región**: `aws-us-east-2` (Ohio, EE. UU.)
-
-### Puesta en marcha de un compañero
+### 1. Clonar el repositorio
 
 ```bash
-# 1. CLI de Neon (solo la primera vez; sin npm global usa `npx neon@latest`)
-npm i -g neon@latest
-
-# 2. Login en el navegador (sesión propia: nunca compartas la cuenta)
-neon login
-
-# 3. Desde la raíz del repo: baja DATABASE_URL a backend/.env
-neon env pull --project-id fancy-glitter-51900277 --branch production --file backend/.env
-
-# 4. Arrancar como siempre
-npm run dev        # frontend → http://localhost:5173
-npm run dev:api    # backend  → http://localhost:4000 (contra Neon)
-```
-
-Comprobación: abre `http://localhost:4000/api/health` →
-`{"status":"ok","database":"up"}`.
-
-### Seguridad de las claves
-
-- `backend/.env` y `backend/.env.test` están en `.gitignore`: **nunca se suben**
-  al repo. No pegues credenciales en código, commits ni chats.
-- Cada persona usa su propia sesión (`neon login`). Si prefieres una API key:
-  `neon profile create work --api-key <KEY>` — guárdala fuera del repo.
-- Para dar de alta a alguien, invítalo desde Neon Console → **Members** en vez
-  de enviar la connection string.
-
-### Comportamiento
-
-- Sin `DATABASE_URL` en `backend/.env`, el backend cae a la Postgres local
-  (`DB_*` en `backend/.env`) como fallback.
-- Las migraciones de **Alembic** usan la conexión directa
-  (`DATABASE_URL_UNPOOLED`) automáticamente:
-  `cd backend && .venv\Scripts\python -m alembic upgrade head`.
-
-### Base de datos de tests
-
-Los tests **nunca** tocan la BD compartida: corren contra la rama `tests` de
-Neon, una copia aislada de `production`.
-
-```bash
-# 1. Credenciales de la rama de tests (solo la primera vez)
-neon env pull --project-id fancy-glitter-51900277 --branch tests --file backend/.env.test
-
-# 2. Tests del backend
-npm run test:api
-
-# 3. Restaurar los datos de la rama de tests
-npm run seed:test
-```
-
-Si `backend/.env.test` no existe o apunta a la misma BD que `backend/.env`,
-pytest se niega a arrancar.
-
-## Datos de prueba (seed)
-
-`backend/seed.sql` contiene datos inventados (3 departamentos, 7 usuarios,
-presupuestos de noviembre de 2026, gastos y justificantes de ejemplo) para
-desarrollo, pruebas y demo — **nunca** para producción. Contraseña de prueba
-de todos los usuarios: `Prueba123!`.
-
-```bash
-npm run seed              # si la BD está vacía
-npm run seed -- --reset   # borra los datos (TRUNCATE) y vuelve a sembrar
-npm run seed:test         # TRUNCATE + seed sobre la BD de tests
-```
-
-El runner (`backend/scripts/seed.py`) usa la misma conexión que la app, así
-que sirve igual para **Neon** que para la **Postgres local**. Al terminar
-comprueba los recuentos de las 14 tablas y el saldo de Lucía: debe dar
-**Comida = 70,00** y **Transporte = 10,00** (`SEED RESULT: PASS`).
-
-También se puede ejecutar a mano en **pgAdmin** (F5) sobre una BD local ya
-migrada con `alembic upgrade head`: pega el contenido de `backend/seed.sql`.
-
-## Checklist del nuevo colaborador
-
-Copia y pega en orden (los pasos 4 y 8 son los que suelen olvidarse):
-
-```bash
-# 1. Clonar
 git clone https://github.com/simonlopez25/pluxee-employee-benefits.git
 cd pluxee-employee-benefits
-
-# 2. Frontend
-npm install --prefix frontend
-
-# 3. Backend (Linux/macOS: .venv/bin/pip y "cp" en lugar de "copy")
-cd backend
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-copy .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"   # pega el valor en JWT_SECRET
-cd ..
-
-# 4. BD compartida en Neon — pide acceso antes por Neon Console → Members
-npm i -g neon@latest
-neon login
-neon env pull --project-id fancy-glitter-51900277 --branch production --file backend/.env
-
-# 5. Arrancar (cada servicio en su terminal)
-npm run dev        # frontend → http://localhost:5173
-npm run dev:api    # backend  → http://localhost:4000
-
-# 6. Verificar: abre http://localhost:4000/api/health
-#    → {"status":"ok","database":"up"}
-
-# 7. Tests (BD aislada: nunca tocan la compartida)
-neon env pull --project-id fancy-glitter-51900277 --branch tests --file backend/.env.test
-npm run test:api
-
-# 8. Guardian de commits — ANTES de tu primer commit (no viaja con el repo)
-pip install pre-commit
-pre-commit install
-
-# 9. Commit y push (el guardian exige inglés: feat(scope): minúsculas, sin punto)
-git add <archivos>
-git commit -m "feat(scope): describe your change"
-git push
 ```
 
-> ⚠️ **Nunca subas** `backend/.env` ni `backend/.env.test` (ya están en `.gitignore`)
-> ni pegues claves en el código, los commits ni los chats.
-> **¿Tocas `app/models/`?** Aplica y verifica migraciones desde `backend/`:
-> `.venv\Scripts\python -m alembic upgrade head` y después
-> `.venv\Scripts\python -m alembic check` (debe quedar sin cambios).
+### 2. Frontend
 
-## Scripts disponibles
+```bash
+npm install --prefix frontend
+npm run dev
+```
 
-| Script | Descripción |
-|--------|-------------|
-| `npm run dev` | Arranca el frontend (Vite) |
-| `npm run dev:api` | Arranca el backend (uvicorn con reload) |
-| `npm run build` | Build de producción del frontend |
-| `npm run lint` | Lint del frontend (ESLint) |
-| `npm run start:api` | Arranca el backend en producción |
-| `npm run test:api` | Tests del backend (pytest contra la BD de tests) |
-| `npm run seed` | Ejecuta `backend/seed.sql` contra la BD configurada |
-| `npm run seed:test` | Restaura la BD de tests (TRUNCATE + seed) |
+Frontend: `http://localhost:5173`
 
-Al agregar una dependencia nueva al backend:
+### 3. Backend
 
 ```bash
 cd backend
-.venv\Scripts\pip install <paquete>
-.venv\Scripts\pip freeze > requirements.txt
+python -m venv .venv
+# Windows
+.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env
+# Linux/macOS
+# .venv/bin/pip install -r requirements.txt
+# cp .env.example .env
 ```
 
-Migraciones de base de datos con **Alembic**: ver [backend/README.md](backend/README.md).
+Genera un secreto JWT y añádelo a `backend/.env`:
 
-## Convenciones de idioma
-
-**Los comentarios y los docstrings se escriben en español.** Son la parte del
-código que se lee para entenderlo, y todo el equipo escribe en español.
-
-El resto va en inglés: nombres de funciones, variables, rutas y mensajes de
-commit (estos últimos los exige el guardián, ver paso 9 de la checklist).
-
-## Metodología UI y Frontend
-
-El frontend sigue **Atomic Design** organizado en carpetas modulares por componente (cada componente agrupa su `.jsx` y su `.css`; las importaciones apuntan al archivo, sin barriles `index.js`).
-
-Ver detalle en [frontend/src/components/README.md](frontend/src/components/README.md).
-
-### Catálogo de Beneficios
-
-La pantalla principal de administración de beneficios incluye:
-
-1. **Barra de navegación lateral (`AdminSidebar`):**
-   * Estilo corporativo (Índigo `#221C46` y verde activo `#00EB5E`).
-   * Enlaces directos vía `react-router-dom`: `/dashboard`, `/groups`, `/budgets`, `/catalog`, `/assignments`, `/expenses`.
-   * Botón para alternar rol ("Ver como empleado") y tarjeta de perfil de usuario.
-
-2. **Catálogo de beneficios (`BenefitsCatalogSection`):**
-   * Encabezado con título descriptivo y botón de acción principal `+ Nuevo beneficio`.
-   * Filtros rápidos por estado con contadores dinámicos: *Todos*, *Activos*, *Inactivos*, *Básicos*.
-   * Cuadrícula responsiva de tarjetas (`BenefitCard`) con badges de estado, atenuación visual para inactivos, acción rápida de activación/desactivación sin borrado físico y botón de edición.
-   * Modal de formulario (`BenefitFormModal`) para crear y editar beneficios con validación en cliente y captura de errores del backend (especialmente `409 Conflict` cuando el nombre ya existe).
-   * Contenedor inferior preparado para la integración de paquetes.
-
-### Gestión de Presupuestos
-
-La vista de control presupuestario (`/budgets`) permite gestionar techos de gasto y reparto por departamento:
-
-1. **Selector de Período y Resumen Global (`GlobalBudgetSummary`):**
-   * Navegación por mes (`YYYY-MM-01`) que carga por defecto en el mes actual.
-   * Aviso explicativo sobre la naturaleza no acumulativa del saldo mensual.
-   * Cuatro métricas consolidadas: Presupuesto Global, Repartido a departamentos, Sin Repartir (Disponible) y Porcentaje Consolidado Repartido.
-   * Modal (`GlobalBudgetModal`) para ajustar el techo global, impidiendo reducciones por debajo de lo ya asignado (`409 Conflict`).
-
-2. **Tabla Comparativa de Departamentos (`DepartmentBudgetsTable`):**
-   * Fusión reactiva de todos los departamentos activos con las asignaciones del mes.
-   * Columnas: Departamento, Asignado, Disponible, Consumido, Barra de progreso de Uso del asignado (%) y Acciones.
-   * Badges de estado (*"Sin asignar"*) para departamentos aún no dotados de presupuesto en el mes seleccionado.
-   * Modal (`DepartmentBudgetModal`) para asignar o reajustar presupuesto departamental (limitado por el remanente global) y definir referencias orientativas por beneficio con validación informativa.
-
-### Gestión de Empleados
-
-La vista de administración de plantilla (`/employees`) permite la gestión de usuarios y su ciclo de vida:
-
-1. **Listado de Plantilla (`EmployeesPage`):**
-   * Tabla con nombre completo, correo, rol (badge Administrador / Empleado), departamento asignado, estado (Activo / Inactivo) y fecha de baja lógica.
-   * Carga paralela de usuarios y departamentos mediante `userService` y `departmentService`.
-
-2. **Edición de Empleados (`EmployeeFormModal`):**
-   * Actualización parcial (`PATCH /api/users/{id}`) con validaciones en cliente y backend.
-   * Cumplimiento de integridad: los administradores no tienen departamento asociado y los empleados requieren departamento obligatorio.
-   * Seguridad: un administrador no puede rebajar su propio rol para evitar el bloqueo del sistema.
-
-3. **Baja Lógica (`DeactivateConfirmModal`):**
-   * Desactivación segura (`PATCH /api/users/{id}/deactivate`): marca `is_active = False` y registra la fecha de baja en UTC sin borrar el registro ni perder históricos.
-   * Protección contra auto-baja: el administrador actual no puede darse de baja a sí mismo.
-   * Revocación de sesión en caliente: si un usuario dado de baja realiza una petición, `http.js` captura el error 403 `account_inactive`, borra el token de sesión y lo redirige a login.
-
-### Gastos de empleados
-
-El empleado registra un gasto contra el saldo de sus paquetes desde **Registrar
-gasto** (`/employee/expenses/new`); **Historial de gastos** apunta a la misma zona de
-navegación y se irá completando con la consulta del histórico.
-
-1. **Carga**: `useMyBalance` trae el saldo del mes desde `GET /api/balance/me` y la
-   pantalla ofrece los beneficios disponibles en un `CustomSelect`, junto al importe,
-   la fecha, el comercio y los justificantes.
-
-2. **Validación en cliente**: importe mayor que 0, fecha limitada al mes en curso,
-   comercio obligatorio y entre 1 y 3 justificantes en PDF, PNG o JPEG de hasta 1,5 MB.
-   Los ficheros se revisan por tipo y tamaño y se pueden descartar antes de enviar.
-
-3. **Envío**: `expenseService.createExpense` monta un `FormData` y lo envía con
-   `postForm('/expenses', ...)`. `http.js` no fuerza el `Content-Type` cuando el body
-   es un `FormData` —deja que el navegador incluya su boundary— y mantiene la cabecera
-   `Authorization`.
-
-4. **Respuesta**: en éxito se confirma que el gasto queda pendiente de revisión por
-   RR.HH. y el formulario se resetea; en error se muestra el mensaje que devuelve la
-   API.
-
-La imputación del importe entre los paquetes que cubren el beneficio se detalla en la
-documentación del backend.
-
-### Flujo de comunicación completa
-
-```text
-Frontend (localhost:5173) 
-  ──(Peticiones fetch /api/benefits, /api/budgets, /api/users)──> Vite Proxy 
-  ──(Reenvío puerto 4000)──────────────────────────────────────> FastAPI (app.routes.benefit, budget, users) 
-  ──(SQLAlchemy 2.0)───────────────────────────────────────────> PostgreSQL (Neon en aws-us-east-2)
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-------------------
+Arranca la API (desde la raíz o desde `backend/` según tu flujo):
+
+```bash
+npm run dev:api
+```
+
+Backend: `http://localhost:4000` (Swagger: `http://localhost:4000/docs`)
+
+## Variables de entorno
+
+Crear `backend/.env` a partir de `backend/.env.example`.
+
+| Variable | Descripción | Obligatoria |
+|---|---|---|
+| `APP_ENV` | Entorno (`development` / `test` / `production`) | Sí |
+| `HOST` | Host del servidor backend | Sí |
+| `PORT` | Puerto del backend | Sí |
+| `CORS_ORIGINS` | Orígenes permitidos para CORS | Sí |
+| `JWT_SECRET` | Secreto para firmar JWT (mín. 32 caracteres) | Sí |
+| `JWT_ALGORITHM` | Algoritmo JWT (p. ej. `HS256`) | Sí |
+| `JWT_EXPIRES_MINUTES` | Expiración del token | Sí |
+| `DATABASE_URL` | URL PostgreSQL (Neon/producción) | No* |
+| `DATABASE_URL_UNPOOLED` | URL directa para migraciones (Neon) | No |
+| `DB_HOST` | Host PostgreSQL local (fallback) | No* |
+| `DB_PORT` | Puerto PostgreSQL local (fallback) | No* |
+| `DB_USER` | Usuario PostgreSQL local (fallback) | No* |
+| `DB_PASSWORD` | Contraseña PostgreSQL local (fallback) | No* |
+| `DB_NAME` | Nombre BD local (fallback) | No* |
+
+\* Debe existir `DATABASE_URL` o la configuración local completa (`DB_*`).
+
+## Scripts útiles
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Arranca frontend |
+| `npm run dev:api` | Arranca backend |
+| `npm run build` | Build frontend |
+| `npm run lint` | Lint frontend |
+| `npm run test` | Tests frontend |
+| `npm run test:api` | Tests backend |
+| `npm run seed` | Carga datos de prueba (según configuración de BD) |
+
+## Tests
+
+```bash
+# Frontend
+npm run test
+
+# Backend
+npm run test:api
+```
+
+> Los tests backend deben ejecutarse contra una base de datos de pruebas, no contra la base compartida de desarrollo.
+
+## Contribución
+
+- Crear rama desde `dev` (`feature/...`, `fix/...`, `chore/...`).
+- Usar Conventional Commits (en inglés).
+- Abrir Pull Request hacia `dev` con descripción, pruebas realizadas y riesgos/notas.
+- Ejecutar lint y tests antes de solicitar revisión.
+
+
+- ## Documentación
+
+- Documentación técnica/API: `backend/README.md` y Swagger (`/docs`).
+- Documentación funcional (historias de usuario, reglas de negocio, épicas, actas): [Carpeta Drive del proyecto](https://drive.google.com/drive/folders/1U720ewW2RpJFNhwRXte3X-EGEtCnCfEi?usp=drive_link)
+- Gestión del proyecto (tablero/backlog): <!-- pegar enlace de Jira si lo tenéis -->
+
+
+
 ## 👩‍💻 Equipo de desarrollo
 
 <table align="center">
