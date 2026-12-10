@@ -373,8 +373,6 @@ def update_expense(
         new_amount = update_data.get("amount", expense.amount)
         new_expense_date = update_data.get("expense_date", expense.expense_date)
 
-        # Remove current allocations in the uncommitted transaction so balance
-        # calculation reflects all other expenses when splitting the updated amount.
         db.execute(
             delete(ExpenseAllocation).where(ExpenseAllocation.expense_id == expense_id)
         )

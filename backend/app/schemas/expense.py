@@ -23,8 +23,6 @@ class ExpenseReject(BaseModel):
 
 
 class AttachmentResponse(BaseModel):
-    """Justificante adjunto a un gasto."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={
@@ -46,8 +44,6 @@ class AttachmentResponse(BaseModel):
 
 
 class ExpenseResponse(BaseModel):
-    """Gasto registrado, pendiente de revisión por RR.HH."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={
@@ -90,8 +86,6 @@ class ExpenseResponse(BaseModel):
 
 
 class ExpenseHistoryItemResponse(BaseModel):
-    """Fila del historial de gastos del empleado, sin justificantes."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={

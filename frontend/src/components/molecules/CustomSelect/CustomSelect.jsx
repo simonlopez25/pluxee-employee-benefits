@@ -28,8 +28,6 @@ export function CustomSelect({
   const selectedIndex = options.findIndex((option) => String(option.value) === String(value))
   const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : null
 
-  // Mide el espacio disponible alrededor del disparador y decide si el panel
-  // se despliega hacia abajo o hacia arriba para no salirse de la pantalla.
   const updatePlacement = useCallback(() => {
     const trigger = triggerRef.current
     if (!trigger) return
@@ -82,7 +80,6 @@ export function CustomSelect({
 
     const handleDocumentKeyDown = (event) => {
       if (event.key !== 'Escape') return
-      // Evita que Escape burbuquee hasta el listener del modal y lo cierre
       event.stopPropagation()
       close()
       triggerRef.current?.focus()
@@ -93,7 +90,6 @@ export function CustomSelect({
     document.addEventListener('pointerdown', handleDocumentPointerDown)
     document.addEventListener('keydown', handleDocumentKeyDown)
     window.addEventListener('resize', handleReposition)
-    // Captura para reposicionar también al hacer scroll dentro del modal
     document.addEventListener('scroll', handleReposition, true)
 
     return () => {
@@ -109,7 +105,6 @@ export function CustomSelect({
 
     if (event.key === 'Escape') {
       if (isOpen) {
-        // Evita que Escape cierre también el modal detrás
         event.stopPropagation()
         close()
       }
@@ -117,7 +112,6 @@ export function CustomSelect({
     }
 
     if (event.key === 'Tab' && isOpen) {
-      // El foco se mueve: cerramos el panel para no dejarlo huérfano
       close()
       return
     }

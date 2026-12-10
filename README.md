@@ -1,4 +1,3 @@
-<!-- Banner Principal -->
   <img src="https://github.com/user-attachments/assets/fcad27ef-6ff8-46df-88c8-d176b007d153" alt="Banner Pluxee Beneficios" width="100%" />
 <div align="center">
  
@@ -279,11 +278,8 @@ Migraciones de base de datos con **Alembic**: ver [backend/README.md](backend/RE
 
 ## Convenciones de idioma
 
-**Los comentarios y los docstrings se escriben en español.** Son la parte del
-código que se lee para entenderlo, y todo el equipo escribe en español.
-
-El resto va en inglés: nombres de funciones, variables, rutas y mensajes de
-commit (estos últimos los exige el guardián, ver paso 9 de la checklist).
+**Los nombres de funciones, variables y rutas van en inglés**, igual que los
+mensajes de commit (estos últimos los exige el guardián, ver paso 9 de la checklist).
 
 ## Metodología UI y Frontend
 

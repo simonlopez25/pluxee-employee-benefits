@@ -8,7 +8,7 @@ from app.core.errors import AppError
 from app.core.security import create_access_token, verify_password
 from app.models.user import User
 from app.schemas.auth import LoginRequest, LoginResponse
-from app.services._mapping import to_public  # noqa: F401  (reexportado para routes/auth.py)
+from app.services._mapping import to_public  # noqa: F401
 
 
 def login(db: Session, data: LoginRequest) -> LoginResponse:
