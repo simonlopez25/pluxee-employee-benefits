@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, File, Form, Path, Query, UploadFile, status
 from sqlalchemy.orm import Session
@@ -14,6 +14,7 @@ from app.routes._responses import error_not_found, error_validation
 from app.schemas.expense import (
     ExpenseApprove,
     ExpenseDetailResponse,
+    ExpenseHistoryItemResponse,
     ExpenseHistoryResponse,
     ExpenseListResponse,
     ExpenseReject,
@@ -52,6 +53,19 @@ _ERROR_BENEFIT_NOT_FOUND = {
         }
     },
 }
+_ERROR_DATE_RANGE = {
+    "description": "400 - Rango de fechas invertido",
+    "content": {
+        "application/json": {
+            "example": {
+                "error": {
+                    "code": "validation_error",
+                    "message": "La fecha de inicio no puede ser posterior a la fecha final",
+                }
+            }
+        }
+    },
+}
 
 ExpenseIdPath = Annotated[int, Path(description="Id del gasto", ge=1)]
 BenefitIdForm = Annotated[int, Form(description="Beneficio elegido, nunca el paquete")]
@@ -61,6 +75,13 @@ DescriptionForm = Annotated[str, Form(max_length=200, description="Comercio dond
 ReceiptsFiles = Annotated[
     list[UploadFile], File(description="Justificantes PDF, PNG o JPEG")
 ]
+
+StatusQuery = Annotated[
+    Literal["PENDING", "APPROVED", "REJECTED"] | None,
+    Query(alias="status", description="Estado del gasto"),
+]
+DateFromQuery = Annotated[date | None, Query(description="Fecha desde")]
+DateToQuery = Annotated[date | None, Query(description="Fecha hasta")]
 
 
 @router.post(
@@ -87,6 +108,28 @@ async def create_expense(
         expense_date=expense_date,
         description=description,
         files=files,
+    )
+
+
+@router.get(
+    "/expenses/my-history",
+    response_model=list[ExpenseHistoryItemResponse],
+    summary="Historial de gastos del empleado",
+    responses={400: _ERROR_DATE_RANGE},
+)
+def list_my_expenses(
+    status_filter: StatusQuery = None,
+    date_from: DateFromQuery = None,
+    date_to: DateToQuery = None,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[ExpenseHistoryItemResponse]:
+    return expense_service.list_my_expenses(
+        db,
+        user_id=user.id,
+        status_filter=status_filter,
+        date_from=date_from,
+        date_to=date_to,
     )
 
 

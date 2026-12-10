@@ -20,6 +20,7 @@ from app.models import (
 )
 from app.schemas.expense import (
     ExpenseDetailResponse,
+    ExpenseHistoryItemResponse,
     ExpenseHistoryResponse,
     ExpenseListResponse,
     ExpenseReject,
@@ -37,6 +38,7 @@ INVALID_AMOUNT = "El importe debe ser mayor que 0"
 EMPTY_DESCRIPTION = "Indica el comercio donde realizaste el gasto"
 NO_BALANCE = "No tienes saldo restante"
 OUT_OF_PERIOD = "La fecha del gasto debe estar dentro del mes en curso"
+INVALID_DATE_RANGE = "La fecha de inicio no puede ser posterior a la fecha final"
 EXPENSE_ALREADY_REVIEWED = "El gasto ya ha sido revisado"
 REJECTION_REASON_REQUIRED = "El motivo de rechazo es obligatorio"
 UNAUTHORIZED_ACTION = "No tienes permisos para esta acción"
@@ -442,6 +444,46 @@ def to_response(
         created_at=expense.created_at,
         attachments=attachments,
     )
+
+
+def list_my_expenses(
+    db: Session,
+    *,
+    user_id: int,
+    status_filter: str | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+) -> list[ExpenseHistoryItemResponse]:
+    if date_from is not None and date_to is not None and date_from > date_to:
+        raise ValidationError(INVALID_DATE_RANGE)
+
+    statement = (
+        select(Expense, Benefit.name.label("benefit_name"))
+        .join(Benefit, Benefit.id == Expense.benefit_id)
+        .where(Expense.user_id == user_id)
+    )
+    if status_filter is not None:
+        statement = statement.where(Expense.status == status_filter)
+    if date_from is not None:
+        statement = statement.where(Expense.expense_date >= date_from)
+    if date_to is not None:
+        statement = statement.where(Expense.expense_date <= date_to)
+    statement = statement.order_by(Expense.expense_date.desc(), Expense.id.desc())
+
+    return [
+        ExpenseHistoryItemResponse(
+            id=expense.id,
+            benefit_id=expense.benefit_id,
+            benefit_name=benefit_name,
+            amount=expense.amount,
+            expense_date=expense.expense_date,
+            description=expense.description,
+            status=expense.status,
+            rejection_reason=expense.rejection_reason,
+            created_at=expense.created_at,
+        )
+        for expense, benefit_name in db.execute(statement)
+    ]
 
 
 def to_list_response(row: tuple) -> ExpenseListResponse:
