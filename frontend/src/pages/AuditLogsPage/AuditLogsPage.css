@@ -63,7 +63,9 @@
   opacity: 0.6;
   cursor: pointer;
   border-radius: 4px;
-  transition: opacity 0.15s ease, background 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease;
 }
 
 .auditLogsAlertDismiss:hover {
