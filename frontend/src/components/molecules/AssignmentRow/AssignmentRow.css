@@ -14,6 +14,12 @@
   color: var(--colorTextPrimary);
 }
 
+.assignmentRowConsumed {
+  font-size: var(--fs-sm);
+  color: var(--colorTextSecondary);
+  white-space: nowrap;
+}
+
 .assignmentRowActions {
   display: flex;
   align-items: center;
@@ -25,4 +31,14 @@
   padding: 6px 10px;
   border: 1px solid var(--colorBorder);
   border-radius: 8px;
+}
+
+.assignmentRowInput[aria-invalid="true"] {
+  border-color: var(--colorError);
+}
+
+.assignmentRowError {
+  font-size: var(--fs-sm);
+  color: var(--colorError);
+  white-space: nowrap;
 }

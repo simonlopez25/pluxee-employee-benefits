@@ -5,8 +5,39 @@ import './AssignmentRow.css'
 
 export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
   const [amount, setAmount] = useState(row.assigned_amount ?? '')
+  const [error, setError] = useState(null)
   const isAssigned = row.status === 'ASSIGNED'
   const isAdjusted = isAssigned && Number(row.assigned_amount) !== Number(defaultAmount)
+  const consumedAmount = row.consumed_amount ? Number(row.consumed_amount) : 0
+
+  const validateAmount = (value) => {
+    const num = Number(value)
+    if (value === '' || Number.isNaN(num)) {
+      return 'El importe es obligatorio'
+    }
+    if (num < 0) {
+      return 'El importe no puede ser negativo'
+    }
+    if (consumedAmount > 0 && num < consumedAmount) {
+      return `El importe no puede ser inferior al saldo consumido (${consumedAmount.toFixed(2)})`
+    }
+    return null
+  }
+
+  const handleChange = (event) => {
+    const value = event.target.value
+    setAmount(value)
+    setError(validateAmount(value))
+  }
+
+  const handleSave = () => {
+    const validationError = validateAmount(amount)
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+    onSave(row.assignment_id, amount)
+  }
 
   return (
     <li className="assignmentRow">
@@ -15,6 +46,9 @@ export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
         {isAssigned ? 'Asignado' : 'Sin asignar'}
       </Badge>
       {isAdjusted && <Badge variant="basic">Ajustado</Badge>}
+      {consumedAmount > 0 && (
+        <span className="assignmentRowConsumed">Consumido: {consumedAmount.toFixed(2)}</span>
+      )}
 
       {isAssigned && (
         <div className="assignmentRowActions">
@@ -24,14 +58,17 @@ export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
             min="0"
             step="0.01"
             value={amount}
-            onChange={(event) => setAmount(event.target.value)}
+            onChange={handleChange}
             aria-label={`Importe de ${row.full_name}`}
+            aria-invalid={error ? 'true' : 'false'}
+            aria-describedby={error ? `${row.assignment_id}-error` : undefined}
           />
-          <Button
-            size="sm"
-            onClick={() => onSave(row.assignment_id, amount)}
-            disabled={isSaving || amount === ''}
-          >
+          {error && (
+            <span id={`${row.assignment_id}-error`} className="assignmentRowError" role="alert">
+              {error}
+            </span>
+          )}
+          <Button size="sm" onClick={handleSave} disabled={isSaving || amount === '' || !!error}>
             Guardar
           </Button>
           {isAdjusted && (

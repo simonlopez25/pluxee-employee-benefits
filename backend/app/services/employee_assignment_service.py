@@ -6,9 +6,11 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core.errors import ConflictError, NotFoundError
+from app.core.errors import ConflictError, NotFoundError, ValidationError
 from app.models.department_budget import DepartmentBudget
 from app.models.employee_assignment import EmployeeAssignment
+from app.models.expense import Expense
+from app.models.expense_allocation import ExpenseAllocation
 from app.models.global_budget import GlobalBudget
 from app.models.package import Package
 from app.models.user import User
@@ -24,6 +26,9 @@ PACKAGE_INACTIVE = "El paquete está inactivo y no se puede asignar ni ajustar"
 ASSIGNMENT_NOT_FOUND = "Asignación no encontrada"
 NO_BUDGET_THIS_MONTH = "El departamento no tiene presupuesto para este mes"
 NOT_ENOUGH_BUDGET = "No hay presupuesto suficiente en el departamento para este mes"
+AMOUNT_BELOW_CONSUMED = (
+    "No se puede reducir el importe por debajo del saldo ya consumido por el empleado"
+)
 
 
 def list_package_assignments(db: Session, package_id: int) -> list[EmployeeAssignmentRow]:
@@ -34,12 +39,14 @@ def list_package_assignments(db: Session, package_id: int) -> list[EmployeeAssig
     rows = []
     for employee in employees:
         assignment = assignments.get(employee.id)
+        consumed = _get_consumed_amount(db, assignment.id) if assignment else None
         rows.append(
             EmployeeAssignmentRow(
                 user_id=employee.id,
                 full_name=employee.full_name,
                 assignment_id=assignment.id if assignment else None,
                 assigned_amount=assignment.assigned_amount if assignment else None,
+                consumed_amount=consumed,
             )
         )
     return rows
@@ -84,12 +91,38 @@ def update_assigned_amount(
     if not package.is_active:
         raise ConflictError(PACKAGE_INACTIVE)
 
+    consumed = _get_consumed_amount(db, assignment_id)
+    if new_amount < consumed:
+        raise ValidationError(AMOUNT_BELOW_CONSUMED)
+
     employee = db.get(User, assignment.user_id)
     _check_budget(db, employee.department_id, new_amount - assignment.assigned_amount)
 
     assignment.assigned_amount = new_amount
     db.commit()
     return EmployeeAssignmentResponse.model_validate(assignment)
+
+
+def _get_consumed_amount(db: Session, assignment_id: int) -> Decimal:
+    period_start = first_day(date.today())
+    if period_start is None:
+        return Decimal("0")
+    if period_start.month == 12:
+        period_end = date(period_start.year + 1, 1, 1)
+    else:
+        period_end = date(period_start.year, period_start.month + 1, 1)
+
+    result = db.scalar(
+        select(func.coalesce(func.sum(ExpenseAllocation.amount), 0))
+        .join(Expense, Expense.id == ExpenseAllocation.expense_id)
+        .where(
+            ExpenseAllocation.employee_assignment_id == assignment_id,
+            Expense.status.in_(("APPROVED", "PENDING")),
+            Expense.expense_date >= period_start,
+            Expense.expense_date < period_end,
+        )
+    )
+    return Decimal(str(result))
 
 
 def _get_package_or_404(db: Session, package_id: int) -> Package:

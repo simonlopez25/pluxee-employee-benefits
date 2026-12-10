@@ -9,7 +9,18 @@ from sqlalchemy import delete, select
 
 from app.core.database import SessionLocal
 from app.main import app
-from app.models import Department, DepartmentBudget, EmployeeAssignment, GlobalBudget, Package, User
+from app.models import (
+    Benefit,
+    Department,
+    DepartmentBudget,
+    EmployeeAssignment,
+    Expense,
+    ExpenseAllocation,
+    GlobalBudget,
+    Package,
+    PackageBenefit,
+    User,
+)
 
 client = TestClient(app)
 
@@ -21,12 +32,37 @@ def _delete_test_data() -> None:
     with SessionLocal() as db:
         departments = select(Department.id).where(Department.name == TEST_DEPARTMENT)
         users = select(User.id).where(User.email.endswith(TEST_EMAIL))
+        package_ids = select(Package.id).where(Package.department_id.in_(departments))
+        db.execute(delete(ExpenseAllocation).where(ExpenseAllocation.expense_id.in_(
+            select(Expense.id).where(Expense.user_id.in_(users))
+        )))
+        db.execute(delete(Expense).where(Expense.user_id.in_(users)))
+        db.execute(delete(PackageBenefit).where(PackageBenefit.package_id.in_(package_ids)))
         db.execute(delete(EmployeeAssignment).where(EmployeeAssignment.user_id.in_(users)))
         db.execute(delete(Package).where(Package.department_id.in_(departments)))
         db.execute(delete(DepartmentBudget).where(DepartmentBudget.department_id.in_(departments)))
         db.execute(delete(User).where(User.id.in_(users)))
         db.execute(delete(Department).where(Department.id.in_(departments)))
         db.commit()
+
+
+def _get_or_create_benefit(db, package_id: int) -> Benefit:
+    benefit = db.scalar(select(Benefit).where(Benefit.name == "Comida"))
+    if benefit is None:
+        benefit = Benefit(name="Comida", description="Comida", is_active=True)
+        db.add(benefit)
+        db.flush()
+    package_benefit = db.scalar(
+        select(PackageBenefit).where(
+            PackageBenefit.package_id == package_id,
+            PackageBenefit.benefit_id == benefit.id,
+        )
+    )
+    if package_benefit is None:
+        package_benefit = PackageBenefit(package_id=package_id, benefit_id=benefit.id)
+        db.add(package_benefit)
+    db.commit()
+    return benefit
 
 
 def _create_employee(db, department_id: int, name: str, is_active: bool = True) -> None:
@@ -41,6 +77,36 @@ def _create_employee(db, department_id: int, name: str, is_active: bool = True) 
             is_active=is_active,
         )
     )
+
+
+def _create_expense(
+    db,
+    assignment_id: int,
+    package_id: int,
+    benefit_id: int,
+    amount: str,
+    status: str = "APPROVED",
+) -> None:
+    expense = Expense(
+        user_id=db.get(EmployeeAssignment, assignment_id).user_id,
+        benefit_id=benefit_id,
+        amount=Decimal(amount),
+        expense_date=date.today(),
+        description="Test expense",
+        status=status,
+    )
+    db.add(expense)
+    db.flush()
+    db.add(
+        ExpenseAllocation(
+            expense_id=expense.id,
+            employee_assignment_id=assignment_id,
+            package_id=package_id,
+            benefit_id=benefit_id,
+            amount=Decimal(amount),
+        )
+    )
+    db.commit()
 
 
 @pytest.fixture
@@ -81,10 +147,12 @@ def _set_budget(budget_id: int, amount: str) -> None:
         db.get(DepartmentBudget, budget_id).amount = Decimal(amount)
         db.commit()
 
+
 def _deactivate_package(package_id: int) -> None:
     with SessionLocal() as db:
         db.get(Package, package_id).is_active = False
         db.commit()
+
 
 def _list(package_id: int) -> list[dict]:
     return client.get(f"/api/packages/{package_id}/assignments").json()
@@ -163,6 +231,7 @@ def test_update_amount_over_budget_returns_409(scenario) -> None:
 def test_update_with_negative_amount_returns_422() -> None:
     assert _update(1, "-1").status_code == 422
 
+
 def test_assign_inactive_package_returns_409(scenario) -> None:
     _deactivate_package(scenario["package"])
 
@@ -179,3 +248,65 @@ def test_update_amount_of_inactive_package_returns_409(scenario) -> None:
 
 def test_update_nonexistent_assignment_returns_404() -> None:
     assert _update(999999999, "50").status_code == 404
+
+
+def test_update_amount_valid_above_consumed(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db,
+            ana["assignment_id"],
+            scenario["package"],
+            benefit.id,
+            "30.00",
+            "APPROVED",
+        )
+
+    response = _update(ana["assignment_id"], "50.00")
+
+    assert response.status_code == 200
+    assert Decimal(response.json()["assigned_amount"]) == Decimal("50.00")
+
+
+def test_update_amount_below_consumed_returns_400(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db,
+            ana["assignment_id"],
+            scenario["package"],
+            benefit.id,
+            "60.00",
+            "APPROVED",
+        )
+
+    response = _update(ana["assignment_id"], "50.00")
+
+    assert response.status_code == 400
+    expected_msg = "No se puede reducir el importe por debajo del saldo ya consumido"
+    assert expected_msg in response.json()["error"]["message"]
+
+
+def test_update_amount_below_pending_consumed_returns_400(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db,
+            ana["assignment_id"],
+            scenario["package"],
+            benefit.id,
+            "40.00",
+            "PENDING",
+        )
+
+    response = _update(ana["assignment_id"], "30.00")
+
+    assert response.status_code == 400
+    expected_msg = "No se puede reducir el importe por debajo del saldo ya consumido"
+    assert expected_msg in response.json()["error"]["message"]
