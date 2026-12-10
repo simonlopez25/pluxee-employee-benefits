@@ -74,3 +74,29 @@ def update_department(
     db: Session = Depends(get_db),
 ) -> Department:
     return department_service.update_department(db, department_id, data, admin.id)
+
+
+@router.patch(
+    "/departments/{department_id}/deactivate",
+    response_model=DepartmentResponse,
+    summary="Desactiva un departamento (baja lógica)",
+)
+def deactivate_department(
+    department_id: int,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> Department:
+    return department_service.deactivate_department(db, department_id, admin.id)
+
+
+@router.patch(
+    "/departments/{department_id}/reactivate",
+    response_model=DepartmentResponse,
+    summary="Reactiva un departamento",
+)
+def reactivate_department(
+    department_id: int,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> Department:
+    return department_service.reactivate_department(db, department_id, admin.id)
