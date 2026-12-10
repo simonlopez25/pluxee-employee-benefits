@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -258,6 +258,28 @@ def _post_expense(
         files = [("files", ("ticket.pdf", _PDF_BYTES, "application/pdf"))]
     return client.post("/api/expenses", data=data, files=files, headers=headers)
 
+def _insert_expense(
+    user_id: int,
+    benefit_id: int,
+    *,
+    amount: str,
+    expense_date: date,
+    status: str = "PENDING",
+    rejection_reason: str | None = None,
+) -> int:
+    with SessionLocal() as db:
+        expense = Expense(
+            user_id=user_id,
+            benefit_id=benefit_id,
+            amount=Decimal(amount),
+            expense_date=expense_date,
+            description="Restaurante La Plaza",
+            status=status,
+            rejection_reason=rejection_reason,
+        )
+        db.add(expense)
+        db.commit()
+        return expense.id
 
 def test_create_expense_requires_auth() -> None:
     response = _post_expense(
@@ -404,3 +426,120 @@ def test_allocation_consumes_single_benefit_package_first() -> None:
 
     assert allocations == {mono_id: Decimal("60.00"), multi_id: Decimal("20.00")}
     assert sum(allocations.values(), Decimal("0.00")) == Decimal("80.00")
+
+def test_history_requires_auth() -> None:
+    response = client.get("/api/expenses/my-history")
+    assert response.status_code == 401
+
+
+def test_history_shows_only_own_expenses() -> None:
+    user, benefit = _scenario("HistorialAislamiento", "100.00")
+    other, other_benefit = _scenario("HistorialAjenos", "100.00")
+    _insert_expense(other.id, other_benefit.id, amount="10.00", expense_date=date.today())
+    own_id = _insert_expense(user.id, benefit.id, amount="20.00", expense_date=date.today())
+
+    response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [own_id]
+
+
+def test_history_filters_by_status() -> None:
+    user, benefit = _scenario("HistorialEstado", "100.00")
+    _insert_expense(user.id, benefit.id, amount="10.00", expense_date=date.today())
+    approved_id = _insert_expense(
+        user.id, benefit.id, amount="20.00", expense_date=date.today(), status="APPROVED"
+    )
+
+    response = client.get(
+        "/api/expenses/my-history?status=APPROVED", headers=_auth_header(user.id)
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [approved_id]
+
+
+def test_history_filters_by_date_range() -> None:
+    user, benefit = _scenario("HistorialFechas", "100.00")
+    today = date.today()
+    _insert_expense(user.id, benefit.id, amount="10.00", expense_date=today - timedelta(days=10))
+    inside_id = _insert_expense(
+        user.id, benefit.id, amount="20.00", expense_date=today - timedelta(days=2)
+    )
+    _insert_expense(user.id, benefit.id, amount="30.00", expense_date=today)
+
+    response = client.get(
+        f"/api/expenses/my-history"
+        f"?date_from={(today - timedelta(days=5)).isoformat()}"
+        f"&date_to={(today - timedelta(days=1)).isoformat()}",
+        headers=_auth_header(user.id),
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [inside_id]
+
+
+def test_history_orders_newest_first() -> None:
+    user, benefit = _scenario("HistorialOrden", "100.00")
+    today = date.today()
+    oldest = _insert_expense(
+        user.id, benefit.id, amount="10.00", expense_date=today - timedelta(days=2)
+    )
+    newest = _insert_expense(user.id, benefit.id, amount="20.00", expense_date=today)
+    middle = _insert_expense(
+        user.id, benefit.id, amount="30.00", expense_date=today - timedelta(days=1)
+    )
+
+    response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [newest, middle, oldest]
+
+
+def test_history_includes_benefit_name_and_rejection_reason() -> None:
+    user, benefit = _scenario("HistorialRechazo", "100.00")
+    rejected_id = _insert_expense(
+        user.id,
+        benefit.id,
+        amount="15.00",
+        expense_date=date.today(),
+        status="REJECTED",
+        rejection_reason="Ticket ilegible",
+    )
+
+    response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
+
+    assert response.status_code == 200
+    body = response.json()[0]
+    assert body["id"] == rejected_id
+    assert body["benefit_name"] == benefit.name
+    assert body["rejection_reason"] == "Ticket ilegible"
+    assert "attachments" not in body
+
+
+def test_history_rejects_inverted_date_range() -> None:
+    user, _ = _scenario("HistorialRango", "100.00")
+    today = date.today()
+
+    response = client.get(
+        f"/api/expenses/my-history"
+        f"?date_from={today.isoformat()}"
+        f"&date_to={(today - timedelta(days=1)).isoformat()}",
+        headers=_auth_header(user.id),
+    )
+
+    assert response.status_code == 400
+    assert (
+        response.json()["error"]["message"]
+        == "La fecha de inicio no puede ser posterior a la fecha final"
+    )
+
+
+def test_history_rejects_invalid_status() -> None:
+    user, _ = _scenario("HistorialStatusInvalido", "100.00")
+
+    response = client.get(
+        "/api/expenses/my-history?status=DRAFT", headers=_auth_header(user.id)
+    )
+
+    assert response.status_code == 422
