@@ -27,6 +27,11 @@
   color: var(--colorDanger);
 }
 
+.expensesPageRefreshing {
+  margin: 0;
+  color: var(--colorTextSecondary);
+}
+
 .expensesPageList {
   margin: 0;
   padding: 0;

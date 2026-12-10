@@ -4,20 +4,8 @@ import { Badge } from '../../components/atoms/Badge/Badge'
 import { Button } from '../../components/atoms/Button/Button'
 import { CustomSelect } from '../../components/molecules/CustomSelect/CustomSelect'
 import { useMyExpenses } from '../../hooks/useMyExpenses'
+import { EXPENSE_STATUS_OPTIONS, getExpenseStatus } from '../../utils/expenseStatus'
 import './EmployeeExpensesPage.css'
-
-const STATUS_OPTIONS = [
-  { value: '', label: 'Todos' },
-  { value: 'PENDING', label: 'Pendiente' },
-  { value: 'APPROVED', label: 'Aprobado' },
-  { value: 'REJECTED', label: 'Rechazado' },
-]
-
-const STATUS_BADGE = {
-  PENDING: { label: 'Pendiente', variant: 'basic' },
-  APPROVED: { label: 'Aprobado', variant: 'active' },
-  REJECTED: { label: 'Rechazado', variant: 'danger' },
-}
 
 const formatEuros = (value) =>
   `${Number(value).toLocaleString('es-ES', {
@@ -71,7 +59,7 @@ export function EmployeeExpensesPage() {
               id="historyStatus"
               value={status}
               onChange={setStatus}
-              options={STATUS_OPTIONS}
+              options={EXPENSE_STATUS_OPTIONS}
               placeholder="Todos"
             />
           </div>
@@ -128,10 +116,7 @@ export function EmployeeExpensesPage() {
           {!loading &&
             !error &&
             expenses.map((expense) => {
-              const badge = STATUS_BADGE[expense.status] || {
-                label: expense.status,
-                variant: 'default',
-              }
+              const badge = getExpenseStatus(expense.status)
               return (
                 <article key={expense.id} className="employee-expenses__card">
                   <div className="employee-expenses__card-head">

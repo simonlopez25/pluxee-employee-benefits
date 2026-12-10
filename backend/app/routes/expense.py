@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal
+from unicodedata import normalize
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, File, Form, Path, Query, Response, UploadFile, status
 from sqlalchemy.orm import Session
@@ -242,12 +244,31 @@ def get_expense_history(
     return expense_service.get_expense_history(db, expense_id)
 
 
+def _content_disposition(filename: str) -> str:
+    ascii_name = normalize("NFKD", filename).encode("ascii", "ignore").decode("ascii")
+    ascii_name = "".join(
+        char for char in ascii_name if char.isprintable() and char not in '"\\'
+    ).strip()
+    disposition = "inline"
+    if ascii_name:
+        disposition += f'; filename="{ascii_name}"'
+    return f"{disposition}; filename*=UTF-8''{quote(filename, safe='')}"
+
+
 @router.get(
     "/expenses/{expense_id}/attachments/{attachment_id}",
     response_class=Response,
     summary="Descarga un justificante del gasto",
     responses={
-        200: {"content": {"application/pdf": {}, "image/png": {}, "image/jpeg": {}}},
+        200: {
+            "content": {"application/pdf": {}, "image/png": {}, "image/jpeg": {}},
+            "headers": {
+                "Content-Disposition": {
+                    "description": "Nombre del justificante (RFC 6266)",
+                    "schema": {"type": "string"},
+                }
+            },
+        },
         403: {"description": "No autorizado"},
         404: _ERROR_ATTACHMENT_NOT_FOUND,
     },
@@ -259,4 +280,8 @@ def download_attachment(
     db: Session = Depends(get_db),
 ) -> Response:
     attachment = expense_service.get_attachment(db, expense_id, attachment_id, user)
-    return Response(content=attachment.content, media_type=attachment.mime_type)
+    return Response(
+        content=attachment.content,
+        media_type=attachment.mime_type,
+        headers={"Content-Disposition": _content_disposition(attachment.original_name)},
+    )

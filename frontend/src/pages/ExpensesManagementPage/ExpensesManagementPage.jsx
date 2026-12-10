@@ -17,7 +17,7 @@ const STATUS_TABS = [
 ]
 
 export function ExpensesManagementPage() {
-  const { expenses, isLoading, errorMessage, refetch } = useExpenses()
+  const { expenses, isLoading, isRefreshing, errorMessage, refetch } = useExpenses()
   const [activeTab, setActiveTab] = useState('PENDING')
   const [isSaving, setIsSaving] = useState(false)
   const [actionError, setActionError] = useState(null)
@@ -25,6 +25,8 @@ export function ExpensesManagementPage() {
   const [expenseToReject, setExpenseToReject] = useState(null)
   const [expenseToView, setExpenseToView] = useState(null)
   useAutoDismiss(successMessage, setSuccessMessage)
+
+  const isBusy = isSaving || isRefreshing
 
   const counts = {
     PENDING: expenses.filter((item) => item.status === 'PENDING').length,
@@ -98,8 +100,13 @@ export function ExpensesManagementPage() {
           </p>
         )}
         {isLoading && <p>Cargando gastos...</p>}
+        {isRefreshing && !isLoading && (
+          <p className="expensesPageRefreshing" role="status">
+            Actualizando la lista...
+          </p>
+        )}
         {errorMessage && <p role="alert">{errorMessage}</p>}
-        {!isLoading && !errorMessage && visibleExpenses.length === 0 && (
+        {!isLoading && !isRefreshing && !errorMessage && visibleExpenses.length === 0 && (
           <p>No hay gastos en este estado.</p>
         )}
 
@@ -108,7 +115,7 @@ export function ExpensesManagementPage() {
             <ExpenseRow
               key={expense.id}
               expense={expense}
-              isSaving={isSaving}
+              isSaving={isBusy}
               onViewReceipt={setExpenseToView}
               onApprove={handleApprove}
               onReject={setExpenseToReject}
@@ -120,7 +127,7 @@ export function ExpensesManagementPage() {
       {expenseToReject && (
         <RejectExpenseModal
           expense={expenseToReject}
-          isSaving={isSaving}
+          isSaving={isBusy}
           errorMessage={actionError}
           onClose={closeRejectModal}
           onConfirm={handleReject}

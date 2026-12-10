@@ -4,6 +4,7 @@ import { getExpenses } from '../services/expenseService'
 export function useExpenses() {
   const [expenses, setExpenses] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isRefreshing, setIsRefreshing] = useState(false)
   const [errorMessage, setErrorMessage] = useState(null)
   const [refreshTrigger, setRefreshTrigger] = useState(0)
 
@@ -23,6 +24,7 @@ export function useExpenses() {
       } finally {
         if (!isCancelled) {
           setIsLoading(false)
+          setIsRefreshing(false)
         }
       }
     }
@@ -36,7 +38,8 @@ export function useExpenses() {
 
   const refetch = useCallback(() => {
     setRefreshTrigger((prev) => prev + 1)
+    setIsRefreshing(true)
   }, [])
 
-  return { expenses, isLoading, errorMessage, refetch }
+  return { expenses, isLoading, isRefreshing, errorMessage, refetch }
 }

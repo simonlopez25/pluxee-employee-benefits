@@ -363,6 +363,33 @@ navegación y se irá completando con la consulta del histórico.
 La imputación del importe entre los paquetes que cubren el beneficio se detalla en la
 documentación del backend.
 
+### Revisión de gastos (administración)
+
+La pantalla de revisión (`/expenses`, `ExpensesManagementPage`) permite aprobar o
+rechazar los gastos registrados por los empleados:
+
+1. **Pestañas y listado**: `FilterTabs` con las pestañas *Pendientes*, *Aprobados*,
+   *Rechazados* y *Todos*, cada una con su contador. `useExpenses` trae una sola vez
+   `GET /api/expenses` (los contadores necesitan los cuatro estados) y el filtro por
+   estado se aplica en cliente; el endpoint admite `?status=` por si crece la lista.
+   Cada fila (`ExpenseRow`) muestra empleado, beneficio, comercio, fecha, importe, badge
+   de estado y, si está rechazado, el motivo.
+
+2. **Acciones solo en pendientes**: `Aprobar` llama a
+   `PATCH /api/expenses/{id}/approve`; `Rechazar` abre `RejectExpenseModal`, que exige
+   motivo (el backend también lo valida), se cierra con *Escape* o clic fuera, coloca el
+   foco en el textarea y lo devuelve al cerrar. Tras la acción se muestra mensaje de
+   éxito o error y la lista se recarga; mientras dure la recarga (`isRefreshing` en
+   `useExpenses`) las acciones quedan deshabilitadas para no repetir la revisión.
+
+3. **Justificante**: `ReceiptViewerModal` carga `GET /api/expenses/{id}` y descarga cada
+   adjunto con `GET /api/expenses/{id}/attachments/{id}` (cabecera `Content-Disposition`
+   con el nombre original). El administrador puede descargar el de cualquier gasto; el
+   empleado solo el propio, y un adjunto que no pertenezca al gasto devuelve `404`.
+
+Los estados y sus badges viven en una única fuente, `utils/expenseStatus.js`, que
+comparten esta vista, el historial del empleado y la tabla de historial de revisiones.
+
 ### Flujo de comunicación completa
 
 ```text

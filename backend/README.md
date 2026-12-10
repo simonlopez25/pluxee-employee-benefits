@@ -144,6 +144,7 @@ revision --autogenerate` contra una BD al día debe quedar **vacío**.
 | GET | `/api/departments` | Usuario | Lista los departamentos (con filtros) |
 | GET | `/api/balance/me` | Usuario | Saldo del mes del empleado, paquete a paquete |
 | POST | `/api/expenses` | Usuario | Registra un gasto con justificantes (`multipart/form-data`) |
+| GET | `/api/expenses/{id}/attachments/{id}` | Usuario | Descarga un justificante (el empleado solo el suyo; `Content-Disposition` con el nombre original) |
 | GET | `/docs` | — | Documentación OpenAPI (Swagger) |
 
 Auth: `—` = sin token · `Usuario` = cualquier usuario logueado · `Admin` = solo rol ADMIN.

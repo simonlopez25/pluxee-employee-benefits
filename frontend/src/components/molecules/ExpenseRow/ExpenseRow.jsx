@@ -1,11 +1,11 @@
 import { Badge } from '../../atoms/Badge/Badge'
 import { Button } from '../../atoms/Button/Button'
-import { EXPENSE_STATUS_BADGE } from '../../../utils/expenseStatus'
+import { getExpenseStatus } from '../../../utils/expenseStatus'
 import { formatCurrency } from '../../../utils/format'
 import './ExpenseRow.css'
 
 export function ExpenseRow({ expense, isSaving, onViewReceipt, onApprove, onReject }) {
-  const status = EXPENSE_STATUS_BADGE[expense.status]
+  const status = getExpenseStatus(expense.status)
   const isPending = expense.status === 'PENDING'
   const expenseDate = expense.expense_date.split('-').reverse().join('/')
 

@@ -4,15 +4,10 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 
 from app.core.database import SessionLocal
-from app.core.security import get_current_user
-from app.main import app
 from app.models import Attachment, Benefit, Expense, User
-
-client = TestClient(app)
 
 PDF_BYTES = b"%PDF-1.4\n%%EOF\n"
 TEST_DESCRIPTION = "Test HU16 justificante"
@@ -59,32 +54,59 @@ def receipt():
     _delete_test_data()
 
 
-def _download(expense_id: int, attachment_id: int):
-    return client.get(f"/api/expenses/{expense_id}/attachments/{attachment_id}")
+def _download(client, expense_id: int, attachment_id: int, headers: dict | None = None):
+    return client.get(f"/api/expenses/{expense_id}/attachments/{attachment_id}", headers=headers)
 
 
-def test_admin_downloads_receipt(receipt) -> None:
-    response = _download(receipt["expense"], receipt["attachment"])
+def test_admin_downloads_receipt(receipt, client, real_auth, admin_headers) -> None:
+    response = _download(client, receipt["expense"], receipt["attachment"], admin_headers)
 
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/pdf"
     assert response.content == PDF_BYTES
 
+    disposition = response.headers["content-disposition"]
+    assert disposition.startswith("inline")
+    assert 'filename="ticket.pdf"' in disposition
+    assert "filename*=UTF-8''ticket.pdf" in disposition
 
-def test_owner_downloads_own_receipt(receipt) -> None:
+
+def test_download_sends_utf8_filename(receipt, client, real_auth, admin_headers) -> None:
+    with SessionLocal() as db:
+        attachment = Attachment(
+            expense_id=receipt["expense"],
+            content=PDF_BYTES,
+            original_name="facturación.pdf",
+            mime_type="application/pdf",
+        )
+        db.add(attachment)
+        db.commit()
+        attachment_id = attachment.id
+
+    response = _download(client, receipt["expense"], attachment_id, admin_headers)
+
+    assert response.status_code == 200
+    disposition = response.headers["content-disposition"]
+    assert 'filename="facturacion.pdf"' in disposition
+    assert "filename*=UTF-8''facturaci%C3%B3n.pdf" in disposition
+
+
+def test_owner_downloads_own_receipt(receipt, client, real_auth, auth_headers) -> None:
     owner = _employee("lucia.garcia@pluxee.test")
-    app.dependency_overrides[get_current_user] = lambda: owner
 
-    assert _download(receipt["expense"], receipt["attachment"]).status_code == 200
+    response = _download(client, receipt["expense"], receipt["attachment"], auth_headers(owner))
+
+    assert response.status_code == 200
 
 
-def test_other_employee_cannot_download_receipt(receipt) -> None:
+def test_other_employee_cannot_download_receipt(receipt, client, real_auth, auth_headers) -> None:
     other = _employee("carlos.martin@pluxee.test")
-    app.dependency_overrides[get_current_user] = lambda: other
 
-    assert _download(receipt["expense"], receipt["attachment"]).status_code == 403
+    response = _download(client, receipt["expense"], receipt["attachment"], auth_headers(other))
+
+    assert response.status_code == 403
 
 
-def test_receipt_of_another_expense_returns_404(receipt) -> None:
-    assert _download(999999999, receipt["attachment"]).status_code == 404
-    assert _download(receipt["expense"], 999999999).status_code == 404
+def test_receipt_of_another_expense_returns_404(receipt, client) -> None:
+    assert _download(client, 999999999, receipt["attachment"]).status_code == 404
+    assert _download(client, receipt["expense"], 999999999).status_code == 404

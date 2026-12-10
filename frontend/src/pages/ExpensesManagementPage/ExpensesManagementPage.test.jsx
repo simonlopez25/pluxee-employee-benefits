@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -134,5 +134,64 @@ describe('ExpensesManagementPage', () => {
 
     expect(await screen.findByAltText('ticket.png')).toHaveAttribute('src', 'blob:ticket')
     expect(getReceipt).toHaveBeenCalledWith(1, 7)
+  })
+
+  it('muestra un error y no recarga la lista si falla la aprobación', async () => {
+    const user = userEvent.setup()
+    approveExpense.mockRejectedValue(new Error('No se pudo aprobar el gasto'))
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Aprobar' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo aprobar el gasto')
+    expect(screen.getByText('Lucía García')).toBeInTheDocument()
+    expect(getExpenses).toHaveBeenCalledTimes(1)
+  })
+
+  it('muestra el error dentro del modal si falla el rechazo', async () => {
+    const user = userEvent.setup()
+    rejectExpense.mockRejectedValue(new Error('No se pudo rechazar el gasto'))
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Rechazar' }))
+    await user.type(screen.getByLabelText('Motivo del rechazo'), 'Ticket ilegible')
+    await user.click(screen.getAllByRole('button', { name: 'Rechazar' }).at(-1))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo rechazar el gasto')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(rejectExpense).toHaveBeenCalledWith(1, 'Ticket ilegible')
+  })
+
+  it('muestra un error si no se puede cargar el justificante', async () => {
+    const user = userEvent.setup()
+    getExpense.mockRejectedValue(new Error('No se pudo cargar el justificante'))
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Ver justificante' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo cargar el justificante')
+  })
+
+  it('deshabilita las acciones mientras se recarga la lista', async () => {
+    const user = userEvent.setup()
+    approveExpense.mockResolvedValue({})
+    let resolveRefetch
+    getExpenses.mockResolvedValueOnce([PENDING_EXPENSE, APPROVED_EXPENSE]).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveRefetch = resolve
+        })
+    )
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Aprobar' }))
+    expect(await screen.findByText('Gasto de Lucía García aprobado')).toBeInTheDocument()
+
+    await waitFor(() => expect(resolveRefetch).toBeDefined())
+    expect(screen.getAllByRole('button', { name: 'Aprobar' })[0]).toBeDisabled()
+
+    await act(async () => resolveRefetch([PENDING_EXPENSE, APPROVED_EXPENSE]))
+
+    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Aprobar' })[0]).toBeEnabled())
   })
 })

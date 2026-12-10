@@ -1,10 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import './RejectExpenseModal.css'
 
 export function RejectExpenseModal({ expense, isSaving, errorMessage, onClose, onConfirm }) {
   const [reason, setReason] = useState('')
   const trimmedReason = reason.trim()
+  const reasonRef = useRef(null)
+  const previousFocusRef = useRef(null)
+
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement
+    reasonRef.current?.focus()
+    return () => {
+      previousFocusRef.current?.focus?.()
+    }
+  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -43,6 +53,7 @@ export function RejectExpenseModal({ expense, isSaving, errorMessage, onClose, o
         </label>
         <textarea
           id="rejectReason"
+          ref={reasonRef}
           className="rejectModalTextarea"
           rows={4}
           maxLength={500}
