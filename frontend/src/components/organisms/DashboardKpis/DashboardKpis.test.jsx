@@ -22,9 +22,9 @@ describe('DashboardKpis', () => {
     expect(screen.getByText(/75\.000,00/)).toBeInTheDocument()
     expect(screen.getByText('4 grupos')).toBeInTheDocument()
     expect(screen.getByText(/24\.360,00/)).toBeInTheDocument()
-    expect(screen.getByText('32,5% del presupuesto')).toBeInTheDocument()
+    expect(screen.getByText('32,5% del presupuesto · asignación actual')).toBeInTheDocument()
     expect(screen.getByText(/817,00/)).toBeInTheDocument()
-    expect(screen.getByText('4 gastos pendientes')).toBeInTheDocument()
+    expect(screen.getByText('4 gastos pendientes este mes')).toBeInTheDocument()
   })
 
   it('usa el singular cuando solo hay un grupo y un gasto pendiente', () => {
@@ -37,7 +37,7 @@ describe('DashboardKpis', () => {
     )
 
     expect(screen.getByText('1 grupo')).toBeInTheDocument()
-    expect(screen.getByText('1 gasto pendiente')).toBeInTheDocument()
+    expect(screen.getByText('1 gasto pendiente este mes')).toBeInTheDocument()
   })
 
   it('sin presupuesto global no muestra importe ni porcentaje', () => {

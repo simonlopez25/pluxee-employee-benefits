@@ -9,12 +9,12 @@ export function DashboardKpis({ hasBudget, employees, budget, assigned, consumed
     ? formatCountLabel(budget.groupsCount, 'grupo', 'grupos')
     : 'Sin presupuesto definido'
   const assignedHint = hasBudget
-    ? `${formatPercent(assigned.percentOfBudget)} del presupuesto`
-    : null
+    ? `${formatPercent(assigned.percentOfBudget)} del presupuesto · asignación actual`
+    : 'Asignación actual'
   const pendingHint = formatCountLabel(
     consumed.pendingCount,
-    'gasto pendiente',
-    'gastos pendientes'
+    'gasto pendiente este mes',
+    'gastos pendientes este mes'
   )
 
   return (
@@ -50,7 +50,7 @@ export function DashboardKpis({ hasBudget, employees, budget, assigned, consumed
           </span>
         </div>
         <p className="dashboardKpiValue">{formatCurrency(assigned.amount)}</p>
-        {assignedHint && <p className="dashboardKpiHint">{assignedHint}</p>}
+        <p className="dashboardKpiHint">{assignedHint}</p>
       </article>
 
       <article className="dashboardKpiCard">
