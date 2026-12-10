@@ -8,12 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 DepartmentName = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
 ]
-CurrencyCode = Annotated[str, StringConstraints(pattern=r"^[A-Za-z]{3}$", to_upper=True)]
 
 
 class DepartmentBase(BaseModel):
     name: DepartmentName = Field(description="Nombre del departamento")
-    currency: CurrencyCode = Field(description="Divisa de 3 letras, por ejemplo EUR")
 
 
 class DepartmentCreate(DepartmentBase):
@@ -39,6 +37,7 @@ class DepartmentResponse(DepartmentBase):
     )
 
     id: int = Field(description="Identificador único del departamento")
+    currency: str = Field(description="Divisa del departamento (en el MVP siempre EUR)")
     is_active: bool = Field(description="Departamento activo")
     created_at: datetime = Field(description="Fecha de creación")
 

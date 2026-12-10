@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core.constants import UserRole
+from app.core.constants import DEFAULT_CURRENCY, UserRole
 from app.core.errors import NotFoundError
 from app.models.department import Department
 from app.models.package import Package
@@ -86,7 +86,7 @@ def create_department(
     actor_id: int | None = None,
 ) -> Department:
     ensure_name_is_available(db, Department, data.name, message=NAME_TAKEN_MESSAGE)
-    department = Department(name=data.name, currency=data.currency)
+    department = Department(name=data.name, currency=DEFAULT_CURRENCY)
     department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
     if actor_id is not None:
         audit_department_create(db, actor_id, department)
@@ -115,7 +115,6 @@ def update_department(
         exclude_id=department_id,
     )
     department.name = data.name
-    department.currency = data.currency
     department = save_or_conflict(db, department, message=NAME_TAKEN_MESSAGE)
     if actor_id is not None:
         audit_department_update(db, actor_id, department, before_data)

@@ -41,7 +41,7 @@ def clean_test_departments():
 
 
 def _create_department(**overrides) -> dict:
-    payload = {"name": f"{TEST_NAME_PREFIX} Base", "currency": "EUR", **overrides}
+    payload = {"name": f"{TEST_NAME_PREFIX} Base", **overrides}
     response = client.post("/api/departments", json=payload)
     assert response.status_code == 201, response.text
     return response.json()
@@ -114,7 +114,7 @@ def test_list_departments_filters_by_is_active() -> None:
     assert {d["id"] for d in active} <= {d["id"] for d in all_departments}
 
 
-def test_create_department_returns_201_and_normalizes_currency() -> None:
+def test_create_department_always_uses_eur() -> None:
     response = client.post(
         "/api/departments",
         json={"name": f"{TEST_NAME_PREFIX} Producto", "currency": "usd"},
@@ -124,7 +124,7 @@ def test_create_department_returns_201_and_normalizes_currency() -> None:
     body = response.json()
     assert isinstance(body["id"], int)
     assert body["name"] == f"{TEST_NAME_PREFIX} Producto"
-    assert body["currency"] == "USD"
+    assert body["currency"] == "EUR"
     assert body["is_active"] is True
 
 
@@ -133,11 +133,11 @@ def test_create_duplicate_department_name_returns_409() -> None:
 
     exact = client.post(
         "/api/departments",
-        json={"name": f"{TEST_NAME_PREFIX} Duplicado", "currency": "EUR"},
+        json={"name": f"{TEST_NAME_PREFIX} Duplicado"},
     )
     different_case = client.post(
         "/api/departments",
-        json={"name": f"{TEST_NAME_PREFIX.lower()} duplicado", "currency": "EUR"},
+        json={"name": f"{TEST_NAME_PREFIX.lower()} duplicado"},
     )
 
     for response in (exact, different_case):
@@ -151,7 +151,7 @@ def test_update_department_with_put_and_rejects_duplicate_name() -> None:
 
     conflict = client.put(
         f"/api/departments/{second['id']}",
-        json={"name": f"{TEST_NAME_PREFIX} primero", "currency": "EUR"},
+        json={"name": f"{TEST_NAME_PREFIX} primero"},
     )
     assert conflict.status_code == 409
 
@@ -162,7 +162,7 @@ def test_update_department_with_put_and_rejects_duplicate_name() -> None:
     assert updated.status_code == 200
     body = updated.json()
     assert body["name"] == f"{TEST_NAME_PREFIX} Segundo Editado"
-    assert body["currency"] == "GBP"
+    assert body["currency"] == "EUR"
 
 
 def test_get_and_update_missing_department_returns_404() -> None:
@@ -171,7 +171,7 @@ def test_get_and_update_missing_department_returns_404() -> None:
     get_resp = client.get(f"/api/departments/{missing_id}")
     put_resp = client.put(
         f"/api/departments/{missing_id}",
-        json={"name": f"{TEST_NAME_PREFIX} Inexistente", "currency": "EUR"},
+        json={"name": f"{TEST_NAME_PREFIX} Inexistente"},
     )
 
     for resp in (get_resp, put_resp):
