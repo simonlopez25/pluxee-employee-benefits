@@ -19,6 +19,7 @@ from app.models import (
     Package,
     User,
 )
+from app.services import dashboard_queries
 from app.services.expense_export_service import HEADERS
 
 client = TestClient(app)
@@ -101,16 +102,6 @@ def _employee_with_package_id() -> int:
             .order_by(User.id)
             .limit(1)
         )
-
-
-def _set_user_active(user_id: int, is_active: bool) -> None:
-    with SessionLocal() as db:
-        db.execute(
-            update(User)
-            .where(User.id == user_id)
-            .values(is_active=is_active, deactivated_at=None if is_active else func.now())
-        )
-        db.commit()
 
 
 def _add_expense(
@@ -290,15 +281,16 @@ def test_dashboard_pending_list_is_limited_and_has_expected_fields():
 
 
 def test_dashboard_excludes_deactivated_employees():
-    before = client.get("/api/dashboard").json()["employees"]
     user_id = _employee_with_package_id()
-    _set_user_active(user_id, False)
-    try:
-        after = client.get("/api/dashboard").json()["employees"]
-    finally:
-        _set_user_active(user_id, True)
-    assert after["with_package"] == before["with_package"] - 1
-    assert after["total"] == before["total"] - 1
+    with SessionLocal() as db:
+        with_package_before = dashboard_queries.employees_with_package_count(db)
+        total_before = dashboard_queries.active_employees_count(db)
+        db.execute(update(User).where(User.id == user_id).values(is_active=False))
+        with_package_after = dashboard_queries.employees_with_package_count(db)
+        total_after = dashboard_queries.active_employees_count(db)
+        db.rollback()
+    assert with_package_after == with_package_before - 1
+    assert total_after == total_before - 1
 
 
 def test_export_requires_token(real_auth):
@@ -312,7 +304,7 @@ def test_export_forbidden_for_employee(real_auth, employee_headers):
 
 
 def test_export_returns_excel_friendly_csv_with_approved_expenses_by_default():
-    _add_expense("APPROVED", "100.00", description=f"Menú, con comillas \" {MARKER}")
+    _add_expense("APPROVED", "100.00", description=f'Menú, con comillas " {MARKER}')
     _add_expense("PENDING", "40.00")
     _add_expense("REJECTED", "999.00")
     response = client.get(
@@ -330,7 +322,7 @@ def test_export_returns_excel_friendly_csv_with_approved_expenses_by_default():
     assert row["Importe"] == "100,00"
     assert row["Fecha del gasto"] == "10/06/2027"
     assert row["Estado"] == "Aprobado"
-    assert row["Descripción"] == f"Menú, con comillas \" {MARKER}"
+    assert row["Descripción"] == f'Menú, con comillas " {MARKER}'
     assert row["Divisa"] != ""
 
 
