@@ -14,7 +14,6 @@ const mapDepartmentFromApi = (item) => ({
 
 const mapDepartmentToApi = (departmentData) => ({
   name: departmentData.name.trim(),
-  currency: departmentData.currency.trim().toUpperCase(),
 })
 
 export const getDepartments = async (filters = {}) => {
