@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import require_admin
+from app.models.user import User
 from app.routes._responses import error_conflict, error_not_found, error_validation
 from app.schemas.budget import (
     BenefitReferenceBulkUpdate,
@@ -65,10 +66,10 @@ def get_monthly_budget(
 )
 def upsert_global_budget(
     payload: GlobalBudgetUpsert,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-    _=Depends(require_admin),
 ) -> GlobalBudgetResponse:
-    row = budget_service.upsert_global_budget(db, payload.period, payload.total_amount)
+    row = budget_service.upsert_global_budget(db, payload.period, payload.total_amount, admin.id)
     return budget_service.global_budget_response(db, row)
 
 
@@ -82,11 +83,11 @@ def upsert_global_budget(
 def upsert_department_budget(
     department_id: Annotated[int, Path(description="Id del departamento")],
     payload: DepartmentBudgetUpsert,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-    _=Depends(require_admin),
 ) -> DepartmentBudgetResponse:
     row = budget_service.upsert_department_budget(
-        db, department_id, payload.period, payload.allocated_amount
+        db, department_id, payload.period, payload.allocated_amount, admin.id
     )
     return budget_service.department_budget_detail(db, row)
 
@@ -101,9 +102,9 @@ def upsert_department_budget(
 def upsert_benefit_references(
     department_id: Annotated[int, Path(description="Id del departamento")],
     payload: BenefitReferenceBulkUpdate,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-    _=Depends(require_admin),
 ) -> DepartmentBudgetResponse:
     return budget_service.upsert_benefit_references(
-        db, department_id, payload.period, payload.references
+        db, department_id, payload.period, payload.references, admin.id
     )
