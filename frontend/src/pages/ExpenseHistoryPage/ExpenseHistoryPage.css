@@ -54,7 +54,9 @@
   font-size: var(--fs-base);
   background: var(--colorCardBg);
   color: var(--colorTextPrimary);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .expenseHistorySearchInput:focus {
@@ -113,7 +115,9 @@
   opacity: 0.6;
   cursor: pointer;
   border-radius: 4px;
-  transition: opacity 0.15s ease, background 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease;
 }
 
 .expenseHistoryAlertDismiss:hover {

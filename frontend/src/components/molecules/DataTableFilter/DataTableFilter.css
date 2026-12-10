@@ -52,7 +52,9 @@
   font-size: var(--fs-md);
   background: var(--colorCardBg);
   color: var(--colorTextPrimary);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .dataTableFilterInput:focus {
