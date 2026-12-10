@@ -107,14 +107,14 @@
 
 .groupsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 20px;
   margin-bottom: 32px;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   .groupsGrid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -160,9 +160,15 @@
 
 .groupsLoadingGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 20px;
   margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .groupsLoadingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .groupsCardSkeleton {
