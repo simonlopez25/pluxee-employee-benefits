@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -26,6 +26,7 @@ client = TestClient(app)
 
 TEST_DEPARTMENT = "Test ASG Ventas"
 TEST_EMAIL = "@test-asg.pluxee.test"
+TEST_BENEFIT = "Test ASG Comida"
 
 
 def _delete_test_data() -> None:
@@ -33,11 +34,17 @@ def _delete_test_data() -> None:
         departments = select(Department.id).where(Department.name == TEST_DEPARTMENT)
         users = select(User.id).where(User.email.endswith(TEST_EMAIL))
         package_ids = select(Package.id).where(Package.department_id.in_(departments))
-        db.execute(delete(ExpenseAllocation).where(ExpenseAllocation.expense_id.in_(
-            select(Expense.id).where(Expense.user_id.in_(users))
-        )))
+        benefit_ids = select(Benefit.id).where(Benefit.name == TEST_BENEFIT)
+        db.execute(
+            delete(ExpenseAllocation).where(
+                ExpenseAllocation.expense_id.in_(
+                    select(Expense.id).where(Expense.user_id.in_(users))
+                )
+            )
+        )
         db.execute(delete(Expense).where(Expense.user_id.in_(users)))
         db.execute(delete(PackageBenefit).where(PackageBenefit.package_id.in_(package_ids)))
+        db.execute(delete(Benefit).where(Benefit.id.in_(benefit_ids)))
         db.execute(delete(EmployeeAssignment).where(EmployeeAssignment.user_id.in_(users)))
         db.execute(delete(Package).where(Package.department_id.in_(departments)))
         db.execute(delete(DepartmentBudget).where(DepartmentBudget.department_id.in_(departments)))
@@ -47,9 +54,9 @@ def _delete_test_data() -> None:
 
 
 def _get_or_create_benefit(db, package_id: int) -> Benefit:
-    benefit = db.scalar(select(Benefit).where(Benefit.name == "Comida"))
+    benefit = db.scalar(select(Benefit).where(Benefit.name == TEST_BENEFIT))
     if benefit is None:
-        benefit = Benefit(name="Comida", description="Comida", is_active=True)
+        benefit = Benefit(name=TEST_BENEFIT, description="Comida", is_active=True)
         db.add(benefit)
         db.flush()
     package_benefit = db.scalar(
@@ -86,14 +93,16 @@ def _create_expense(
     benefit_id: int,
     amount: str,
     status: str = "APPROVED",
+    expense_date: date | None = None,
 ) -> None:
     expense = Expense(
         user_id=db.get(EmployeeAssignment, assignment_id).user_id,
         benefit_id=benefit_id,
         amount=Decimal(amount),
-        expense_date=date.today(),
+        expense_date=expense_date or date.today(),
         description="Test expense",
         status=status,
+        rejection_reason="Gasto de prueba" if status == "REJECTED" else None,
     )
     db.add(expense)
     db.flush()
@@ -310,3 +319,71 @@ def test_update_amount_below_pending_consumed_returns_400(scenario) -> None:
     assert response.status_code == 400
     expected_msg = "No se puede reducir el importe por debajo del saldo ya consumido"
     assert expected_msg in response.json()["error"]["message"]
+
+
+def test_update_amount_equal_to_consumed_returns_200(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db, ana["assignment_id"], scenario["package"], benefit.id, "30.00", "APPROVED"
+        )
+
+    response = _update(ana["assignment_id"], "30.00")
+
+    assert response.status_code == 200
+    assert Decimal(response.json()["assigned_amount"]) == Decimal("30.00")
+
+
+def test_update_amount_ignores_rejected_expenses(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db, ana["assignment_id"], scenario["package"], benefit.id, "60.00", "REJECTED"
+        )
+
+    response = _update(ana["assignment_id"], "50.00")
+
+    assert response.status_code == 200
+
+
+def test_update_amount_ignores_previous_month_expenses(scenario) -> None:
+    _assign(scenario["package"])
+    last_day_of_previous_month = date.today().replace(day=1) - timedelta(days=1)
+    with SessionLocal() as db:
+        ana, _ = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db,
+            ana["assignment_id"],
+            scenario["package"],
+            benefit.id,
+            "60.00",
+            "APPROVED",
+            expense_date=last_day_of_previous_month,
+        )
+
+    response = _update(ana["assignment_id"], "50.00")
+
+    assert response.status_code == 200
+
+
+def test_list_returns_consumed_amount(scenario) -> None:
+    _assign(scenario["package"])
+    with SessionLocal() as db:
+        ana, luis = _list(scenario["package"])
+        benefit = _get_or_create_benefit(db, scenario["package"])
+        _create_expense(
+            db, ana["assignment_id"], scenario["package"], benefit.id, "30.00", "APPROVED"
+        )
+        _create_expense(
+            db, luis["assignment_id"], scenario["package"], benefit.id, "10.00", "PENDING"
+        )
+
+    ana_after, luis_after = _list(scenario["package"])
+
+    assert Decimal(ana_after["consumed_amount"]) == Decimal("30.00")
+    assert Decimal(luis_after["consumed_amount"]) == Decimal("10.00")
