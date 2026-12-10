@@ -1,0 +1,99 @@
+.dashboardKpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .dashboardKpis {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dashboardKpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dashboardKpiCard {
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusLg);
+  padding: 16px;
+  box-shadow: 0 1px 3px var(--colorBlack4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .dashboardKpiCard {
+    padding: 20px;
+  }
+}
+
+.dashboardKpiHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dashboardKpiLabel {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--colorTextSecondary);
+}
+
+@media (min-width: 640px) {
+  .dashboardKpiLabel {
+    font-size: var(--fs-base);
+  }
+}
+
+.dashboardKpiIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radiusMd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dashboardKpiIconSoft {
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorIndigo);
+}
+
+.dashboardKpiIconPrimary {
+  background-color: var(--colorIndigo);
+  color: var(--colorWhite);
+}
+
+.dashboardKpiIconSuccess {
+  background-color: var(--colorSuccessBg);
+  color: var(--colorSuccess);
+}
+
+.dashboardKpiValue {
+  margin: 12px 0 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigoDeep);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .dashboardKpiValue {
+    font-size: var(--fs-3xl);
+  }
+}
+
+.dashboardKpiHint {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--colorTextMuted);
+}

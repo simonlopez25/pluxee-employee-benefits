@@ -7,6 +7,7 @@ import Login from '../pages/Login/Login'
 import Profile from '../pages/Profile/Profile'
 import { BenefitsCatalogPage } from '../pages/BenefitsCatalogPage/BenefitsCatalogPage'
 import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage'
+import { DashboardPage } from '../pages/DashboardPage/DashboardPage'
 import { GroupsPage } from '../pages/GroupsPage/GroupsPage'
 import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
@@ -47,15 +48,7 @@ export function AppRoutes() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/employees" element={<EmployeesPage />} />
           <Route path="/admin/employees" element={<Navigate to="/employees" replace />} />
-          <Route
-            path="/dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                description="Resumen general de beneficios y métricas clave."
-              />
-            }
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/groups" element={<GroupsPage />} />
           <Route path="/budgets" element={<BudgetsPage />} />
           <Route path="/catalog" element={<BenefitsCatalogPage />} />

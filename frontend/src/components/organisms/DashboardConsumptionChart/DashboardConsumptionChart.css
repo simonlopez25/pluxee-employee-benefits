@@ -1,0 +1,148 @@
+.dashboardChart {
+  background-color: var(--colorWhite);
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusLg);
+  padding: 20px;
+  box-shadow: 0 1px 3px var(--colorBlack4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboardChartHeader {
+  margin-bottom: 16px;
+}
+
+.dashboardChartTitle {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.dashboardChartBody {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dashboardChartAxis {
+  height: 256px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.dashboardChartTick {
+  font-size: var(--fs-md);
+  color: var(--colorTextMuted);
+  line-height: 1;
+}
+
+.dashboardChartPlot {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboardChartBars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  height: 100%;
+}
+
+.dashboardChartBarItem {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 256px;
+}
+
+.dashboardChartBarArea {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dashboardChartBarHighlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  background-color: #d9d9d9;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.dashboardChartBarItem:hover .dashboardChartBarHighlight,
+.dashboardChartBarItem:hover .dashboardChartTooltip {
+  opacity: 1;
+}
+
+.dashboardChartBar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background-color: var(--colorIndigo);
+  border-radius: 8px 8px 0 0;
+}
+
+.dashboardChartTooltip {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  background-color: var(--colorWhite);
+  color: var(--colorTextPrimary);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.dashboardChartTooltipName {
+  font-weight: var(--fw-medium);
+}
+
+.dashboardChartTooltipValue {
+  font-weight: var(--fw-medium);
+}
+
+.dashboardChartBarLabel {
+  padding-top: 10px;
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.dashboardChartEmpty {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  font-size: var(--fs-base);
+  color: var(--colorTextMuted);
+}
