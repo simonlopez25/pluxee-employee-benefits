@@ -42,6 +42,7 @@ INVALID_DATE_RANGE = "La fecha de inicio no puede ser posterior a la fecha final
 EXPENSE_ALREADY_REVIEWED = "El gasto ya ha sido revisado"
 REJECTION_REASON_REQUIRED = "El motivo de rechazo es obligatorio"
 UNAUTHORIZED_ACTION = "No tienes permisos para esta acción"
+ATTACHMENT_NOT_FOUND = "El justificante no existe"
 
 
 def _check_period(expense_date: date, period: date | None) -> None:
@@ -405,6 +406,17 @@ def update_expense(
     db.commit()
     db.refresh(expense)
     return to_response(expense, db)
+
+
+def get_attachment(db: Session, expense_id: int, attachment_id: int, user: User) -> Attachment:
+    expense = _get_expense_or_404(db, expense_id)
+    if user.role == UserRole.EMPLOYEE.value and expense.user_id != user.id:
+        raise AppError(UNAUTHORIZED_ACTION, status_code=403, code="forbidden")
+
+    attachment = db.get(Attachment, attachment_id)
+    if attachment is None or attachment.expense_id != expense_id:
+        raise NotFoundError(ATTACHMENT_NOT_FOUND)
+    return attachment
 
 
 def _get_expense_or_404(db: Session, expense_id: int) -> Expense:
