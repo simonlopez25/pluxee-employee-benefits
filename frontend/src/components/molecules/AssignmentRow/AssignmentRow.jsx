@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Badge } from '../../atoms/Badge/Badge'
 import { Button } from '../../atoms/Button/Button'
+import { formatCurrency } from '../../../utils/format'
 import './AssignmentRow.css'
 
 export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
@@ -18,8 +19,8 @@ export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
     if (num < 0) {
       return 'El importe no puede ser negativo'
     }
-    if (consumedAmount > 0 && num < consumedAmount) {
-      return `El importe no puede ser inferior al saldo consumido (${consumedAmount.toFixed(2)})`
+    if (num < consumedAmount) {
+      return `El importe no puede ser inferior al saldo consumido (${formatCurrency(consumedAmount)})`
     }
     return null
   }
@@ -47,7 +48,7 @@ export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
       </Badge>
       {isAdjusted && <Badge variant="basic">Ajustado</Badge>}
       {consumedAmount > 0 && (
-        <span className="assignmentRowConsumed">Consumido: {consumedAmount.toFixed(2)}</span>
+        <span className="assignmentRowConsumed">Consumido: {formatCurrency(consumedAmount)}</span>
       )}
 
       {isAssigned && (
@@ -61,10 +62,14 @@ export function AssignmentRow({ row, defaultAmount, isSaving, onSave }) {
             onChange={handleChange}
             aria-label={`Importe de ${row.full_name}`}
             aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={error ? `${row.assignment_id}-error` : undefined}
+            aria-describedby={error ? `assignment-${row.assignment_id}-error` : undefined}
           />
           {error && (
-            <span id={`${row.assignment_id}-error`} className="assignmentRowError" role="alert">
+            <span
+              id={`assignment-${row.assignment_id}-error`}
+              className="assignmentRowError"
+              role="alert"
+            >
               {error}
             </span>
           )}

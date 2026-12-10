@@ -33,12 +33,12 @@
   border-radius: 8px;
 }
 
-.assignmentRowInput[aria-invalid="true"] {
-  border-color: var(--colorError);
+.assignmentRowInput[aria-invalid='true'] {
+  border-color: var(--colorDanger);
 }
 
 .assignmentRowError {
   font-size: var(--fs-sm);
-  color: var(--colorError);
+  color: var(--colorDanger);
   white-space: nowrap;
 }

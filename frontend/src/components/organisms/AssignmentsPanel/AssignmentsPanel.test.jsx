@@ -98,14 +98,14 @@ describe('AssignmentsPanel', () => {
     render(<AssignmentsPanel packageItem={PACKAGE} />)
 
     // Wait for the data to load
-    await screen.findByText('Consumido: 40.00')
+    await screen.findByText('Consumido: 40,00 €')
 
     const input = screen.getByRole('spinbutton', { name: /importe de ana/i })
     await user.clear(input)
     await user.type(input, '30')
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'El importe no puede ser inferior al saldo consumido (40.00)'
+      'El importe no puede ser inferior al saldo consumido (40,00 €)'
     )
     expect(screen.getByRole('button', { name: 'Guardar' })).toBeDisabled()
   })
@@ -123,7 +123,7 @@ describe('AssignmentsPanel', () => {
     render(<AssignmentsPanel packageItem={PACKAGE} />)
 
     // Wait for the data to load
-    await screen.findByText('Consumido: 40.00')
+    await screen.findByText('Consumido: 40,00 €')
 
     const input = screen.getByRole('spinbutton', { name: /importe de ana/i })
     await user.clear(input)
