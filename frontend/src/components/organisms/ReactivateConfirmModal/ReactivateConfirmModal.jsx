@@ -48,7 +48,7 @@ function ReactivateConfirmDialogContent({ onClose, onConfirm, employee, isSubmit
       </header>
 
       <div className="reactivateModalBody">
-        <div className="reactivateModalAlert" role="alert">
+        <div className="reactivateModalAlert">
           <span className="reactivateModalAlertIcon">
             <Icon name="check" size={18} />
           </span>

@@ -1,0 +1,106 @@
+.dataTableWrapper {
+  overflow-x: auto;
+  border-radius: var(--radiusMd);
+  border: 1px solid var(--colorBorder);
+  background: var(--colorCardBg);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.dataTable thead {
+  background: var(--colorSurfaceSoft);
+}
+
+.dataTable th.dataTableCell {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextSecondary);
+  border-bottom: 1px solid var(--colorBorder);
+  white-space: nowrap;
+}
+
+.dataTable td.dataTableCell {
+  padding: 12px 16px;
+  color: var(--colorTextPrimary);
+  border-bottom: 1px solid var(--colorBorder);
+  vertical-align: middle;
+}
+
+.dataTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dataTableRowClickable {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dataTableRowClickable:hover {
+  background: var(--colorSurfaceMuted);
+}
+
+.dataTableSkeleton {
+  padding: 16px;
+}
+
+.skeletonTableHeader {
+  height: 44px;
+  background: linear-gradient(
+    90deg,
+    var(--colorBorderSubtle) 25%,
+    var(--colorBorder) 50%,
+    var(--colorBorderSubtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.skeletonTableRow {
+  height: 52px;
+  background: linear-gradient(
+    90deg,
+    var(--colorBorderSubtle) 25%,
+    var(--colorBorder) 50%,
+    var(--colorBorderSubtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.dataTableEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--colorTextMuted);
+}
+
+.dataTableEmptyIcon {
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.dataTableEmptyText {
+  margin: 0;
+  font-size: var(--fs-base);
+}

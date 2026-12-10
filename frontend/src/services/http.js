@@ -54,30 +54,13 @@ function formatDetail(detail) {
     .join(', ')
 }
 
-export async function request(path, options = {}) {
-  const token = getToken()
-  const headers = new Headers(options.headers || {})
-  if (!(options.body instanceof FormData)) {
-    headers.set('Content-Type', 'application/json')
-  }
-  if (token) {
-    headers.set('Authorization', `Bearer ${token}`)
-  }
-
-  const response = await fetch(`/api${path}`, {
-    ...options,
-    headers,
-  })
-
-  const body = await response.json().catch(() => null)
-
+function throwOnAuthFailure(response, body, path) {
   if (response.status === 401 && path !== '/login') {
     clearToken()
     clearUser()
     notifyAuthExpired('/login')
     throw new AuthError('session_expired', 'La sesión ha caducado. Vuelve a iniciar sesión', 401)
   }
-
   if (response.status === 403 && body?.error?.code === 'account_inactive' && path !== '/login') {
     clearToken()
     clearUser()
@@ -88,14 +71,48 @@ export async function request(path, options = {}) {
       403
     )
   }
+}
 
+function throwOnApiError(response, body, fallbackMessage = 'Error inesperado') {
   if (!response.ok) {
     const error = body?.error
-    const message = error?.message || formatDetail(body?.detail) || 'Error inesperado'
+    const message = error?.message || formatDetail(body?.detail) || fallbackMessage
     throw new ApiError(error?.code || 'unknown_error', message, response.status)
   }
+}
 
+export async function request(path, options = {}) {
+  const token = getToken()
+  const headers = new Headers(options.headers || {})
+  if (!(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json')
+  }
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
+  const response = await fetch(`/api${path}`, {
+    ...options,
+    headers,
+  })
+  const body = await response.json().catch(() => null)
+  throwOnAuthFailure(response, body, path)
+  throwOnApiError(response, body)
   return body
+}
+
+export async function requestBlob(path) {
+  const token = getToken()
+  const headers = new Headers()
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
+  const response = await fetch(`/api${path}`, { headers })
+  if (!response.ok) {
+    const body = await response.json().catch(() => null)
+    throwOnAuthFailure(response, body, path)
+    throwOnApiError(response, body, 'No se ha podido descargar el archivo')
+  }
+  return response.blob()
 }
 
 export function postJson(path, data) {

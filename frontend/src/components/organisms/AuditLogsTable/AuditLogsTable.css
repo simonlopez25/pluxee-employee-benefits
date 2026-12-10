@@ -1,0 +1,43 @@
+.auditLogsTableContainer {
+  width: 100%;
+}
+
+.auditLogsEntityType {
+  font-weight: var(--fw-medium);
+  color: var(--colorTextPrimary);
+}
+
+.auditLogsEntityId {
+  font-size: var(--fs-sm);
+  color: var(--colorTextSecondary);
+  background: var(--colorSurfaceSoft);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.auditLogsDetailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 4px;
+  background: var(--colorCardBg);
+  color: var(--colorTextSecondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auditLogsDetailBtn:hover {
+  background: var(--colorIndigo);
+  border-color: var(--colorIndigo);
+  color: var(--colorWhite);
+}
+
+.auditLogsDetailBtn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
+}

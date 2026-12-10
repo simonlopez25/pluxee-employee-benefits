@@ -1,5 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, clearToken, getToken, postForm, postJson, request, setToken } from './http'
+import {
+  ApiError,
+  AuthError,
+  clearToken,
+  getToken,
+  postForm,
+  postJson,
+  request,
+  requestBlob,
+  setToken,
+} from './http'
 
 function jsonResponse(status, body) {
   return {
@@ -163,6 +173,54 @@ describe('request', () => {
     expect(err.code).toBe('unknown_error')
     expect(err.message).toBe('Error inesperado')
     expect(err.status).toBe(500)
+  })
+})
+
+describe('requestBlob', () => {
+  it('descarga el binario con Authorization Bearer y sin Content-Type', async () => {
+    setToken('token-de-prueba')
+    const blob = new Blob(['id;importe'])
+    fetchMock.mockResolvedValue({ ok: true, status: 200, blob: async () => blob })
+    const result = await requestBlob('/dashboard/expenses/export?period=2026-12-01')
+    expect(result).toBe(blob)
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toBe('/api/dashboard/expenses/export?period=2026-12-01')
+    expect(opts.headers.get('Authorization')).toBe('Bearer token-de-prueba')
+    expect(opts.headers.get('Content-Type')).toBeNull()
+  })
+
+  it('ante un 401 borra el token y lanza AuthError', async () => {
+    setToken('caducado')
+    fetchMock.mockResolvedValue(jsonResponse(401, { error: { code: 'invalid_token' } }))
+    const err = await requestBlob('/dashboard/expenses/export').catch((e) => e)
+    expect(err).toBeInstanceOf(AuthError)
+    expect(err.code).toBe('session_expired')
+    expect(getToken()).toBeNull()
+  })
+
+  it('ante un error de API lanza ApiError con el mensaje del backend', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(403, { error: { code: 'forbidden_role', message: 'Acceso denegado' } })
+    )
+    const err = await requestBlob('/dashboard/expenses/export').catch((e) => e)
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err.status).toBe(403)
+    expect(err.message).toBe('Acceso denegado')
+  })
+
+  it('ante un error sin cuerpo JSON lanza ApiError con un mensaje claro y el estado', async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 502,
+      json: async () => {
+        throw new SyntaxError('Unexpected token')
+      },
+    })
+    const err = await requestBlob('/dashboard/expenses/export').catch((e) => e)
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err.status).toBe(502)
+    expect(err.code).toBe('unknown_error')
+    expect(err.message).toBe('No se ha podido descargar el archivo')
   })
 })
 

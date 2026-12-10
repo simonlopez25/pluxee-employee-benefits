@@ -39,6 +39,10 @@ def create_app() -> FastAPI:
                 ),
             },
             {
+                "name": "dashboard",
+                "description": "Resumen del dashboard de administración y exportación de gastos.",
+            },
+            {
                 "name": "departments",
                 "description": "Departamentos de la plantilla.",
             },

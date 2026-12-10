@@ -12,6 +12,10 @@ class EmployeeAssignmentRow(BaseModel):
     assigned_amount: Decimal | None = Field(
         description="Importe mensual asignado (null si no lo tiene)"
     )
+    consumed_amount: Decimal | None = Field(
+        default=None,
+        description="Importe ya consumido (aprobado + pendiente) en el periodo actual",
+    )
 
     @computed_field
     @property

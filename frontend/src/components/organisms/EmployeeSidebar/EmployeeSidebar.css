@@ -207,7 +207,9 @@
     max-width: 85vw;
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 0.2s ease, visibility 0.2s;
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s;
     z-index: 60;
     overflow-y: auto;
     box-shadow: 4px 0 24px var(--colorIndigoDark35);

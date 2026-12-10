@@ -7,6 +7,7 @@ import Login from '../pages/Login/Login'
 import Profile from '../pages/Profile/Profile'
 import { BenefitsCatalogPage } from '../pages/BenefitsCatalogPage/BenefitsCatalogPage'
 import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage'
+import { DashboardPage } from '../pages/DashboardPage/DashboardPage'
 import { GroupsPage } from '../pages/GroupsPage/GroupsPage'
 import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage'
 import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
@@ -14,7 +15,10 @@ import { AssignmentsPage } from '../pages/AssignmentsPage/AssignmentsPage'
 import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
 import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
 import { ExpenseFormPage } from '../pages/ExpenseFormPage/ExpenseFormPage'
+import { EmployeeExpensesPage } from '../pages/EmployeeExpensesPage/EmployeeExpensesPage'
 import { EmployeeLayout } from '../components/templates/EmployeeLayout/EmployeeLayout'
+import { AuditLogsPage } from '../pages/AuditLogsPage/AuditLogsPage'
+import { ExpenseHistoryPage } from '../pages/ExpenseHistoryPage/ExpenseHistoryPage'
 
 function ChangePasswordRoute() {
   const { user } = useAuth()
@@ -44,15 +48,7 @@ export function AppRoutes() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/employees" element={<EmployeesPage />} />
           <Route path="/admin/employees" element={<Navigate to="/employees" replace />} />
-          <Route
-            path="/dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                description="Resumen general de beneficios y métricas clave."
-              />
-            }
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/groups" element={<GroupsPage />} />
           <Route path="/budgets" element={<BudgetsPage />} />
           <Route path="/catalog" element={<BenefitsCatalogPage />} />
@@ -66,6 +62,8 @@ export function AppRoutes() {
               />
             }
           />
+          <Route path="/expenses/history" element={<ExpenseHistoryPage />} />
+          <Route path="/audit-logs" element={<AuditLogsPage />} />
         </Route>
       </Route>
 
@@ -74,16 +72,7 @@ export function AppRoutes() {
           <Route element={<EmployeeLayout />}>
             <Route path="/employee" element={<EmployeeHomePage />} />
             <Route path="/employee/benefits" element={<EmployeePackagesPage />} />
-            <Route
-              path="/employee/expenses"
-              element={
-                <PlaceholderPage
-                  layout={null}
-                  title="Historial de gastos"
-                  description="Consulta el estado de tus gastos registrados."
-                />
-              }
-            />
+            <Route path="/employee/expenses" element={<EmployeeExpensesPage />} />
             <Route path="/employee/expenses/new" element={<ExpenseFormPage />} />
           </Route>
         </Route>

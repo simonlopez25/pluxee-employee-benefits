@@ -1,0 +1,155 @@
+.employee-expenses {
+  padding: 24px;
+  background: var(--colorBg);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-expenses__inner {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.employee-expenses__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.employee-expenses__header h1 {
+  margin: 0;
+  color: var(--colorIndigo);
+  font-size: var(--fs-4xl);
+}
+
+.employee-expenses__subtitle {
+  margin: 4px 0 0;
+  color: var(--colorTextSecondary);
+}
+
+.employee-expenses__filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 16px;
+  background: var(--colorCardBg);
+  border: 1px solid var(--colorBorder);
+  border-radius: 12px;
+}
+
+.employee-expenses__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.employee-expenses__label {
+  color: var(--colorTextPrimary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+}
+
+.employee-expenses__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 8px;
+  background: var(--colorCardBg);
+  color: var(--colorTextPrimary);
+  font-size: var(--fs-lg);
+}
+
+.employee-expenses__input:focus {
+  outline: none;
+  border-color: var(--colorIndigo);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
+}
+
+.employee-expenses__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.employee-expenses__state {
+  color: var(--colorTextSecondary);
+  padding: 24px 0;
+  text-align: center;
+}
+
+.employee-expenses__state--error {
+  color: var(--colorDanger);
+}
+
+.employee-expenses__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--colorCardBg);
+  border: 1px solid var(--colorBorder);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px var(--colorBlack4);
+}
+
+.employee-expenses__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.employee-expenses__card-head h2 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--colorTextPrimary);
+}
+
+.employee-expenses__date {
+  margin: 2px 0 0;
+  color: var(--colorTextMuted);
+  font-size: var(--fs-md);
+}
+
+.employee-expenses__description {
+  margin: 0;
+  color: var(--colorTextSecondary);
+  font-size: var(--fs-base);
+}
+
+.employee-expenses__reason {
+  margin: 0;
+  color: var(--colorDanger);
+  font-size: var(--fs-md);
+}
+
+.employee-expenses__amount {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+  font-size: var(--fs-lg);
+}
+
+@media (max-width: 768px) {
+  .employee-expenses {
+    padding: 16px;
+  }
+
+  .employee-expenses__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-expenses__header {
+    flex-direction: column;
+  }
+}

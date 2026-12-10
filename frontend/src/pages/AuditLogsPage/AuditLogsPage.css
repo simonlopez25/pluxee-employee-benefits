@@ -1,0 +1,114 @@
+.auditLogsPage {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.auditLogsHeader {
+  margin-bottom: 24px;
+}
+
+.auditLogsTitle {
+  margin: 0 0 4px;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorTextPrimary);
+}
+
+.auditLogsSubtitle {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--colorTextSecondary);
+}
+
+.auditLogsAlert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: var(--fs-base);
+}
+
+.auditLogsAlertSuccess {
+  background: var(--colorSuccessBg);
+  border: 1px solid var(--colorSuccessBorder);
+  color: var(--colorSuccessText);
+}
+
+.auditLogsAlertError {
+  background: var(--colorDangerBg);
+  border: 1px solid var(--colorDangerBorder);
+  color: var(--colorDangerText);
+}
+
+.auditLogsAlertIcon {
+  flex-shrink: 0;
+}
+
+.auditLogsAlertText {
+  flex: 1;
+}
+
+.auditLogsAlertDismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  border-radius: 4px;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease;
+}
+
+.auditLogsAlertDismiss:hover {
+  opacity: 1;
+  background: var(--colorBlack4);
+}
+
+.auditLogsRetryButton {
+  margin-left: 8px;
+}
+
+.auditLogsFiltersSection {
+  margin-bottom: 16px;
+}
+
+.auditLogsToggleFilters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 8px;
+  background: var(--colorCardBg);
+  color: var(--colorTextPrimary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s ease;
+}
+
+.auditLogsToggleFilters:hover {
+  background: var(--colorSurfaceMuted);
+  border-color: var(--colorIndigo);
+  color: var(--colorIndigo);
+}
+
+@media (max-width: 768px) {
+  .auditLogsPage {
+    padding: 16px;
+  }
+
+  .auditLogsTitle {
+    font-size: var(--fs-3xl);
+  }
+}
