@@ -9,217 +9,426 @@
 </div>
 
 
+
+<div align="center">
+
 # Pluxee Employee Benefits
 
-Plataforma web para la gestión de beneficios para empleados (comida, transporte, formación y guardería). Permite a RR. HH. administrar catálogo, presupuestos, paquetes y asignaciones, y a las personas empleadas consultar su saldo y registrar gastos con justificante.
+**Plataforma web para la gestión de beneficios flexibles de empleados**
 
-> Estado del proyecto: **en progreso (WIP)**.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)](https://neon.tech/)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00)](https://www.sqlalchemy.org/)
+[![License](https://img.shields.io/badge/Uso-Acad%C3%A9mico-221C46)](#licencia)
 
-## Demo
+[Demo](<!-- AÑADIR ENLACE VERCEL -->)  · [Documentación funcional](<!-- AÑADIR ENLACE DRIVE/CONFLUENCE/NOTION -->) · 
 
-- Aplicación (Vercel): https://pluxee-employee-benefits.vercel.app
-- API / Swagger: http://localhost:4000/docs (solo en local; en Vercel la API se sirve bajo `/api`)
+</div>
 
-## Descripción
+---
 
-El proyecto centraliza en una sola aplicación procesos que suelen gestionarse de forma manual: configuración de beneficios, reparto de presupuesto, asignación de paquetes por empleado y seguimiento de gastos. La aplicación diferencia dos roles:
+## Sobre el proyecto
 
-- **ADMIN (RR. HH.):** gestión de empleados, departamentos, catálogo de beneficios, paquetes, presupuestos y asignaciones.
-- **EMPLOYEE:** consulta de saldo/disponible y registro de gastos con justificante.
+**Pluxee Employee Benefits** es una aplicación web para gestionar beneficios flexibles de empleados en una sola plataforma. Permite a RR. HH. administrar catálogo, presupuestos y asignaciones, y permite a cada empleado consultar su saldo y registrar gastos con justificante de forma trazable.
 
-La documentación funcional (reglas de negocio, historias de usuario, épicas y acuerdos de producto) se mantiene en el espacio de documentación del equipo.
+El portal tiene dos espacios:
+
+- **Panel de administración (ADMIN / RR. HH.)**. Gestión de grupos, empleados, beneficios, paquetes, presupuestos, asignaciones, revisión de gastos, auditoría y dashboard.
+- **Portal de empleado (EMPLOYEE)**. Consulta de saldo y paquetes, registro de gastos con justificante e historial personal de solicitudes.
+
+Es el proyecto final desarrollado por el **Equipo 3 · Factoría F5** en colaboración con **Pluxee**, a partir del briefing del cliente y las decisiones acordadas durante las reuniones y sprints.
+
+---
+
+## Índice
+
+- [Capturas](#capturas)
+- [Funcionalidades](#funcionalidades)
+- [Ciclo de vida de un gasto](#ciclo-de-vida-de-un-gasto)
+- [Permisos por rol](#permisos-por-rol)
+- [Tecnologías](#tecnologías)
+- [Arquitectura](#arquitectura)
+- [Modelo de datos](#modelo-de-datos)
+- [Puesta en marcha](#puesta-en-marcha)
+- [Variables de entorno](#variables-de-entorno)
+- [Comandos](#comandos)
+- [Tests](#tests)
+- [API](#api)
+- [Seguridad y reglas de negocio](#seguridad-y-reglas-de-negocio)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Estado del proyecto](#estado-del-proyecto)
+- [Equipo](#equipo)
+- [Licencia](#licencia)
+---
+  
+## Capturas
+
+<div align="center">
+
+![Captura de la aplicación 1](docs/screenshots/captura-1.png)
+
+![Captura de la aplicación 2](docs/screenshots/captura-2.png)
+
+![Vista de la aplicación](frontend/src/assets/hero.png)
+
+</div>
+
+---
+
+## Funcionalidades
+
+Cada rol accede únicamente a las acciones que le corresponden. Los permisos se validan en backend y también se reflejan en la navegación del frontend.
+
+### Acceso y cuenta
+
+- **Inicio de sesión único** para ADMIN y EMPLOYEE.
+- **Redirección por rol** tras autenticación.
+- **Cambio de contraseña** (incluido primer acceso con contraseña temporal).
+- **Cuentas desactivadas** sin acceso al sistema.
+
+### Administrador · RR. HH. (`ADMIN`)
+
+- **Dashboard** con métricas clave: empleados con paquete, presupuesto global, saldo asignado, consumido, pendientes y consumo por beneficio.
+- **Exportación CSV** de gastos (compatible con Excel), con filtros.
+- **Grupos/departamentos**: alta, edición y consulta.
+- **Empleados**: alta, edición, baja lógica y reactivación.
+- **Catálogo de beneficios**: crear, editar y activar/desactivar beneficios (`is_basic`, `is_active`).
+- **Paquetes**: crear paquetes mono/multibeneficio con importe por defecto y beneficios asociados.
+- **Presupuestos**: presupuesto global mensual, presupuesto por departamento y referencias informativas por beneficio.
+- **Asignaciones**: asignar paquetes y ajustar importes individuales por empleado.
+- **Revisión de gastos**: aprobar o denegar gastos pendientes, con motivo obligatorio en el rechazo.
+- **Auditoría**: consulta de trazabilidad de acciones y cambios de estado.
+
+### Empleado (`EMPLOYEE`)
+
+- **Inicio personal** con resumen de saldo disponible, asignado y consumido.
+- **Mis beneficios/paquetes**: detalle de asignaciones y saldo por beneficio.
+- **Registro de gasto**: selecciona beneficio, importe, fecha y justificante; el sistema valida saldo y reparte automáticamente.
+- **Historial de gastos**: consulta de gastos propios con filtros por estado y fechas, y visualización del motivo de rechazo.
+
+---
+
+## Ciclo de vida de un gasto
+<img width="962" height="288" alt="image" src="https://github.com/user-attachments/assets/ef7ff425-ba4c-412c-af16-68f68df89326" />
+
+
+
+
+
+
+**Reglas clave del flujo:**
+- El empleado selecciona **beneficio**, no paquete.
+- Al registrar, el sistema valida saldo y crea las imputaciones automáticamente.
+- Un gasto `PENDING` descuenta saldo disponible (reserva).
+- Un gasto `APPROVED` consolida el consumo.
+- Un gasto `REJECTED` libera el saldo retenido.
+
+---
+
+## Permisos por rol
+
+| Acción | EMPLOYEE | ADMIN |
+|---|:---:|:---:|
+| Iniciar sesión | ✓ | ✓ |
+| Ver su propio saldo y paquetes | ✓ |  |
+| Registrar gastos propios | ✓ |  |
+| Ver historial propio de gastos | ✓ |  |
+| Ver dashboard administrativo |  | ✓ |
+| Gestionar departamentos y empleados |  | ✓ |
+| Gestionar beneficios y paquetes |  | ✓ |
+| Gestionar presupuestos y asignaciones |  | ✓ |
+| Revisar/aprobar/denegar gastos |  | ✓ |
+| Exportar gastos a CSV |  | ✓ |
+| Consultar auditoría |  | ✓ |
+
+> Los permisos se comprueban en el backend en cada petición. El frontend además oculta rutas y opciones no permitidas.
+
+---
 
 ## Tecnologías
 
-**Frontend**
-- React 19 + Vite
-- JavaScript (ESM)
-- React Router
-- Vitest + Testing Library + ESLint
+| Capa | Tecnología |
+|---|---|
+| Frontend | React 19, Vite 7, React Router, Axios, CSS |
+| Backend | Python 3.11+, FastAPI, Uvicorn, Pydantic v2 |
+| Base de datos | PostgreSQL (Neon), SQLAlchemy 2, Alembic |
+| Autenticación | JWT (`python-jose`) + hash de contraseñas (`passlib`/bcrypt) |
+| Tests | Pytest, pytest-cov, Vitest, React Testing Library |
+| Calidad | Ruff, ESLint, Prettier, pre-commit |
+| Despliegue | Vercel (frontend) + API Python / Neon (base de datos) |
 
-**Backend**
-- Python + FastAPI
-- SQLAlchemy 2.0 + Alembic
-- Pydantic / pydantic-settings
-- Pytest + Ruff
+---
 
-**Base de datos e infraestructura**
-- PostgreSQL (Neon)
-- Vercel (configuración de despliegue)
-- Git/GitHub (control de versiones y Pull Requests)
+## Arquitectura
 
-## Arquitectura y patrones
+<img width="1600" height="900" alt="Arquitectura_Backend_Pluxee_Benefits" src="https://github.com/user-attachments/assets/b1d5a45b-ee3b-41ed-84d5-78de1c29bc37" />
 
-El repositorio es un **monorepo** con dos aplicaciones (`frontend/` y `backend/`) que se comunican mediante una API REST (`/api`).
+<img width="1600" height="900" alt="Arquitectura_Frontend_Pluxee_Benefits" src="https://github.com/user-attachments/assets/1f69e938-1275-4654-8d0d-4c000b6e7788" />
 
-### Backend (API por capas)
 
-Se implementó una **arquitectura modular por capas** para separar responsabilidades y facilitar el mantenimiento:
+**Capas backend (por responsabilidad):**
+- `routes/`: define endpoints HTTP y validación de entrada/salida.
+- `services/`: aplica reglas de negocio y casos de uso.
+- `models/`: define tablas y relaciones ORM.
+- `schemas/`: define contratos Pydantic de request/response.
+- `core/`: configuración, seguridad, base de datos y errores comunes.
 
-- **Routes (capa API):** definen endpoints HTTP y validan entrada/salida con esquemas. Resuelven el problema de acoplar HTTP con lógica de negocio.
-- **Schemas (DTO/validación):** modelos Pydantic para contratos de entrada y respuesta. Evitan exponer modelos de BD y centralizan validación.
-- **Services (capa de negocio):** contienen reglas y casos de uso (presupuestos, saldo, registro de gastos, reparto). Permiten reutilizar lógica sin depender del framework web.
-- **Models (capa de datos):** modelos SQLAlchemy y acceso a persistencia. Aíslan la BD del resto de capas.
-- **Core (transversal):** configuración, seguridad (JWT), errores y base de datos. Centraliza concerns comunes y evita duplicación.
+**Frontend:**
+- Componentes con enfoque **Atomic Design** (atoms/molecules/organisms).
+- Páginas por funcionalidad y hooks para lógica de carga/estado.
+- Guards de rutas por autenticación y rol.
 
-Patrones/decisiones aplicadas:
-- **Inyección de dependencias (FastAPI `Depends`):** para sesión de BD y autenticación/autorización; facilita pruebas y desacopla componentes.
-- **Manejo centralizado de errores:** excepciones de dominio se traducen a respuestas HTTP consistentes.
-- **Autenticación JWT + control de roles:** protege endpoints y separa permisos de ADMIN/EMPLOYEE.
+---
 
-### Frontend (SPA modular)
+## Modelo de datos
 
-Se implementó **Atomic Design** para la UI (atoms, molecules, organisms, templates, pages):
+El proyecto usa **PostgreSQL** con **14 tablas** reales (definidas en `backend/app/models/`).
 
-- **Por qué:** mejora la reutilización de componentes y mantiene consistencia visual.
-- **Problema que resuelve:** evita duplicar UI y facilita escalar pantallas sin perder coherencia.
 
-Además se usan:
-- **Custom hooks:** encapsulan carga de datos y estado de vista (p. ej. saldo, catálogo, historial), separando lógica de renderizado.
-- **Módulos de servicio HTTP/API:** centralizan llamadas a la API y el manejo de token/errores.
-- **Rutas protegidas / guards:** controlan acceso por autenticación y rol.
+### Tablas y campos
 
-## Estructura del proyecto
+| Tabla | Para qué sirve | Campos principales |
+|---|---|---|
+| `users` | Usuarios del sistema. Puede ser administrador o empleado. | `id` PK, `department_id` FK → `departments.id` (NULL si ADMIN), `full_name`, `email` (único), `password_hash`, `role` (`ADMIN`/`EMPLOYEE`), `must_change_password`, `is_active`, `deactivated_at`, `created_at` |
+| `departments` | Grupos/departamentos de la empresa. | `id` PK, `name` (único), `currency` (por defecto `EUR`), `is_active`, `created_at` |
+| `benefits` | Catálogo de beneficios disponibles. | `id` PK, `name` (único), `description`, `is_basic`, `is_active` |
+| `packages` | Paquetes de beneficios. | `id` PK, `name` (único), `description`, `default_amount` (>= 0), `is_active` |
+| `package_benefits` | Relación N:M entre paquetes y beneficios. | `package_id` PK/FK → `packages.id`, `benefit_id` PK/FK → `benefits.id` |
+| `global_budgets` | Presupuesto global mensual (día 1 del mes). | `id` PK, `period` (único, día 1), `amount` (>= 0), `created_at` |
+| `department_budgets` | Presupuesto asignado a un departamento dentro de un presupuesto global. | `id` PK, `global_budget_id` FK → `global_budgets.id`, `department_id` FK → `departments.id`, `amount` (>= 0). Único por (`global_budget_id`, `department_id`) |
+| `department_assignments` | Asignación de un paquete a un departamento para un presupuesto mensual. | `id` PK, `department_budget_id` FK → `department_budgets.id`, `package_id` FK → `packages.id`, `amount_per_employee` (>= 0), `assigned_at`, `is_active`. Único por (`department_budget_id`, `package_id`) |
+| `employee_assignments` | Asignación concreta de un paquete a un empleado. | `id` PK, `department_assignment_id` FK → `department_assignments.id`, `package_id` FK → `packages.id`, `user_id` FK → `users.id`, `assigned_amount` (>= 0), `is_active`. Único por (`department_assignment_id`, `user_id`) |
+| `expenses` | Gasto registrado por un empleado. | `id` PK, `user_id` FK → `users.id`, `benefit_id` FK → `benefits.id`, `amount` (> 0), `expense_date`, `description`, `status` (`PENDING`/`APPROVED`/`REJECTED`), `rejection_reason`, `reviewed_by_id` FK → `users.id`, `reviewed_at`, `created_at` |
+| `expense_allocations` | Reparto automático del gasto entre asignaciones de paquetes. | `id` PK, `expense_id` FK → `expenses.id`, `employee_assignment_id` FK → `employee_assignments.id`, `package_id` FK → `packages.id`, `benefit_id` FK → `benefits.id`, `amount` (> 0) |
+| `attachments` | Justificante adjunto al gasto. | `id` PK, `expense_id` FK → `expenses.id`, `storage_path`, `original_name`, `mime_type`, `uploaded_at` |
+| `expense_history` | Historial de cambios de estado del gasto. | `id` PK, `expense_id` FK → `expenses.id`, `actor_id` FK → `users.id`, `previous_status`, `new_status`, `reason`, `created_at` |
+| `audit_logs` | Registro de auditoría de acciones administrativas. | `id` PK, `actor_id` FK → `users.id`, `entity_type`, `entity_id`, `action`, `detail` (JSONB), `created_at` |
 
-```text
-.
-├── frontend/                 # Aplicación React (Vite)
-│   ├── src/
-│   │   ├── components/       # UI (Atomic Design)
-│   │   ├── pages/            # Páginas/rutas
-│   │   ├── hooks/            # Hooks de datos/estado
-│   │   ├── services/         # Cliente API
-│   │   ├── routes/           # Definición de rutas
-│   │   ├── context/          # Estado global (auth)
-│   │   └── styles/           # Estilos globales
-│   └── package.json
-├── backend/                  # API FastAPI
-│   ├── app/
-│   │   ├── routes/           # Endpoints
-│   │   ├── schemas/          # Esquemas Pydantic
-│   │   ├── services/         # Lógica de negocio
-│   │   ├── models/           # Modelos SQLAlchemy
-│   │   ├── core/             # Config, seguridad, BD, errores
-│   │   └── main.py           # Entrada de la aplicación
-│   ├── alembic/              # Migraciones
-│   ├── tests/                # Tests backend
-│   └── requirements.txt
-├── functions/                # Neon Functions (purga de logs)
-├── neon.ts                   # Declaración de functions y triggers
-├── .pre-commit-config.yaml
-├── vercel.json
-└── README.md
-```
+### Relaciones y reglas importantes del modelo
 
-## Requisitos
+- **Usuario y departamento:** un `ADMIN` no tiene departamento (`department_id = NULL`); un `EMPLOYEE` sí debe tenerlo.
+- **Paquetes y beneficios:** relación N:M mediante `package_benefits`.
+- **Presupuesto en dos niveles:** `global_budgets` (mensual) → `department_budgets` (por departamento) → `department_assignments` (paquete asignado al departamento en ese presupuesto).
+- **Asignación al empleado:** `employee_assignments` nace de una `department_assignment` y apunta al empleado (`user_id`) y al paquete.
+- **Gastos:** `expenses` guarda la solicitud del empleado; `expense_allocations` guarda cómo se reparte ese gasto entre paquetes/asignaciones compatibles.
+- **Integridad de reparto:** `expense_allocations` tiene FKs compuestas para asegurar que el paquete pertenece a la asignación del empleado y que el beneficio está cubierto por ese paquete.
+- **Trazabilidad:** `expense_history` registra cambios de estado del gasto; `audit_logs` registra acciones administrativas.
+- **Borrado protegido:** las relaciones usan `ON DELETE RESTRICT` para evitar perder historial.
 
-- Node.js + npm
-- Python 3.11+ (recomendado usar el entorno virtual del proyecto)
-- Cuenta Neon (la BD compartida vive en la nube; ver [Base de datos compartida](#base-de-datos-compartida-neon))
+---
 
-## Instalación y ejecución
+## Puesta en marcha
+
+### Requisitos
+
+| Herramienta | Versión |
+|---|---|
+| Python | 3.11 o superior |
+| Node.js | 20 o superior |
+| npm | 10 o superior |
+| PostgreSQL / Neon | Base de datos accesible |
+| Git | Versión reciente |
 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/simonlopez25/pluxee-employee-benefits.git
+git clone <URL_DEL_REPOSITORIO>
 cd pluxee-employee-benefits
 ```
 
-### 2. Frontend
-
-```bash
-npm install --prefix frontend
-npm run dev
-```
-
-Frontend: `http://localhost:5173`
-
-### 3. Backend
+### 2. Backend
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows
-.venv\Scripts\pip install -r requirements.txt
-copy .env.example .env
-# Linux/macOS
-# .venv/bin/pip install -r requirements.txt
-# cp .env.example .env
 ```
 
-Genera un secreto JWT y añádelo a `backend/.env`:
+Activar entorno virtual:
 
 ```bash
-python -c "import secrets; print(secrets.token_hex(32))"
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Linux / macOS / Git Bash
+source .venv/bin/activate
 ```
 
-Arranca la API (desde la raíz o desde `backend/` según tu flujo):
+Instalar dependencias y configurar entorno:
 
 ```bash
-npm run dev:api
+pip install -r requirements.txt
+cp .env.example .env
 ```
 
-Backend: `http://localhost:4000` (Swagger: `http://localhost:4000/docs`)
+Aplicar migraciones, cargar datos de prueba y arrancar:
+
+```bash
+alembic upgrade head
+python -m seeders
+uvicorn app.main:app --reload
+```
+
+### 3. Frontend
+
+En otra terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+### 4. URLs locales
+
+| Recurso | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| API | http://localhost:8000 |
+| Swagger | http://localhost:8000/docs |
+
+
+---
 
 ## Variables de entorno
 
-Crear `backend/.env` a partir de `backend/.env.example`.
+### Backend (`backend/.env`)
 
-| Variable | Descripción | Obligatoria |
-|---|---|---|
-| `APP_ENV` | Entorno (`development` / `test` / `production`) | Sí |
-| `HOST` | Host del servidor backend | Sí |
-| `PORT` | Puerto del backend | Sí |
-| `CORS_ORIGINS` | Orígenes permitidos para CORS | Sí |
-| `JWT_SECRET` | Secreto para firmar JWT (mín. 32 caracteres) | Sí |
-| `JWT_ALGORITHM` | Algoritmo JWT (p. ej. `HS256`) | Sí |
-| `JWT_EXPIRES_MINUTES` | Expiración del token | Sí |
-| `DATABASE_URL` | URL PostgreSQL (Neon/producción) | No* |
-| `DATABASE_URL_UNPOOLED` | URL directa para migraciones (Neon) | No |
-| `DB_HOST` | Host PostgreSQL local (fallback) | No* |
-| `DB_PORT` | Puerto PostgreSQL local (fallback) | No* |
-| `DB_USER` | Usuario PostgreSQL local (fallback) | No* |
-| `DB_PASSWORD` | Contraseña PostgreSQL local (fallback) | No* |
-| `DB_NAME` | Nombre BD local (fallback) | No* |
-
-\* Debe existir `DATABASE_URL` o la configuración local completa (`DB_*`).
-
-## Scripts útiles
-
-| Comando | Descripción |
+| Variable | Descripción |
 |---|---|
-| `npm run dev` | Arranca frontend |
-| `npm run dev:api` | Arranca backend |
-| `npm run build` | Build frontend |
-| `npm run lint` | Lint frontend |
-| `npm run test` | Tests frontend |
-| `npm run test:api` | Tests backend |
-| `npm run seed` | Carga datos de prueba (según configuración de BD) |
+| `APP_NAME` | Nombre de la aplicación |
+| `DEBUG` | Modo debug (`True`/`False`) |
+| `SECRET_KEY` | Clave secreta de la aplicación |
+| `JWT_SECRET` | Clave para firmar JWT |
+| `JWT_EXPIRES_MIN` | Minutos de expiración del token |
+| `DB_USER` | Usuario de base de datos |
+| `DB_PASSWORD` | Contraseña de base de datos |
+| `DB_HOST` | Host de base de datos |
+| `DB_PORT` | Puerto de base de datos |
+| `DB_NAME` | Nombre de la base de datos |
+| `DATABASE_URL` | URL completa de conexión (alternativa) |
+| `SEED_ADMIN_EMAIL` | Email del admin inicial (seed) |
+| `SEED_ADMIN_PASSWORD` | Contraseña del admin inicial (seed) |
+
+### Frontend (`frontend/.env`)
+
+| Variable | Descripción |
+|---|---|
+| `VITE_API_BASE_URL` | URL base de la API (ej. `http://localhost:8000`) |
+
+> Los archivos `.env` no deben subirse al repositorio.
+
+---
+
+## Comandos
+
+| Dónde | Comando | Qué hace |
+|---|---|---|
+| `backend/` | `uvicorn app.main:app --reload` | Arranca la API en desarrollo |
+| `backend/` | `alembic upgrade head` | Aplica migraciones |
+| `backend/` | `python -m seeders` | Carga datos de prueba |
+| `backend/` | `pytest` | Ejecuta tests backend |
+| `backend/` | `ruff check .` | Lint backend |
+| `frontend/` | `npm run dev` | Arranca frontend en desarrollo |
+| `frontend/` | `npm run build` | Genera build de producción |
+| `frontend/` | `npm run preview` | Previsualiza build |
+| `frontend/` | `npm run test` | Ejecuta tests frontend |
+| `frontend/` | `npm run lint` | Lint frontend |
+
+---
 
 ## Tests
 
-```bash
-# Frontend
-npm run test
+- **Backend:** Pytest + pytest-cov (tests en `backend/tests/`).
+- **Frontend:** Vitest + React Testing Library (tests junto a componentes/páginas/hooks).
 
-# Backend
-npm run test:api
+Antes de abrir un Pull Request se recomienda ejecutar lint y tests de la parte modificada.
+
+---
+
+## API
+
+La API expone documentación interactiva al arrancar el backend:
+
+- Swagger: `http://localhost:8000/docs`
+
+
+**Áreas principales:**
+- `auth`: autenticación y sesión
+- `users`: perfil y gestión de usuarios
+- `departments`: departamentos/grupos
+- `benefits` / `packages`: catálogo y paquetes
+- `budgets`: presupuestos globales y departamentales
+- `employee-assignments`: asignaciones
+- `expenses`: registro, historial y revisión de gastos
+- `dashboard`: métricas y exportación CSV
+- `audit`: trazabilidad
+
+---
+
+## Seguridad y reglas de negocio
+
+- Autenticación con JWT y contraseñas hasheadas.
+- Control de acceso por rol (`ADMIN` / `EMPLOYEE`) en backend.
+- Un empleado solo accede a sus propios datos y gastos.
+- El administrador no opera como empleado con saldo propio.
+- Reglas de presupuesto: el global no puede ser menor que lo ya repartido.
+- No se permiten gastos por encima del saldo disponible.
+- El gasto se registra por beneficio y el reparto entre paquetes lo calcula el sistema.
+- Los rechazos requieren motivo obligatorio.
+- Trazabilidad de cambios con historial de gastos y auditoría.
+
+---
+
+## Estructura del proyecto
+
+```text
+pluxee-employee-benefits/
+├── backend/
+│   ├── app/
+│   │   ├── core/          # configuración, seguridad, DB, errores
+│   │   ├── models/        # modelos SQLAlchemy
+│   │   ├── routes/        # endpoints FastAPI
+│   │   ├── schemas/       # esquemas Pydantic
+│   │   └── services/      # reglas de negocio
+│   ├── alembic/           # migraciones
+│   ├── seeders/           # datos iniciales
+│   └── tests/             # tests backend
+├── frontend/
+│   ├── src/
+│   │   ├── components/    # Atomic Design
+│   │   ├── hooks/         # lógica de UI/estado
+│   │   ├── pages/         # pantallas
+│   │   ├── routes/        # rutas y guards
+│   │   ├── services/      # llamadas a API
+│   │   └── styles/        # estilos globales
+│   └── public/
+└── README.md
 ```
 
-> Los tests backend deben ejecutarse contra una base de datos de pruebas, no contra la base compartida de desarrollo.
+---
 
-## Contribución
+## Estado del proyecto
 
-- Crear rama desde `dev` (`feature/...`, `fix/...`, `chore/...`).
-- Usar Conventional Commits (en inglés).
-- Abrir Pull Request hacia `dev` con descripción, pruebas realizadas y riesgos/notas.
-- Ejecutar lint y tests antes de solicitar revisión.
-## Documentación
+| Módulo | Estado |
+|---|---|
+| Login, roles y seguridad | Completado |
+| Gestión de departamentos y empleados | Completado |
+| Catálogo de beneficios y paquetes | Completado |
+| Presupuestos y asignaciones | Completado |
+| Registro de gastos y reparto automático | Completado |
+| Historial de gastos del empleado | Completado |
+| Dashboard y exportación CSV | Completado (en revisión/merge) |
+| Revisión de gastos (aprobar/denegar) | En curso (tarea de Oscar Pérez, HU-16) |
+| Auditoría y trazabilidad | Completado (en revisión/merge) |
 
-- Documentación técnica/API: `backend/README.md` y Swagger (`/docs`).
-- Documentación funcional (historias de usuario, reglas de negocio, épicas, actas): https://drive.google.com/drive/folders/1j-LJCNMYqM8HasjxIs99iAYEBMSz0fCA?usp=drive_link
-- Gestión del proyecto (tablero/backlog): https://marisa-ruiz.atlassian.net/jira/software/projects/PEB/boards/68/backlog
+
+
+---
+
 
 ## 👩‍💻 Equipo de desarrollo
 
