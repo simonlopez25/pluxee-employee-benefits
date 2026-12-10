@@ -6,6 +6,7 @@ from sqlalchemy import delete, func, select
 
 from app.core.database import SessionLocal
 from app.main import app
+from app.models.audit_log import AuditLog
 from app.models.department import Department
 
 client = TestClient(app)
@@ -25,6 +26,14 @@ EXPECTED_LIST_KEYS = {
 
 def _delete_test_departments() -> None:
     with SessionLocal() as db:
+        test_ids = select(Department.id).where(
+            func.lower(Department.name).startswith(TEST_NAME_PREFIX.lower())
+        )
+        db.execute(
+            delete(AuditLog).where(
+                AuditLog.entity_type == "Department", AuditLog.entity_id.in_(test_ids)
+            )
+        )
         db.execute(
             delete(Department).where(
                 func.lower(Department.name).startswith(TEST_NAME_PREFIX.lower())
@@ -177,3 +186,82 @@ def test_get_and_update_missing_department_returns_404() -> None:
     for resp in (get_resp, put_resp):
         assert resp.status_code == 404
         assert resp.json()["error"]["code"] == "not_found"
+
+
+def _department_by_name(name: str) -> dict:
+    departments = client.get("/api/departments").json()
+    return next(department for department in departments if department["name"] == name)
+
+
+def _status_audit_logs(department_id: int) -> list[str]:
+    with SessionLocal() as db:
+        return list(
+            db.scalars(
+                select(AuditLog.action)
+                .where(AuditLog.entity_type == "Department", AuditLog.entity_id == department_id)
+                .order_by(AuditLog.id)
+            )
+        )
+
+
+def test_deactivate_department_keeps_it_in_database_and_logs_audit() -> None:
+    department = _create_department(name=f"{TEST_NAME_PREFIX} Baja")
+
+    response = client.patch(f"/api/departments/{department['id']}/deactivate")
+
+    assert response.status_code == 200
+    assert response.json()["is_active"] is False
+    stored = client.get(f"/api/departments/{department['id']}")
+    assert stored.status_code == 200
+    assert stored.json()["is_active"] is False
+    assert _status_audit_logs(department["id"])[-1] == "DEACTIVATE"
+
+
+def test_deactivate_already_inactive_department_returns_409() -> None:
+    department = _create_department(name=f"{TEST_NAME_PREFIX} Doble baja")
+    client.patch(f"/api/departments/{department['id']}/deactivate")
+
+    response = client.patch(f"/api/departments/{department['id']}/deactivate")
+
+    assert response.status_code == 409
+    assert response.json()["error"]["message"] == "El departamento ya está desactivado."
+
+
+def test_deactivate_department_with_active_employees_returns_409() -> None:
+    ventas = _department_by_name("Ventas")
+    assert ventas["employee_count"] > 0
+
+    response = client.patch(f"/api/departments/{ventas['id']}/deactivate")
+
+    assert response.status_code == 409
+    assert "empleados activos" in response.json()["error"]["message"]
+    assert _department_by_name("Ventas")["is_active"] is True
+
+
+def test_reactivate_department_and_reject_when_already_active() -> None:
+    department = _create_department(name=f"{TEST_NAME_PREFIX} Reactivar")
+    client.patch(f"/api/departments/{department['id']}/deactivate")
+
+    reactivated = client.patch(f"/api/departments/{department['id']}/reactivate")
+    again = client.patch(f"/api/departments/{department['id']}/reactivate")
+
+    assert reactivated.status_code == 200
+    assert reactivated.json()["is_active"] is True
+    assert again.status_code == 409
+    assert again.json()["error"]["message"] == "El departamento ya está activo."
+    assert _status_audit_logs(department["id"])[-1] == "REACTIVATE"
+
+
+def test_change_status_of_missing_department_returns_404() -> None:
+    missing_id = _nonexistent_department_id()
+
+    for action in ("deactivate", "reactivate"):
+        response = client.patch(f"/api/departments/{missing_id}/{action}")
+        assert response.status_code == 404
+        assert response.json()["error"]["code"] == "not_found"
+
+
+def test_employee_cannot_change_department_status(real_auth, employee_headers) -> None:
+    response = client.patch("/api/departments/1/deactivate", headers=employee_headers)
+
+    assert response.status_code == 403
