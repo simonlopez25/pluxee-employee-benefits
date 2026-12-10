@@ -57,4 +57,14 @@ describe('GroupsSection', () => {
 
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Otro conflicto'))
   })
+
+  it('envía solo el nombre al crear un departamento (la divisa es siempre EUR)', async () => {
+    const user = userEvent.setup()
+    createDepartment.mockResolvedValue({ id: 1, name: 'Producto' })
+    render(<GroupsSection />)
+
+    await submitNewDepartment(user, 'Producto')
+
+    await waitFor(() => expect(createDepartment).toHaveBeenCalledWith({ name: 'Producto' }))
+  })
 })
