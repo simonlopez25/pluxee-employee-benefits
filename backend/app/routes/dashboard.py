@@ -50,6 +50,10 @@ def get_dashboard(
     "/dashboard/expenses/export",
     response_class=Response,
     summary="Exportar gastos a CSV compatible con Excel",
+    description=(
+            "Incluye los gastos cuya fecha de gasto (expense_date) cae dentro del mes indicado, "
+            "no la fecha de aprobación. Por defecto, solo los aprobados."
+    ),
     responses={200: {"content": {"text/csv": {}}}, 422: _ERROR_VALIDATION},
 )
 def export_expenses(
