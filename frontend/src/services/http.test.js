@@ -207,6 +207,21 @@ describe('requestBlob', () => {
     expect(err.status).toBe(403)
     expect(err.message).toBe('Acceso denegado')
   })
+
+  it('ante un error sin cuerpo JSON lanza ApiError con un mensaje claro y el estado', async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 502,
+      json: async () => {
+        throw new SyntaxError('Unexpected token')
+      },
+    })
+    const err = await requestBlob('/dashboard/expenses/export').catch((e) => e)
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err.status).toBe(502)
+    expect(err.code).toBe('unknown_error')
+    expect(err.message).toBe('No se ha podido descargar el archivo')
+  })
 })
 
 describe('postForm', () => {

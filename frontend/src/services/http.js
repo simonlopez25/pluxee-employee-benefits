@@ -73,10 +73,10 @@ function throwOnAuthFailure(response, body, path) {
   }
 }
 
-function throwOnApiError(response, body) {
+function throwOnApiError(response, body, fallbackMessage = 'Error inesperado') {
   if (!response.ok) {
     const error = body?.error
-    const message = error?.message || formatDetail(body?.detail) || 'Error inesperado'
+    const message = error?.message || formatDetail(body?.detail) || fallbackMessage
     throw new ApiError(error?.code || 'unknown_error', message, response.status)
   }
 }
@@ -110,7 +110,7 @@ export async function requestBlob(path) {
   if (!response.ok) {
     const body = await response.json().catch(() => null)
     throwOnAuthFailure(response, body, path)
-    throwOnApiError(response, body)
+    throwOnApiError(response, body, 'No se ha podido descargar el archivo')
   }
   return response.blob()
 }
