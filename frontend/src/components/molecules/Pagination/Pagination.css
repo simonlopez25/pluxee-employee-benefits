@@ -1,0 +1,89 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--colorSurfaceSoft);
+  border-top: 1px solid var(--colorBorder);
+  border-radius: 0 0 8px 8px;
+}
+
+.paginationInfo {
+  font-size: var(--fs-md);
+  color: var(--colorTextSecondary);
+  white-space: nowrap;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paginationBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 6px;
+  background: var(--colorCardBg);
+  color: var(--colorTextPrimary);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.paginationBtn:hover:not(:disabled) {
+  background: var(--colorSurfaceMuted);
+  border-color: var(--colorIndigo);
+  color: var(--colorIndigo);
+}
+
+.paginationBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginationPageBtn.active {
+  background: var(--colorIndigo);
+  border-color: var(--colorIndigo);
+  color: var(--colorWhite);
+}
+
+.paginationPageBtn.active:hover {
+  background: var(--colorIndigoDark);
+  border-color: var(--colorIndigoDark);
+}
+
+.paginationEllipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  color: var(--colorTextMuted);
+  font-size: var(--fs-base);
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .paginationInfo {
+    order: 2;
+  }
+
+  .paginationControls {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -2,8 +2,24 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+
+class ExpenseUpdate(BaseModel):
+    benefit_id: int | None = None
+    amount: Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)] | None = None
+    expense_date: date | None = None
+    description: Annotated[str, StringConstraints(min_length=1, max_length=200)] | None = None
+
+
+class ExpenseApprove(BaseModel):
+    reason: Annotated[str, StringConstraints(max_length=500)] | None = None
+
+
+class ExpenseReject(BaseModel):
+    reason: Annotated[str, StringConstraints(min_length=1, max_length=500)]
 
 
 class AttachmentResponse(BaseModel):
@@ -37,6 +53,7 @@ class ExpenseResponse(BaseModel):
         json_schema_extra={
             "example": {
                 "id": 1,
+                "user_id": 2,
                 "benefit_id": 1,
                 "amount": "10.00",
                 "expense_date": "2026-11-20",
@@ -56,12 +73,52 @@ class ExpenseResponse(BaseModel):
     )
 
     id: int = Field(description="Identificador único del gasto")
+    user_id: int = Field(description="Identificador del empleado")
     benefit_id: int = Field(description="Beneficio elegido (nunca el paquete)")
     amount: Decimal = Field(description="Importe del gasto")
     expense_date: date = Field(description="Fecha en la que se gastó")
     description: str = Field(max_length=200, description="Comercio donde se realizó el gasto")
     status: str = Field(description="PENDING, APPROVED o REJECTED")
+    rejection_reason: str | None = None
+    reviewed_by_id: int | None = None
+    reviewed_at: datetime | None = None
     created_at: datetime = Field(description="Momento en que se registró")
     attachments: list[AttachmentResponse] = Field(
-        description="Justificantes adjuntos al gasto"
+        default_factory=list,
+        description="Justificantes adjuntos al gasto",
     )
+
+
+class ExpenseDetailResponse(ExpenseResponse):
+    benefit_name: str
+    user_full_name: str
+    reviewed_by_name: str | None = None
+
+
+class ExpenseHistoryResponse(BaseModel):
+    id: int
+    expense_id: int
+    actor_id: int
+    previous_status: str | None
+    new_status: str
+    reason: str | None = None
+    created_at: datetime
+    actor_full_name: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ExpenseListResponse(BaseModel):
+    id: int
+    user_id: int
+    user_full_name: str
+    benefit_id: int
+    benefit_name: str
+    amount: Decimal
+    expense_date: date
+    description: str
+    status: str
+    rejection_reason: str | None = None
+    reviewed_by_id: int | None = None
+    reviewed_at: datetime | None = None
+    created_at: datetime

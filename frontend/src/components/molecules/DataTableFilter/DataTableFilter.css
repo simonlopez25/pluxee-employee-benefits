@@ -1,0 +1,102 @@
+.dataTableFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  background: var(--colorSurfaceSoft);
+  border-bottom: 1px solid var(--colorBorder);
+  border-radius: 8px 8px 0 0;
+}
+
+.dataTableFilter.vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dataTableFilterFields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  flex: 1;
+}
+
+.dataTableFilter.vertical .dataTableFilterFields {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dataTableFilterField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+  flex: 1;
+}
+
+.dataTableFilter.vertical .dataTableFilterField {
+  min-width: 0;
+}
+
+.dataTableFilterLabel {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--colorTextSecondary);
+}
+
+.dataTableFilterInput {
+  padding: 8px 12px;
+  border: 1px solid var(--colorInputBorder);
+  border-radius: 6px;
+  font-size: var(--fs-md);
+  background: var(--colorCardBg);
+  color: var(--colorTextPrimary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dataTableFilterInput:focus {
+  outline: none;
+  border-color: var(--colorIndigo);
+  box-shadow: 0 0 0 3px var(--colorIndigo10);
+}
+
+.dataTableFilterInput::placeholder {
+  color: var(--colorTextMuted);
+}
+
+.dataTableFilterSelect {
+  width: 100%;
+}
+
+.dataTableFilterClear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--colorBorder);
+  border-radius: 6px;
+  background: var(--colorCardBg);
+  color: var(--colorTextSecondary);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.dataTableFilterClear:hover {
+  background: var(--colorSurfaceMuted);
+  border-color: var(--colorDanger);
+  color: var(--colorDanger);
+}
+
+@media (max-width: 640px) {
+  .dataTableFilter {
+    flex-direction: column;
+  }
+
+  .dataTableFilterField {
+    min-width: 0;
+  }
+}
