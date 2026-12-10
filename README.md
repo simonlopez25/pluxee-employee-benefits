@@ -17,8 +17,8 @@ Plataforma web para la gestión de beneficios para empleados (comida, transporte
 
 ## Demo
 
-- Aplicación (Vercel): <!-- TODO: pegar aquí el enlace de Vercel -->
-- API / Swagger: http://localhost:4000/docs
+- Aplicación (Vercel): https://pluxee-employee-benefits.vercel.app
+- API / Swagger: http://localhost:4000/docs (solo en local; en Vercel la API se sirve bajo `/api`)
 
 ## Descripción
 
