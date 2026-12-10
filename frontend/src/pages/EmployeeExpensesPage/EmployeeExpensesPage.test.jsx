@@ -86,9 +86,7 @@ describe('EmployeeExpensesPage', () => {
     })
     renderPage()
 
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'No se pudo cargar tu historial de gastos.'
-    )
+    expect(screen.getByRole('alert')).toHaveTextContent('No se pudo cargar tu historial de gastos.')
   })
 
   it('muestra el estado vacío sin filtros', () => {

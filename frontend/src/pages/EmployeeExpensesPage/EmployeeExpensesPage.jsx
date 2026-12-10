@@ -137,9 +137,7 @@ export function EmployeeExpensesPage() {
                   <div className="employee-expenses__card-head">
                     <div>
                       <h2>{expense.benefit_name}</h2>
-                      <p className="employee-expenses__date">
-                        {formatFecha(expense.expense_date)}
-                      </p>
+                      <p className="employee-expenses__date">{formatFecha(expense.expense_date)}</p>
                     </div>
                     <Badge variant={badge.variant}>{badge.label}</Badge>
                   </div>

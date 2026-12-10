@@ -18,4 +18,3 @@ export function getMyExpenses({ status, dateFrom, dateTo } = {}) {
   const query = params.toString()
   return request(`/expenses/my-history${query ? `?${query}` : ''}`)
 }
-
