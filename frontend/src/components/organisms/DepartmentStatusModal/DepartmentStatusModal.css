@@ -1,0 +1,121 @@
+.departmentStatusModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--colorIndigo45);
+  backdrop-filter: blur(3px);
+}
+
+.departmentStatusModalContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--colorWhite);
+  box-shadow: 0 20px 40px var(--colorIndigo18);
+}
+
+.departmentStatusModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--colorSurfaceSoft);
+}
+
+.departmentStatusModalTitle {
+  margin: 0 0 4px;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorIndigo);
+}
+
+.departmentStatusModalSubtitle {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  color: var(--colorTextSecondary);
+}
+
+.departmentStatusModalCloseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--colorSurfaceSoft);
+  color: var(--colorTextSecondary);
+  cursor: pointer;
+}
+
+.departmentStatusModalCloseButton:hover {
+  background-color: var(--colorBorder);
+  color: var(--colorIndigoDeep);
+}
+
+.departmentStatusModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.departmentStatusModalError {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--colorDangerBorder);
+  border-radius: var(--radiusMd);
+  background-color: var(--colorDangerBg);
+  color: var(--colorDangerText);
+  font-size: var(--fs-base);
+}
+
+.departmentStatusModalNotice {
+  display: flex;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radiusMd);
+}
+
+.departmentStatusModalNotice-deactivate {
+  border: 1px solid var(--colorWarningBorder);
+  background-color: var(--colorWarningBg);
+  color: var(--colorWarningText);
+}
+
+.departmentStatusModalNotice-reactivate {
+  border: 1px solid var(--colorSuccessBorderSoft);
+  background-color: var(--colorSuccessBg);
+  color: var(--colorSuccessText);
+}
+
+.departmentStatusModalNoticeText {
+  margin: 0 0 10px;
+  font-size: var(--fs-base);
+}
+
+.departmentStatusModalList {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.departmentStatusModalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--colorSurfaceSoft);
+  background-color: var(--colorSurfaceBare);
+}
