@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExpensesManagementPage } from './ExpensesManagementPage'
 import { useAuth } from '../../context/AuthContext'
@@ -39,11 +39,37 @@ const APPROVED_EXPENSE = {
   status: 'APPROVED',
 }
 
+function makePage(items, extra = {}) {
+  return {
+    items,
+    total: items.length,
+    page: 1,
+    size: 10,
+    counts: { PENDING: 1, APPROVED: 1, REJECTED: 0, ALL: 2 },
+    ...extra,
+  }
+}
+
+function filterByStatus(status) {
+  const all = [PENDING_EXPENSE, APPROVED_EXPENSE]
+  return status ? all.filter((expense) => expense.status === status) : all
+}
+
 function renderPage() {
   return render(
     <MemoryRouter>
       <ExpensesManagementPage />
     </MemoryRouter>
+  )
+}
+
+function HistoryProbe() {
+  const location = useLocation()
+  return (
+    <p>
+      Ruta: {location.pathname}
+      {location.search}
+    </p>
   )
 }
 
@@ -53,7 +79,9 @@ beforeEach(() => {
     user: { id: 1, role: 'ADMIN', fullName: 'Ana Ruiz' },
     isAuthenticated: true,
   })
-  getExpenses.mockResolvedValue([PENDING_EXPENSE, APPROVED_EXPENSE])
+  getExpenses.mockImplementation(({ status } = {}) =>
+    Promise.resolve(makePage(filterByStatus(status)))
+  )
   URL.createObjectURL = vi.fn(() => 'blob:ticket')
   URL.revokeObjectURL = vi.fn()
 })
@@ -77,8 +105,8 @@ describe('ExpensesManagementPage', () => {
 
     await user.click(await screen.findByRole('button', { name: /Todos/ }))
 
-    expect(screen.getByText('Lucía García')).toBeInTheDocument()
-    expect(screen.getByText('Carlos Martín')).toBeInTheDocument()
+    expect(await screen.findByText('Lucía García')).toBeInTheDocument()
+    expect(await screen.findByText('Carlos Martín')).toBeInTheDocument()
   })
 
   it('aprueba un gasto y recarga la lista', async () => {
@@ -176,12 +204,14 @@ describe('ExpensesManagementPage', () => {
     const user = userEvent.setup()
     approveExpense.mockResolvedValue({})
     let resolveRefetch
-    getExpenses.mockResolvedValueOnce([PENDING_EXPENSE, APPROVED_EXPENSE]).mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          resolveRefetch = resolve
-        })
-    )
+    getExpenses
+      .mockResolvedValueOnce(makePage([PENDING_EXPENSE, APPROVED_EXPENSE]))
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveRefetch = resolve
+          })
+      )
     renderPage()
 
     await user.click(await screen.findByRole('button', { name: 'Aprobar' }))
@@ -190,8 +220,58 @@ describe('ExpensesManagementPage', () => {
     await waitFor(() => expect(resolveRefetch).toBeDefined())
     expect(screen.getAllByRole('button', { name: 'Aprobar' })[0]).toBeDisabled()
 
-    await act(async () => resolveRefetch([PENDING_EXPENSE, APPROVED_EXPENSE]))
+    await act(async () => resolveRefetch(makePage([PENDING_EXPENSE, APPROVED_EXPENSE])))
 
     await waitFor(() => expect(screen.getAllByRole('button', { name: 'Aprobar' })[0]).toBeEnabled())
+  })
+
+  it('navega al historial del gasto desde la fila', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/expenses']}>
+        <Routes>
+          <Route path="/expenses" element={<ExpensesManagementPage />} />
+          <Route path="/expenses/history" element={<HistoryProbe />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Ver historial' }))
+
+    expect(await screen.findByText('Ruta: /expenses/history?expense_id=1')).toBeInTheDocument()
+  })
+
+  it('muestra la paginación y pide la página seleccionada', async () => {
+    const user = userEvent.setup()
+    getExpenses.mockImplementation(({ page = 1 } = {}) =>
+      Promise.resolve(
+        makePage(
+          page === 1
+            ? [PENDING_EXPENSE]
+            : [{ ...PENDING_EXPENSE, id: 9, user_full_name: 'Marta Solís' }],
+          {
+            total: 15,
+            page,
+            counts: { PENDING: 2, APPROVED: 1, REJECTED: 0, ALL: 15 },
+          }
+        )
+      )
+    )
+    renderPage()
+
+    expect(await screen.findByText('Lucía García')).toBeInTheDocument()
+    expect(screen.getByText('Mostrando 1 a 10 de 15 resultados')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Página 2' }))
+
+    expect(await screen.findByText('Marta Solís')).toBeInTheDocument()
+    expect(getExpenses).toHaveBeenLastCalledWith({ status: 'PENDING', page: 2, size: 10 })
+  })
+
+  it('no muestra paginación cuando todo cabe en una página', async () => {
+    renderPage()
+
+    expect(await screen.findByText('Lucía García')).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Paginación' })).not.toBeInTheDocument()
   })
 })

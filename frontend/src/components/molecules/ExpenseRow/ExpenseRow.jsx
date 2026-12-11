@@ -4,7 +4,14 @@ import { getExpenseStatus } from '../../../utils/expenseStatus'
 import { formatCurrency } from '../../../utils/format'
 import './ExpenseRow.css'
 
-export function ExpenseRow({ expense, isSaving, onViewReceipt, onApprove, onReject }) {
+export function ExpenseRow({
+  expense,
+  isSaving,
+  onViewReceipt,
+  onApprove,
+  onReject,
+  onViewHistory,
+}) {
   const status = getExpenseStatus(expense.status)
   const isPending = expense.status === 'PENDING'
   const expenseDate = expense.expense_date.split('-').reverse().join('/')
@@ -27,6 +34,14 @@ export function ExpenseRow({ expense, isSaving, onViewReceipt, onApprove, onReje
       <div className="expenseRowActions">
         <Button size="sm" variant="outline" onClick={() => onViewReceipt(expense)}>
           Ver justificante
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => onViewHistory?.(expense)}
+          disabled={isSaving}
+        >
+          Ver historial
         </Button>
         {isPending && (
           <>

@@ -4,9 +4,27 @@ import { Badge } from '../../atoms/Badge/Badge'
 import { DataTable } from '../../molecules/DataTable/DataTable'
 import './ExpenseHistoryTable.css'
 
+const ROLE_LABELS = {
+  ADMIN: 'RRHH',
+  EMPLOYEE: 'Empleado',
+}
+
 const renderStatus = (value) => {
   const status = getExpenseStatus(value)
   return <Badge variant={status.variant}>{status.label}</Badge>
+}
+
+const renderPreviousStatus = (value) =>
+  value ? renderStatus(value) : <span className="expenseHistoryRegister">Registro</span>
+
+const renderActor = (value, row) => {
+  const roleLabel = row.actor_role ? ROLE_LABELS[row.actor_role] || row.actor_role : null
+  return (
+    <span className="expenseHistoryActor">
+      {value}
+      {roleLabel && <span className="expenseHistoryActorRole"> · {roleLabel}</span>}
+    </span>
+  )
 }
 
 export function ExpenseHistoryTable({ history, expenseId }) {
@@ -21,7 +39,7 @@ export function ExpenseHistoryTable({ history, expenseId }) {
       key: 'previous_status',
       header: 'Estado anterior',
       width: '140px',
-      render: renderStatus,
+      render: renderPreviousStatus,
     },
     {
       key: 'new_status',
@@ -31,8 +49,9 @@ export function ExpenseHistoryTable({ history, expenseId }) {
     },
     {
       key: 'actor_full_name',
-      header: 'Actor',
-      width: '180px',
+      header: 'Responsable',
+      width: '200px',
+      render: renderActor,
     },
     {
       key: 'reason',

@@ -65,7 +65,7 @@ export function AuditLogsTable({ logs }) {
     },
     {
       key: 'actor_full_name',
-      header: 'Actor',
+      header: 'Responsable',
       width: '180px',
     },
     {

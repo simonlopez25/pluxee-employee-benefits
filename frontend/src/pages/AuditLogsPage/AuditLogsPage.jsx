@@ -64,9 +64,9 @@ export function AuditLogsPage() {
         options: ACTIONS,
       },
       actor_id: {
-        label: 'ID Actor',
+        label: 'ID responsable',
         type: 'text',
-        placeholder: 'ID del actor',
+        placeholder: 'ID del responsable',
       },
       date_from: {
         label: 'Desde',

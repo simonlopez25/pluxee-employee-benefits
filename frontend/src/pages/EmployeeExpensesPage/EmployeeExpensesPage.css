@@ -140,6 +140,12 @@
   font-size: var(--fs-lg);
 }
 
+.employee-expenses__pagination .pagination {
+  border: 1px solid var(--colorBorder);
+  border-radius: 12px;
+  background: var(--colorCardBg);
+}
+
 @media (max-width: 768px) {
   .employee-expenses {
     padding: 16px;

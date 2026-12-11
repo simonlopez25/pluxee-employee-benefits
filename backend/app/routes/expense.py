@@ -16,9 +16,9 @@ from app.routes._responses import error_not_found, error_validation
 from app.schemas.expense import (
     ExpenseApprove,
     ExpenseDetailResponse,
-    ExpenseHistoryItemResponse,
+    ExpenseHistoryListResponse,
     ExpenseHistoryResponse,
-    ExpenseListResponse,
+    ExpenseListPageResponse,
     ExpenseReject,
     ExpenseResponse,
     ExpenseUpdate,
@@ -120,30 +120,34 @@ async def create_expense(
 
 @router.get(
     "/expenses/my-history",
-    response_model=list[ExpenseHistoryItemResponse],
-    summary="Historial de gastos del empleado",
+    response_model=ExpenseHistoryListResponse,
+    summary="Historial de gastos del empleado (paginado)",
     responses={400: _ERROR_DATE_RANGE},
 )
 def list_my_expenses(
     status_filter: StatusQuery = None,
     date_from: DateFromQuery = None,
     date_to: DateToQuery = None,
+    page: Annotated[int, Query(ge=1, description="Página")] = 1,
+    size: Annotated[int, Query(ge=1, le=100, description="Tamaño de página")] = 20,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> list[ExpenseHistoryItemResponse]:
+) -> ExpenseHistoryListResponse:
     return expense_service.list_my_expenses(
         db,
         user_id=user.id,
         status_filter=status_filter,
         date_from=date_from,
         date_to=date_to,
+        page=page,
+        size=size,
     )
 
 
 @router.get(
     "/expenses",
-    response_model=list[ExpenseListResponse],
-    summary="Lista gastos (admin ve todos, empleado ve los suyos)",
+    response_model=ExpenseListPageResponse,
+    summary="Lista gastos paginada (admin ve todos, empleado ve los suyos)",
 )
 def list_expenses(
     status_filter: Annotated[
@@ -154,14 +158,18 @@ def list_expenses(
         int | None,
         Query(description="Filtrar por usuario (solo admin)"),
     ] = None,
+    page: Annotated[int, Query(ge=1, description="Página")] = 1,
+    size: Annotated[int, Query(ge=1, le=100, description="Tamaño de página")] = 10,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> list[ExpenseListResponse]:
+) -> ExpenseListPageResponse:
     return expense_service.list_expenses(
         db,
         user,
         status_filter=status_filter,
         user_id_filter=user_id_filter,
+        page=page,
+        size=size,
     )
 
 

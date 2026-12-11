@@ -441,7 +441,10 @@ def test_history_shows_only_own_expenses() -> None:
     response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
 
     assert response.status_code == 200
-    assert [item["id"] for item in response.json()] == [own_id]
+    body = response.json()
+    assert body["page"] == 1
+    assert body["size"] == 20
+    assert [item["id"] for item in body["items"]] == [own_id]
 
 
 def test_history_filters_by_status() -> None:
@@ -456,7 +459,7 @@ def test_history_filters_by_status() -> None:
     )
 
     assert response.status_code == 200
-    assert [item["id"] for item in response.json()] == [approved_id]
+    assert [item["id"] for item in response.json()["items"]] == [approved_id]
 
 
 def test_history_filters_by_date_range() -> None:
@@ -476,7 +479,7 @@ def test_history_filters_by_date_range() -> None:
     )
 
     assert response.status_code == 200
-    assert [item["id"] for item in response.json()] == [inside_id]
+    assert [item["id"] for item in response.json()["items"]] == [inside_id]
 
 
 def test_history_orders_newest_first() -> None:
@@ -493,7 +496,31 @@ def test_history_orders_newest_first() -> None:
     response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
 
     assert response.status_code == 200
-    assert [item["id"] for item in response.json()] == [newest, middle, oldest]
+    assert [item["id"] for item in response.json()["items"]] == [newest, middle, oldest]
+
+
+def test_history_paginates_results() -> None:
+    user, benefit = _scenario("HistorialPaginacion", "100.00")
+    today = date.today()
+    first = _insert_expense(user.id, benefit.id, amount="10.00", expense_date=today)
+    second = _insert_expense(user.id, benefit.id, amount="20.00", expense_date=today)
+    third = _insert_expense(user.id, benefit.id, amount="30.00", expense_date=today)
+
+    response = client.get("/api/expenses/my-history?page=1&size=2", headers=_auth_header(user.id))
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] == 3
+    assert body["page"] == 1
+    assert body["size"] == 2
+    assert [item["id"] for item in body["items"]] == [third, second]
+
+    response = client.get("/api/expenses/my-history?page=2&size=2", headers=_auth_header(user.id))
+
+    body = response.json()
+    assert body["total"] == 3
+    assert body["page"] == 2
+    assert [item["id"] for item in body["items"]] == [first]
 
 
 def test_history_includes_benefit_name_and_rejection_reason() -> None:
@@ -510,7 +537,7 @@ def test_history_includes_benefit_name_and_rejection_reason() -> None:
     response = client.get("/api/expenses/my-history", headers=_auth_header(user.id))
 
     assert response.status_code == 200
-    body = response.json()[0]
+    body = response.json()["items"][0]
     assert body["id"] == rejected_id
     assert body["benefit_name"] == benefit.name
     assert body["rejection_reason"] == "Ticket ilegible"
@@ -533,6 +560,60 @@ def test_history_rejects_inverted_date_range() -> None:
         response.json()["error"]["message"]
         == "La fecha de inicio no puede ser posterior a la fecha final"
     )
+
+
+def test_expense_list_paginates_and_counts_by_status(admin_headers) -> None:
+    user, benefit = _scenario("ListadoPaginacion", "100.00")
+    today = date.today()
+    approved_id = _insert_expense(
+        user.id, benefit.id, amount="10.00", expense_date=today, status="APPROVED"
+    )
+    pending_id = _insert_expense(user.id, benefit.id, amount="20.00", expense_date=today)
+    rejected_id = _insert_expense(
+        user.id,
+        benefit.id,
+        amount="30.00",
+        expense_date=today,
+        status="REJECTED",
+        rejection_reason="Ticket ilegible",
+    )
+    base_url = f"/api/expenses?user_id_filter={user.id}"
+
+    first_page = client.get(f"{base_url}&page=1&size=2", headers=admin_headers)
+    second_page = client.get(f"{base_url}&page=2&size=2", headers=admin_headers)
+
+    assert first_page.status_code == 200
+    assert second_page.status_code == 200
+
+    body = first_page.json()
+    assert body["page"] == 1
+    assert body["size"] == 2
+    assert body["total"] == 3
+    assert body["counts"] == {"PENDING": 1, "APPROVED": 1, "REJECTED": 1, "ALL": 3}
+    assert len(body["items"]) == 2
+    assert len(second_page.json()["items"]) == 1
+
+    page_ids = {item["id"] for item in body["items"]}
+    page_ids |= {item["id"] for item in second_page.json()["items"]}
+    assert page_ids == {approved_id, pending_id, rejected_id}
+
+
+def test_expense_list_filters_by_status_and_keeps_counts(admin_headers) -> None:
+    user, benefit = _scenario("ListadoEstado", "100.00")
+    today = date.today()
+    _insert_expense(user.id, benefit.id, amount="10.00", expense_date=today, status="APPROVED")
+    pending_id = _insert_expense(user.id, benefit.id, amount="20.00", expense_date=today)
+
+    response = client.get(
+        f"/api/expenses?user_id_filter={user.id}&status_filter=PENDING&page=1&size=10",
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] == 1
+    assert [item["id"] for item in body["items"]] == [pending_id]
+    assert body["counts"] == {"PENDING": 1, "APPROVED": 1, "REJECTED": 0, "ALL": 2}
 
 
 def test_history_rejects_invalid_status() -> None:
