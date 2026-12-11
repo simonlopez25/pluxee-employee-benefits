@@ -2,13 +2,13 @@ import { Badge } from '../../atoms/Badge/Badge'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import {
+  formatBudgetLabel,
   formatEmployeeLabel,
   formatPackagesSummary,
-  formatBudgetLabel,
 } from './departmentCardFormatters'
 import './DepartmentCard.css'
 
-export function DepartmentCard({ department, onEdit }) {
+export function DepartmentCard({ department, onEdit, onToggleStatus }) {
   const {
     name,
     currency,
@@ -20,51 +20,37 @@ export function DepartmentCard({ department, onEdit }) {
 
   const cardStatusClass = isActive ? 'departmentCardActive' : 'departmentCardInactive'
   const { visibleNames, extraCount, isEmpty: noPackages } = formatPackagesSummary(packages)
-  const budgetLabel = formatBudgetLabel(monthlyBudget, currency)
+  const packagesLabel = noPackages
+    ? 'Sin paquetes'
+    : `${visibleNames.join(', ')}${extraCount > 0 ? ` +${extraCount}` : ''}`
 
   return (
     <article className={`departmentCard ${cardStatusClass}`}>
       <header className="departmentCardHeader">
-        <div className="departmentCardIconWrapper">
-          <Icon name="groups" size={22} />
+        <div className="departmentCardIdentity">
+          <span className="departmentCardIconWrapper">
+            <Icon name="groups" size={20} />
+          </span>
+          <div className="departmentCardHeading">
+            <h3 className="departmentCardTitle">{name}</h3>
+            <Badge variant={isActive ? 'active' : 'inactive'}>
+              {isActive ? 'Activo' : 'Inactivo'}
+            </Badge>
+          </div>
         </div>
-        <div className="departmentCardBadges">
-          <Badge variant="default">{currency}</Badge>
-          <Badge variant={isActive ? 'active' : 'inactive'}>
-            {isActive ? 'Activo' : 'Inactivo'}
-          </Badge>
-        </div>
+        <span className="departmentCardPill">{formatEmployeeLabel(employeeCount)}</span>
       </header>
 
-      <div className="departmentCardBody">
-        <h3 className="departmentCardTitle">{name}</h3>
-
-        <div className="departmentCardMeta">
-          <div className="departmentCardMetaRow">
-            <span className="departmentCardMetaLabel">Empleados</span>
-            <span className="departmentCardMetaValue">{formatEmployeeLabel(employeeCount)}</span>
-          </div>
-
-          <div className="departmentCardMetaRow">
-            <span className="departmentCardMetaLabel">Paquetes</span>
-            <span className="departmentCardMetaValue">
-              {noPackages ? (
-                'Sin paquetes'
-              ) : (
-                <>
-                  {visibleNames.join(', ')}
-                  {extraCount > 0 ? ` +${extraCount}` : ''}
-                </>
-              )}
-            </span>
-          </div>
-
-          <div className="departmentCardMetaRow">
-            <span className="departmentCardMetaLabel">Presupuesto</span>
-            <span className="departmentCardMetaValue">{budgetLabel}</span>
-          </div>
+      <dl className="departmentCardStats">
+        <div className="departmentCardStat">
+          <dt className="departmentCardStatLabel">Paquetes</dt>
+          <dd className="departmentCardStatValue">{packagesLabel}</dd>
         </div>
-      </div>
+        <div className="departmentCardStat">
+          <dt className="departmentCardStatLabel">Presupuesto del mes</dt>
+          <dd className="departmentCardStatValue">{formatBudgetLabel(monthlyBudget, currency)}</dd>
+        </div>
+      </dl>
 
       <footer className="departmentCardFooter">
         <Button
@@ -74,6 +60,13 @@ export function DepartmentCard({ department, onEdit }) {
           icon={<Icon name="edit" size={14} />}
         >
           Editar
+        </Button>
+        <Button
+          variant={isActive ? 'ghost' : 'secondary'}
+          size="sm"
+          onClick={() => onToggleStatus(department)}
+        >
+          {isActive ? 'Desactivar' : 'Reactivar'}
         </Button>
       </footer>
     </article>

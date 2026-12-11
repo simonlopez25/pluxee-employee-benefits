@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
-import { CustomSelect } from '../../molecules/CustomSelect/CustomSelect'
 import './DepartmentFormModal.css'
-
-const CURRENCY_OPTIONS = ['EUR', 'USD', 'GBP']
 
 function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitting, apiError }) {
   const [name, setName] = useState(initialData?.name || '')
-  const [currency, setCurrency] = useState(initialData?.currency || 'EUR')
   const [validationError, setValidationError] = useState('')
 
   const isEditMode = Boolean(initialData && initialData.id)
@@ -28,7 +24,7 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
     }
 
     setValidationError('')
-    onSubmit({ name: trimmedName, currency })
+    onSubmit({ name: trimmedName })
   }
 
   return (
@@ -45,7 +41,7 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
           </h2>
           <p className="departmentModalSubtitle">
             {isEditMode
-              ? 'Modifica el nombre o la divisa de este departamento.'
+              ? 'Modifica el nombre de este departamento.'
               : 'Crea un departamento para estructurar la plantilla y sus presupuestos.'}
           </p>
         </div>
@@ -93,19 +89,6 @@ function DepartmentFormDialogContent({ onClose, onSubmit, initialData, isSubmitt
             {validationError && (
               <span className="departmentModalErrorMessage">{validationError}</span>
             )}
-          </div>
-
-          <div className="departmentModalField">
-            <label htmlFor="departmentCurrency" className="departmentModalLabel">
-              Divisa
-            </label>
-            <CustomSelect
-              id="departmentCurrency"
-              value={currency}
-              onChange={setCurrency}
-              options={CURRENCY_OPTIONS.map((option) => ({ value: option, label: option }))}
-              disabled={isSubmitting}
-            />
           </div>
         </div>
 
