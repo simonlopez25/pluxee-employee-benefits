@@ -1,3 +1,5 @@
+import { formatCurrency } from '../../../utils/format'
+
 export const formatEmployeeLabel = (count = 0) => {
   const safeCount = Number(count) || 0
   return `${safeCount} ${safeCount === 1 ? 'empleado' : 'empleados'}`
@@ -15,15 +17,11 @@ export const formatPackagesSummary = (packages = []) => {
   }
 }
 
-export const formatBudgetLabel = (monthlyBudget, currency) => {
+export const formatBudgetLabel = (monthlyBudget, currency = 'EUR') => {
   const amount = monthlyBudget?.allocatedAmount ?? monthlyBudget?.amount
   if (amount === undefined || amount === null || Number.isNaN(Number(amount))) {
     return 'Sin presupuesto'
   }
 
-  const formattedAmount = Number(amount).toLocaleString('es-ES', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-  return `${formattedAmount} ${currency || 'EUR'}`
+  return formatCurrency(Number(amount), { currency })
 }
