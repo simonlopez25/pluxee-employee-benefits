@@ -115,4 +115,17 @@ describe('GroupsSection', () => {
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('empleados activos')
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
+
+  it('devuelve el foco al botón de la tarjeta al cerrar el modal', async () => {
+    const user = userEvent.setup()
+    getDepartments.mockResolvedValue([ACTIVE_DEPARTMENT])
+    render(<GroupsSection />)
+
+    const cardButton = await screen.findByRole('button', { name: 'Desactivar' })
+    await user.click(cardButton)
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancelar' }))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(cardButton).toHaveFocus()
+  })
 })

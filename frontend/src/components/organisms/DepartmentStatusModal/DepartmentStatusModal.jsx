@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import './DepartmentStatusModal.css'
@@ -34,9 +34,20 @@ const MODAL_CONTENT = {
 function DepartmentStatusDialogContent({ department, onClose, onConfirm, isSubmitting, apiError }) {
   const mode = department.isActive ? 'deactivate' : 'reactivate'
   const content = MODAL_CONTENT[mode]
+  const containerRef = useRef(null)
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement
+    containerRef.current?.focus()
+    return () => {
+      previouslyFocused?.focus?.()
+    }
+  }, [])
 
   return (
     <div
+      ref={containerRef}
+      tabIndex={-1}
       className="departmentStatusModalContainer"
       role="dialog"
       aria-modal="true"
