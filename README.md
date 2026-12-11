@@ -266,12 +266,12 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Aplicar migraciones, cargar datos de prueba y arrancar:
+Configura `backend/.env` (como mínimo `JWT_SECRET` y la conexión a base de datos). Después aplica migraciones, carga datos de prueba y arranca:
 
 ```bash
 alembic upgrade head
-python -m seeders
-uvicorn app.main:app --reload
+python scripts/seed.py
+python -m app.server
 ```
 
 ### 3. Frontend
@@ -281,7 +281,6 @@ En otra terminal:
 ```bash
 cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
@@ -290,8 +289,8 @@ npm run dev
 | Recurso | URL |
 |---|---|
 | Frontend | http://localhost:5173 |
-| API | http://localhost:8000 |
-| Swagger | http://localhost:8000/docs |
+| API | http://localhost:4000 |
+| Swagger | http://localhost:4000/docs |
 
 
 ---
@@ -302,25 +301,33 @@ npm run dev
 
 | Variable | Descripción |
 |---|---|
-| `APP_NAME` | Nombre de la aplicación |
-| `DEBUG` | Modo debug (`True`/`False`) |
-| `SECRET_KEY` | Clave secreta de la aplicación |
-| `JWT_SECRET` | Clave para firmar JWT |
-| `JWT_EXPIRES_MIN` | Minutos de expiración del token |
+| `DATABASE_URL` | URL completa de conexión (alternativa a `DB_*`) |
+| `DATABASE_URL_UNPOOLED` | URL sin pooler para migraciones (opcional) |
+| `PORT` | Puerto de la API (por defecto `4000`) |
+| `APP_ENV` | Entorno (`development` / `production`) |
+| `HOST` | Host de escucha (ej. `127.0.0.1`) |
+| `CORS_ORIGINS` | Orígenes permitidos, separados por coma |
+| `DB_HOST` | Host de base de datos (si no usas `DATABASE_URL`) |
+| `DB_PORT` | Puerto de base de datos |
 | `DB_USER` | Usuario de base de datos |
 | `DB_PASSWORD` | Contraseña de base de datos |
-| `DB_HOST` | Host de base de datos |
-| `DB_PORT` | Puerto de base de datos |
 | `DB_NAME` | Nombre de la base de datos |
-| `DATABASE_URL` | URL completa de conexión (alternativa) |
-| `SEED_ADMIN_EMAIL` | Email del admin inicial (seed) |
-| `SEED_ADMIN_PASSWORD` | Contraseña del admin inicial (seed) |
+| `JWT_SECRET` | Clave para firmar JWT (mínimo 32 caracteres) |
+| `JWT_ALGORITHM` | Algoritmo JWT (por defecto `HS256`) |
+| `JWT_EXPIRES_MINUTES` | Minutos de expiración del token |
+| `BCRYPT_ROUNDS` | Coste de bcrypt (mínimo 4) |
+| `API_PREFIX` | Prefijo de la API (por defecto `/api`) |
+| `APP_VERSION` | Versión de la aplicación |
+| `LOG_LEVEL` | Nivel de log (ej. `INFO`) |
+| `DOCS_ENABLED` | Habilita Swagger (`true`/`false`) |
 
 ### Frontend (`frontend/.env`)
 
+No es necesario para desarrollo local: el frontend usa el proxy de Vite (`/api` → `http://localhost:4000`).
+
 | Variable | Descripción |
 |---|---|
-| `VITE_API_BASE_URL` | URL base de la API (ej. `http://localhost:8000`) |
+| `VITE_API_TARGET` | (Opcional) URL del backend para el proxy de Vite. Por defecto `http://localhost:4000` |
 
 > Los archivos `.env` no deben subirse al repositorio.
 
@@ -330,9 +337,9 @@ npm run dev
 
 | Dónde | Comando | Qué hace |
 |---|---|---|
-| `backend/` | `uvicorn app.main:app --reload` | Arranca la API en desarrollo |
+| `backend/` | `python -m app.server` | Arranca la API en desarrollo (puerto `4000`) |
 | `backend/` | `alembic upgrade head` | Aplica migraciones |
-| `backend/` | `python -m seeders` | Carga datos de prueba |
+| `backend/` | `python scripts/seed.py` | Carga datos de prueba |
 | `backend/` | `pytest` | Ejecuta tests backend |
 | `backend/` | `ruff check .` | Lint backend |
 | `frontend/` | `npm run dev` | Arranca frontend en desarrollo |
@@ -356,7 +363,7 @@ Antes de abrir un Pull Request se recomienda ejecutar lint y tests de la parte m
 
 La API expone documentación interactiva al arrancar el backend:
 
-- Swagger: `http://localhost:8000/docs`
+- Swagger: `http://localhost:4000/docs`
 
 
 **Áreas principales:**
