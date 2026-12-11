@@ -24,7 +24,7 @@
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00)](https://www.sqlalchemy.org/)
 [![License](https://img.shields.io/badge/Uso-Acad%C3%A9mico-221C46)](#licencia)
 
-[Demo](<!-- AÑADIR ENLACE VERCEL -->)  · [Documentación funcional](<!-- AÑADIR ENLACE DRIVE/CONFLUENCE/NOTION -->) · 
+[Demo](https://pluxee-employee-benefits.vercel.app/)  · [Documentación funcional](https://drive.google.com/drive/folders/1j-LJCNMYqM8HasjxIs99iAYEBMSz0fCA?usp=drive_link) · 
 
 </div>
 
@@ -68,11 +68,12 @@ Es el proyecto final desarrollado por el **Equipo 3 · Factoría F5** en colabor
 
 <div align="center">
 
-![Captura de la aplicación 1](docs/screenshots/captura-1.png)
+<img width="1716" height="870" alt="Collage_Pluxee_Benefits" src="https://github.com/user-attachments/assets/4d0e17e4-5733-4c17-8aaf-a34a6ae068db" />
 
-![Captura de la aplicación 2](docs/screenshots/captura-2.png)
+Figma (prototipo inicial que fue adaptado posteriormente con las sugerencias del cliente)
 
-![Vista de la aplicación](frontend/src/assets/hero.png)
+<img width="740" height="178" alt="figma pluxee" src="https://github.com/user-attachments/assets/e4ffa948-83ec-49d6-877a-4818140e1862" />
+
 
 </div>
 
@@ -112,7 +113,8 @@ Cada rol accede únicamente a las acciones que le corresponden. Los permisos se 
 ---
 
 ## Ciclo de vida de un gasto
-<img width="962" height="288" alt="image" src="https://github.com/user-attachments/assets/ef7ff425-ba4c-412c-af16-68f68df89326" />
+<img width="3712" height="1119" alt="c vida gasto" src="https://github.com/user-attachments/assets/457c85a5-fe44-4e94-9b21-b2b18a121c8d" />
+
 
 
 
@@ -164,9 +166,9 @@ Cada rol accede únicamente a las acciones que le corresponden. Los permisos se 
 
 ## Arquitectura
 
-<img width="1600" height="900" alt="Arquitectura_Backend_Pluxee_Benefits" src="https://github.com/user-attachments/assets/b1d5a45b-ee3b-41ed-84d5-78de1c29bc37" />
 
-<img width="1600" height="900" alt="Arquitectura_Frontend_Pluxee_Benefits" src="https://github.com/user-attachments/assets/1f69e938-1275-4654-8d0d-4c000b6e7788" />
+<img width="2694" height="1504" alt="a frontend" src="https://github.com/user-attachments/assets/a9610b56-3a95-4c72-8f73-cbfd0933f39e" />
+<img width="2679" height="1504" alt="a backend" src="https://github.com/user-attachments/assets/f348914a-7b5e-43d9-ba2d-1958b86ca5da" />
 
 
 **Capas backend (por responsabilidad):**
@@ -186,6 +188,7 @@ Cada rol accede únicamente a las acciones que le corresponden. Los permisos se 
 ## Modelo de datos
 
 El proyecto usa **PostgreSQL** con **14 tablas** reales (definidas en `backend/app/models/`).
+<img width="2720" height="1530" alt="m datos" src="https://github.com/user-attachments/assets/c3e551eb-912a-4189-96f7-e6354dde703d" />
 
 
 ### Tablas y campos
@@ -385,31 +388,13 @@ La API expone documentación interactiva al arrancar el backend:
 
 ## Estructura del proyecto
 
-```text
-pluxee-employee-benefits/
-├── backend/
-│   ├── app/
-│   │   ├── core/          # configuración, seguridad, DB, errores
-│   │   ├── models/        # modelos SQLAlchemy
-│   │   ├── routes/        # endpoints FastAPI
-│   │   ├── schemas/       # esquemas Pydantic
-│   │   └── services/      # reglas de negocio
-│   ├── alembic/           # migraciones
-│   ├── seeders/           # datos iniciales
-│   └── tests/             # tests backend
-├── frontend/
-│   ├── src/
-│   │   ├── components/    # Atomic Design
-│   │   ├── hooks/         # lógica de UI/estado
-│   │   ├── pages/         # pantallas
-│   │   ├── routes/        # rutas y guards
-│   │   ├── services/      # llamadas a API
-│   │   └── styles/        # estilos globales
-│   └── public/
-└── README.md
+
+
+<img width="1752" height="2336" alt="estructura" src="https://github.com/user-attachments/assets/568a1a8d-86eb-4313-b3bf-e18dcf775f55" />
+
 ```
 
----
+```
 
 ## Estado del proyecto
 
@@ -421,9 +406,9 @@ pluxee-employee-benefits/
 | Presupuestos y asignaciones | Completado |
 | Registro de gastos y reparto automático | Completado |
 | Historial de gastos del empleado | Completado |
-| Dashboard y exportación CSV | Completado (en revisión/merge) |
-| Revisión de gastos (aprobar/denegar) | En curso (tarea de Oscar Pérez, HU-16) |
-| Auditoría y trazabilidad | Completado (en revisión/merge) |
+| Dashboard y exportación CSV | Completado  |
+| Revisión de gastos (aprobar/denegar) | Completado |
+| Auditoría y trazabilidad | Completado  |
 
 
 
