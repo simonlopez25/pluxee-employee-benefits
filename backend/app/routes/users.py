@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, status
+from fastapi import APIRouter, Depends, Path, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.user import User
 from app.schemas.auth import UserPublic
-from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest
+from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest, UserListPageResponse
 from app.services import user_service
 
 router = APIRouter(tags=["users"])
@@ -17,14 +17,16 @@ router = APIRouter(tags=["users"])
 
 @router.get(
     "/users",
-    response_model=list[UserPublic],
-    summary="Lista los usuarios (admin)",
+    response_model=UserListPageResponse,
+    summary="Lista los usuarios (admin) con paginación",
 )
 def list_users(
     admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
-) -> list[UserPublic]:
-    return user_service.list_users(db)
+    page: Annotated[int, Query(ge=1, description="Página")] = 1,
+    size: Annotated[int, Query(ge=1, le=100, description="Tamaño de página")] = 20,
+) -> UserListPageResponse:
+    return user_service.list_users(db, page=page, size=size)
 
 
 @router.post(

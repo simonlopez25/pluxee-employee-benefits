@@ -12,7 +12,7 @@ from app.core.security import hash_password, verify_password
 from app.models.department import Department
 from app.models.user import User
 from app.schemas.auth import UserPublic
-from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest
+from app.schemas.user import ChangePasswordRequest, UserCreate, UserUpdateRequest, UserListPageResponse
 from app.services._mapping import to_public
 from app.services.audit_service import (
     audit_user_create,
@@ -195,10 +195,18 @@ def reactivate_employee(
     return to_public(user)
 
 
-def list_users(db: Session) -> list[UserPublic]:
-    statement = select(User).order_by(User.id)
+def list_users(db: Session, page: int = 1, size: int = 20) -> UserListPageResponse:
+    from sqlalchemy import func
+    total = db.scalar(select(func.count(User.id))) or 0
+    offset = (page - 1) * size
+    statement = select(User).order_by(User.id).offset(offset).limit(size)
     users = list(db.scalars(statement).all())
-    return [to_public(user) for user in users]
+    return UserListPageResponse(
+        items=[to_public(user) for user in users],
+        total=total,
+        page=page,
+        size=size,
+    )
 
 
 def _get_user_or_404(db: Session, user_id: int) -> User:

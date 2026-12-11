@@ -5,6 +5,7 @@ import re
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.core.constants import UserRole
+from app.schemas.auth import UserPublic
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 ROLE_PATTERN = f"^({'|'.join(role.value for role in UserRole)})$"
@@ -82,3 +83,10 @@ class UserUpdateRequest(BaseModel):
         if not normalized or len(normalized) < 3:
             raise ValueError("El correo debe tener al menos 3 caracteres")
         return normalized
+
+
+class UserListPageResponse(BaseModel):
+    items: list[UserPublic]
+    total: int
+    page: int
+    size: int

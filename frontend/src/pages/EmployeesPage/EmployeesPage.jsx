@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import { EmployeeFormModal } from '../../components/organisms/EmployeeFormModal/EmployeeFormModal'
 import { DeactivateConfirmModal } from '../../components/organisms/DeactivateConfirmModal/DeactivateConfirmModal'
 import { ReactivateConfirmModal } from '../../components/organisms/ReactivateConfirmModal/ReactivateConfirmModal'
+import { Pagination } from '../../components/molecules/Pagination/Pagination'
 import { createUser, deactivateUser, reactivateUser, updateUser } from '../../services/userService'
 import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import { useEmployees } from '../../hooks/useEmployees'
@@ -17,8 +18,18 @@ import './EmployeesPage.css'
 
 export function EmployeesPage() {
   const { user: currentUser } = useAuth()
-  const { employees, departments, isLoading, errorMessage, setErrorMessage, refetch } =
-    useEmployees()
+  const {
+    employees,
+    departments,
+    total,
+    page,
+    size,
+    isLoading,
+    errorMessage,
+    setErrorMessage,
+    refetch,
+    handlePageChange,
+  } = useEmployees(1, 10)
   const [successMessage, setSuccessMessage] = useState(null)
 
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -157,6 +168,8 @@ export function EmployeesPage() {
 
   const handleDismissSuccess = () => setSuccessMessage(null)
 
+  const totalPages = Math.ceil((total || 0) / (size || 20)) || 1
+
   return (
     <AdminLayout>
       <section className="employeesPage">
@@ -169,22 +182,31 @@ export function EmployeesPage() {
           onRetry={handleRetry}
         />
 
-        <EmployeesListHeader count={employees.length} />
+        <EmployeesListHeader count={total} />
 
         {isLoading ? (
           <EmployeeCardSkeleton />
         ) : employees.length > 0 ? (
-          <EmployeeTable
-            employees={employees}
-            departments={departments}
-            currentUserId={currentUser?.id}
-            isSubmitting={isSubmitting}
-            isDeactivating={isDeactivating}
-            isReactivating={isReactivating}
-            onEdit={handleOpenEditModal}
-            onDeactivate={handleOpenDeactivateModal}
-            onReactivate={handleOpenReactivateModal}
-          />
+          <>
+            <EmployeeTable
+              employees={employees}
+              departments={departments}
+              currentUserId={currentUser?.id}
+              isSubmitting={isSubmitting}
+              isDeactivating={isDeactivating}
+              isReactivating={isReactivating}
+              onEdit={handleOpenEditModal}
+              onDeactivate={handleOpenDeactivateModal}
+              onReactivate={handleOpenReactivateModal}
+            />
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              size={size}
+              total={total}
+            />
+          </>
         ) : errorMessage ? null : (
           <EmployeesEmptyState onCreate={handleOpenCreateModal} />
         )}

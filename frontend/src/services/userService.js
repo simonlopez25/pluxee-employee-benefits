@@ -28,9 +28,18 @@ const mapUserToApi = (userData) => {
   return payload
 }
 
-export const getUsers = async () => {
-  const data = await request('/users')
-  return Array.isArray(data) ? data.map(mapUserFromApi) : []
+export const getUsers = async (page = 1, size = 20) => {
+  const params = new URLSearchParams({ page: String(page), size: String(size) })
+  const data = await request(`/users?${params}`)
+  if (data.items) {
+    return {
+      items: Array.isArray(data.items) ? data.items.map(mapUserFromApi) : [],
+      total: data.total,
+      page: data.page,
+      size: data.size,
+    }
+  }
+  return { items: Array.isArray(data) ? data.map(mapUserFromApi) : [], total: 0, page: 1, size: 20 }
 }
 
 export const createUser = async (userData) => {

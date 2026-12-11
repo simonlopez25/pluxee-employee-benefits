@@ -2,9 +2,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { getUsers } from '../services/userService'
 import { getDepartments } from '../services/departmentService'
 
-export function useEmployees() {
+export function useEmployees(initialPage = 1, initialSize = 20) {
   const [employees, setEmployees] = useState([])
   const [departments, setDepartments] = useState([])
+  const [total, setTotal] = useState(0)
+  const [currentPage, setCurrentPage] = useState(initialPage)
+  const [pageSize, setPageSize] = useState(initialSize)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState(null)
   const [refreshTrigger, setRefreshTrigger] = useState(0)
@@ -13,9 +16,13 @@ export function useEmployees() {
     let isCancelled = false
     const loadEmployees = async () => {
       try {
-        const [usersData, departmentsData] = await Promise.all([getUsers(), getDepartments()])
+        const [usersData, departmentsData] = await Promise.all([
+          getUsers(currentPage, pageSize),
+          getDepartments(),
+        ])
         if (!isCancelled) {
-          setEmployees(usersData)
+          setEmployees(usersData.items || [])
+          setTotal(usersData.total || 0)
           setDepartments(departmentsData)
           setErrorMessage(null)
         }
@@ -35,12 +42,33 @@ export function useEmployees() {
     return () => {
       isCancelled = true
     }
-  }, [refreshTrigger])
+  }, [currentPage, pageSize, refreshTrigger])
 
   const refetch = useCallback(() => {
     setIsLoading(true)
     setRefreshTrigger((prev) => prev + 1)
   }, [])
 
-  return { employees, departments, isLoading, errorMessage, setErrorMessage, refetch }
+  const handlePageChange = useCallback((newPage) => {
+    setCurrentPage(newPage)
+  }, [])
+
+  const handleSizeChange = useCallback((newSize) => {
+    setPageSize(newSize)
+    setCurrentPage(1)
+  }, [])
+
+  return {
+    employees,
+    departments,
+    total,
+    page: currentPage,
+    size: pageSize,
+    isLoading,
+    errorMessage,
+    setErrorMessage,
+    refetch,
+    handlePageChange,
+    handleSizeChange,
+  }
 }
