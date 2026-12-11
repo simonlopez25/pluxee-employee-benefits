@@ -13,11 +13,6 @@ def split_expense(
     if amount <= ZERO:
         return []
 
-    # Ordering premise: packages are consumed monobeneficio-first, then by
-    # package_id. The key `len(package.benefits) > 1` is False both for
-    # monobeneficio packages (1 benefit) and for packages with 0 benefits, so
-    # an empty package is treated as monobeneficio and sorts into the first
-    # group. Callers filter out packages with no available balance beforehand.
     ordered = sorted(
         packages,
         key=lambda package: (len(package.benefits) > 1, package.package_id),

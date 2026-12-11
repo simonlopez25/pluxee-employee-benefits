@@ -1,4 +1,4 @@
-import { postForm, request } from './http'
+import { patchJson, postForm, request, requestBlob } from './http'
 
 export function createExpense({ benefitId, amount, expenseDate, description, files }) {
   const formData = new FormData()
@@ -17,4 +17,24 @@ export function getMyExpenses({ status, dateFrom, dateTo } = {}) {
   if (dateTo) params.set('date_to', dateTo)
   const query = params.toString()
   return request(`/expenses/my-history${query ? `?${query}` : ''}`)
+}
+
+export function getExpenses() {
+  return request('/expenses')
+}
+
+export function getExpense(expenseId) {
+  return request(`/expenses/${expenseId}`)
+}
+
+export function approveExpense(expenseId) {
+  return patchJson(`/expenses/${expenseId}/approve`, {})
+}
+
+export function rejectExpense(expenseId, reason) {
+  return patchJson(`/expenses/${expenseId}/reject`, { reason })
+}
+
+export function getReceipt(expenseId, attachmentId) {
+  return requestBlob(`/expenses/${expenseId}/attachments/${attachmentId}`)
 }

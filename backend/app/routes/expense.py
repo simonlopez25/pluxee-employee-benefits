@@ -3,8 +3,10 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal
+from unicodedata import normalize
+from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, File, Form, Path, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Path, Query, Response, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -27,6 +29,10 @@ router = APIRouter(tags=["expenses"])
 
 _ERROR_NOT_FOUND = error_not_found("404 - Gasto no encontrado", "El gasto no existe")
 _ERROR_VALIDATION = error_validation(loc=["body", "amount"], msg="amount debe ser mayor a 0")
+_ERROR_ATTACHMENT_NOT_FOUND = error_not_found(
+    "404 - Gasto o justificante no encontrado",
+    "El justificante no existe",
+)
 _ERROR_CREATE_VALIDATION = {
     "description": (
         "400 - Importe inválido, fecha fuera del mes en curso, "
@@ -68,6 +74,7 @@ _ERROR_DATE_RANGE = {
 }
 
 ExpenseIdPath = Annotated[int, Path(description="Id del gasto", ge=1)]
+AttachmentIdPath = Annotated[int, Path(description="Id del justificante", ge=1)]
 BenefitIdForm = Annotated[int, Form(description="Beneficio elegido, nunca el paquete")]
 AmountForm = Annotated[Decimal, Form(description="Importe del gasto")]
 ExpenseDateForm = Annotated[date, Form(description="Fecha del gasto")]
@@ -235,3 +242,46 @@ def get_expense_history(
     db: Session = Depends(get_db),
 ) -> list[ExpenseHistoryResponse]:
     return expense_service.get_expense_history(db, expense_id)
+
+
+def _content_disposition(filename: str) -> str:
+    ascii_name = normalize("NFKD", filename).encode("ascii", "ignore").decode("ascii")
+    ascii_name = "".join(
+        char for char in ascii_name if char.isprintable() and char not in '"\\'
+    ).strip()
+    disposition = "inline"
+    if ascii_name:
+        disposition += f'; filename="{ascii_name}"'
+    return f"{disposition}; filename*=UTF-8''{quote(filename, safe='')}"
+
+
+@router.get(
+    "/expenses/{expense_id}/attachments/{attachment_id}",
+    response_class=Response,
+    summary="Descarga un justificante del gasto",
+    responses={
+        200: {
+            "content": {"application/pdf": {}, "image/png": {}, "image/jpeg": {}},
+            "headers": {
+                "Content-Disposition": {
+                    "description": "Nombre del justificante (RFC 6266)",
+                    "schema": {"type": "string"},
+                }
+            },
+        },
+        403: {"description": "No autorizado"},
+        404: _ERROR_ATTACHMENT_NOT_FOUND,
+    },
+)
+def download_attachment(
+    expense_id: ExpenseIdPath,
+    attachment_id: AttachmentIdPath,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    attachment = expense_service.get_attachment(db, expense_id, attachment_id, user)
+    return Response(
+        content=attachment.content,
+        media_type=attachment.mime_type,
+        headers={"Content-Disposition": _content_disposition(attachment.original_name)},
+    )

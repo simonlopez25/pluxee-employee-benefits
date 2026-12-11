@@ -1,0 +1,43 @@
+.receiptModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--colorIndigo45);
+}
+
+.receiptModalContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  padding: 24px;
+  overflow-y: auto;
+  border-radius: var(--radiusLg);
+  background-color: var(--colorWhite);
+}
+
+.receiptModalTitle {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--colorTextPrimary);
+}
+
+.receiptModalFile {
+  width: 100%;
+  min-height: 420px;
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusMd);
+  object-fit: contain;
+}
+
+.receiptModalFooter {
+  display: flex;
+  justify-content: flex-end;
+}

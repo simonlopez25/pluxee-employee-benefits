@@ -38,6 +38,9 @@ components/
 │   │   ├── DepartmentCard.jsx
 │   │   ├── DepartmentCard.css
 │   │   └── departmentCardFormatters.js
+│   ├── ExpenseRow/
+│   │   ├── ExpenseRow.jsx
+│   │   └── ExpenseRow.css
 │   ├── FilterTabs/
 │   │   ├── FilterTabs.jsx
 │   │   └── FilterTabs.css
@@ -104,9 +107,15 @@ components/
 │   ├── PackageFormModal/
 │   │   ├── PackageFormModal.jsx
 │   │   └── PackageFormModal.css
-│   └── PackagesSection/
-│       ├── PackagesSection.jsx
-│       └── PackagesSection.css
+│   ├── PackagesSection/
+│   │   ├── PackagesSection.jsx
+│   │   └── PackagesSection.css
+│   ├── ReceiptViewerModal/
+│   │   ├── ReceiptViewerModal.jsx
+│   │   └── ReceiptViewerModal.css
+│   └── RejectExpenseModal/
+│       ├── RejectExpenseModal.jsx
+│       └── RejectExpenseModal.css
 └── templates/
     ├── AdminLayout/
     │   ├── AdminLayout.jsx
@@ -121,11 +130,11 @@ components/
 | Nivel                 | Carpeta       | Descripción                                                    | Componentes actuales                                                                                                                                                                                                                                                                                                                                                                 |
 | --------------------- | ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Atoms**             | `atoms/`      | Bloques indivisibles sin dependencias internas.                | `Badge`, `Button`, `Icon`                                                                                                                                                                                                                                                                                                                                                            |
-| **Molecules**         | `molecules/`  | Combinación simple de átomos con un propósito visual concreto. | `BenefitBalanceRow`, `BenefitCard`, `DepartmentCard`, `FilterTabs`, `MonthSelector`, `ProgressBar`                                                                                                                                                                                                                                                                                   |
-| **Organisms**         | `organisms/`  | Secciones complejas con interacción y lógica de estado.        | `AdminSidebar`, `BenefitFormModal`, `BenefitsCatalogSection`, `BenefitTotalsSummary`, `DeactivateConfirmModal`, `DepartmentBudgetModal`, `DepartmentBudgetsTable`, `DepartmentFormModal`, `EmployeeBalanceSummary`, `EmployeeFormModal`, `EmployeeSidebar`, `GlobalBudgetModal`, `GlobalBudgetSummary`, `GroupsSection`, `PackageBalanceCard`, `PackageFormModal`, `PackagesSection` |
+| **Molecules**         | `molecules/`  | Combinación simple de átomos con un propósito visual concreto. | `BenefitBalanceRow`, `BenefitCard`, `DepartmentCard`, `ExpenseRow`, `FilterTabs`, `MonthSelector`, `ProgressBar`                                                                                                                                                                                                       |
+| **Organisms**         | `organisms/`  | Secciones complejas con interacción y lógica de estado.        | `AdminSidebar`, `BenefitFormModal`, `BenefitsCatalogSection`, `BenefitTotalsSummary`, `DeactivateConfirmModal`, `DepartmentBudgetModal`, `DepartmentBudgetsTable`, `DepartmentFormModal`, `EmployeeBalanceSummary`, `EmployeeFormModal`, `EmployeeSidebar`, `GlobalBudgetModal`, `GlobalBudgetSummary`, `GroupsSection`, `PackageBalanceCard`, `PackageFormModal`, `PackagesSection`, `ReceiptViewerModal`, `RejectExpenseModal` |
 | **Templates**         | `templates/`  | Layouts estructurales sin datos de negocio.                    | `AdminLayout`, `EmployeeLayout`                                                                                                                                                                                                                                                                                                                                                      |
 | **Components (raíz)** | `components/` | Componentes de nivel raíz, sin carpeta propia.                 | `ChangePasswordForm`, `PasswordChangeGuard`, `ProtectedRoute`                                                                                                                                                                                                                                                                                                                        |
-| **Pages**             | `pages/`      | Páginas enlazadas al router que orquestan datos y secciones.   | `BenefitsCatalogPage`, `BudgetsPage`, `EmployeeHomePage`, `EmployeePackagesPage`, `EmployeesPage`, `GroupsPage`, `Login`, `PlaceholderPage`, `Profile`                                                                                                                                                                                                                               |
+| **Pages**             | `pages/`      | Páginas enlazadas al router que orquestan datos y secciones.   | `BenefitsCatalogPage`, `BudgetsPage`, `EmployeeHomePage`, `EmployeePackagesPage`, `EmployeesPage`, `ExpensesManagementPage`, `GroupsPage`, `Login`, `PlaceholderPage`, `Profile`                                                                                                                                     |
 
 Las páginas viven en `src/pages/` con el mismo patrón (`Página.jsx` + `Página.css` + `Página.test.jsx`). `EmployeesPage` además agrupa en su carpeta sub-componentes (`EmployeeTable`, `EmployeesHeader`, `EmployeeCardSkeleton`…) y `EmployeesPage.utils.js`, igual que `EmployeeFormModal` descompone su formulario (`EmployeeFormFields`, `EmployeeModalHeader`, `EmployeeModalFooter`…).
 

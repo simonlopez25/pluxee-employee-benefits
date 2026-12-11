@@ -77,7 +77,6 @@ def test_attempts_fall_out_of_the_window(client: TestClient, limiter_on) -> None
         _login(client)
     assert _login(client).status_code == 429
 
-    # Envejece los intentos por encima de la ventana para probar el filtro.
     expired = time.monotonic() - settings.login_rate_window - 1
     for key in list(rate_limit._attempts):
         rate_limit._attempts[key] = [expired]

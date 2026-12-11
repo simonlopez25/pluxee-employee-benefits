@@ -240,7 +240,6 @@ def get_audit_logs(db: Session, filters: AuditLogFilter) -> tuple[list[AuditLogR
     if filters.date_to:
         statement = statement.where(AuditLog.created_at <= filters.date_to)
 
-    # Total count
     count_statement = select(AuditLog.id)
     if filters.entity_type:
         count_statement = count_statement.where(AuditLog.entity_type == filters.entity_type)
