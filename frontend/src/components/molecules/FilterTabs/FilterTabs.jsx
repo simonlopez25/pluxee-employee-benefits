@@ -1,13 +1,13 @@
 import './FilterTabs.css'
 
-export function FilterTabs({ activeFilter, onFilterChange, counts = {} }) {
-  const tabs = [
-    { key: 'all', label: 'Todos', count: counts.all },
-    { key: 'active', label: 'Activos', count: counts.active },
-    { key: 'inactive', label: 'Inactivos', count: counts.inactive },
-    { key: 'basic', label: 'Básicos', count: counts.basic },
-  ]
+const DEFAULT_TABS = [
+  { key: 'all', label: 'Todos' },
+  { key: 'active', label: 'Activos' },
+  { key: 'inactive', label: 'Inactivos' },
+  { key: 'basic', label: 'Básicos' },
+]
 
+export function FilterTabs({ activeFilter, onFilterChange, counts = {}, tabs = DEFAULT_TABS }) {
   return (
     <div className="filterTabsContainer">
       {tabs.map((tab) => {
@@ -22,9 +22,9 @@ export function FilterTabs({ activeFilter, onFilterChange, counts = {} }) {
             className={`filterTabBase ${buttonClass}`}
           >
             <span className="filterTabLabel">{tab.label}</span>
-            {tab.count !== undefined && (
+            {counts[tab.key] !== undefined && (
               <span className={`filterTabCount ${isActive ? 'filterTabCountActive' : ''}`}>
-                {tab.count}
+                {counts[tab.key]}
               </span>
             )}
           </button>

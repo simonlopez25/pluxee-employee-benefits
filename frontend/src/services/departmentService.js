@@ -1,4 +1,4 @@
-import { request, postJson, putJson } from './http'
+import { patchJson, postJson, putJson, request } from './http'
 
 const mapDepartmentFromApi = (item) => ({
   id: item.id,
@@ -14,7 +14,6 @@ const mapDepartmentFromApi = (item) => ({
 
 const mapDepartmentToApi = (departmentData) => ({
   name: departmentData.name.trim(),
-  currency: departmentData.currency.trim().toUpperCase(),
 })
 
 export const getDepartments = async (filters = {}) => {
@@ -39,5 +38,15 @@ export const createDepartment = async (departmentData) => {
 
 export const updateDepartment = async (departmentId, departmentData) => {
   const data = await putJson(`/departments/${departmentId}`, mapDepartmentToApi(departmentData))
+  return mapDepartmentFromApi(data)
+}
+
+export const deactivateDepartment = async (departmentId) => {
+  const data = await patchJson(`/departments/${departmentId}/deactivate`, {})
+  return mapDepartmentFromApi(data)
+}
+
+export const reactivateDepartment = async (departmentId) => {
+  const data = await patchJson(`/departments/${departmentId}/reactivate`, {})
   return mapDepartmentFromApi(data)
 }

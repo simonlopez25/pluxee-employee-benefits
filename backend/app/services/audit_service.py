@@ -122,6 +122,30 @@ def audit_department_update(
     )
 
 
+def audit_department_deactivate(db: Session, actor_id: int, department) -> AuditLog:
+    return log_audit(
+        db,
+        actor_id,
+        "Department",
+        department.id,
+        AuditAction.DEACTIVATE,
+        {"is_active": True},
+        {"is_active": False},
+    )
+
+
+def audit_department_reactivate(db: Session, actor_id: int, department) -> AuditLog:
+    return log_audit(
+        db,
+        actor_id,
+        "Department",
+        department.id,
+        AuditAction.REACTIVATE,
+        {"is_active": False},
+        {"is_active": True},
+    )
+
+
 def audit_global_budget_create(db: Session, actor_id: int, budget) -> AuditLog:
     after = {
         "id": budget.id,
@@ -216,7 +240,6 @@ def get_audit_logs(db: Session, filters: AuditLogFilter) -> tuple[list[AuditLogR
     if filters.date_to:
         statement = statement.where(AuditLog.created_at <= filters.date_to)
 
-    # Total count
     count_statement = select(AuditLog.id)
     if filters.entity_type:
         count_statement = count_statement.where(AuditLog.entity_type == filters.entity_type)

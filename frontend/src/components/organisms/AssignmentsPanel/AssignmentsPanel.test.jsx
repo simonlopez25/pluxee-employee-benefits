@@ -97,7 +97,6 @@ describe('AssignmentsPanel', () => {
     getPackageAssignments.mockResolvedValue([ANA_ASSIGNED_WITH_CONSUMED])
     render(<AssignmentsPanel packageItem={PACKAGE} />)
 
-    // Wait for the data to load
     await screen.findByText('Consumido: 40,00 €')
 
     const input = screen.getByRole('spinbutton', { name: /importe de ana/i })
@@ -122,7 +121,6 @@ describe('AssignmentsPanel', () => {
     )
     render(<AssignmentsPanel packageItem={PACKAGE} />)
 
-    // Wait for the data to load
     await screen.findByText('Consumido: 40,00 €')
 
     const input = screen.getByRole('spinbutton', { name: /importe de ana/i })

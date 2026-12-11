@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getMyExpenses } from '../services/expenseService'
 
 export function useMyExpenses({ status, dateFrom, dateTo } = {}, errorMessage) {
   const [expenses, setExpenses] = useState([])
+  const [total, setTotal] = useState(0)
+  const [page, setPage] = useState(1)
+  const [size] = useState(20)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [prevKey, setPrevKey] = useState('')
@@ -11,14 +14,16 @@ export function useMyExpenses({ status, dateFrom, dateTo } = {}, errorMessage) {
   if (prevKey !== key) {
     setPrevKey(key)
     setLoading(true)
+    setPage(1)
   }
 
   useEffect(() => {
     let cancelled = false
-    getMyExpenses({ status, dateFrom, dateTo })
+    getMyExpenses({ status, dateFrom, dateTo, page, size })
       .then((data) => {
         if (!cancelled) {
-          setExpenses(data)
+          setExpenses(data.items)
+          setTotal(data.total)
           setError('')
           setLoading(false)
         }
@@ -32,7 +37,13 @@ export function useMyExpenses({ status, dateFrom, dateTo } = {}, errorMessage) {
     return () => {
       cancelled = true
     }
-  }, [status, dateFrom, dateTo, errorMessage])
+  }, [status, dateFrom, dateTo, page, size, errorMessage])
 
-  return { expenses, error, loading }
+  const handlePageChange = useCallback((newPage) => {
+    setLoading(true)
+    setError('')
+    setPage(newPage)
+  }, [])
+
+  return { expenses, total, page, size, error, loading, handlePageChange }
 }

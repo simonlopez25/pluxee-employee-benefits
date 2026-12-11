@@ -191,6 +191,7 @@ def test_expense_history_includes_actor_info(
     assert len(history) == 1
     for entry in history:
         assert entry["actor_full_name"]
+        assert entry["actor_role"] == "EMPLOYEE"
         assert "previous_status" in entry
         assert "new_status" in entry
 
@@ -235,6 +236,7 @@ def test_approve_expense_adds_history_entry(
     assert new_entry["previous_status"] == "PENDING"
     assert new_entry["reason"] == "Aprobado"
     assert new_entry["actor_full_name"]
+    assert new_entry["actor_role"] == "ADMIN"
 
 
 def test_reject_expense_adds_history_entry(
@@ -263,6 +265,7 @@ def test_reject_expense_adds_history_entry(
     assert new_entry["previous_status"] == "PENDING"
     assert new_entry["reason"] == "Rechazado por falta de justificante"
     assert new_entry["actor_full_name"]
+    assert new_entry["actor_role"] == "ADMIN"
 
 
 def test_expense_history_includes_rejection_reason(

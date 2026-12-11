@@ -30,7 +30,7 @@
 }
 
 .expenseHistorySearchField {
-  max-width: 480px;
+  max-width: 640px;
 }
 
 .expenseHistorySearchLabel {
@@ -41,36 +41,10 @@
   color: var(--colorTextPrimary);
 }
 
-.expenseHistorySearchInputWrapper {
-  display: flex;
-  gap: 12px;
-}
-
-.expenseHistorySearchInput {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1px solid var(--colorInputBorder);
-  border-radius: 8px;
-  font-size: var(--fs-base);
-  background: var(--colorCardBg);
-  color: var(--colorTextPrimary);
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.expenseHistorySearchInput:focus {
-  outline: none;
-  border-color: var(--colorIndigo);
-  box-shadow: 0 0 0 3px var(--colorIndigo10);
-}
-
-.expenseHistorySearchInput::placeholder {
+.expenseHistorySearchHint {
+  margin: 8px 0 0;
+  font-size: var(--fs-sm);
   color: var(--colorTextMuted);
-}
-
-.expenseHistorySearchBtn {
-  white-space: nowrap;
 }
 
 .expenseHistoryAlert {
@@ -81,12 +55,6 @@
   border-radius: 8px;
   margin-bottom: 16px;
   font-size: var(--fs-base);
-}
-
-.expenseHistoryAlertSuccess {
-  background: var(--colorSuccessBg);
-  border: 1px solid var(--colorSuccessBorder);
-  color: var(--colorSuccessText);
 }
 
 .expenseHistoryAlertError {
@@ -136,14 +104,49 @@
   overflow: hidden;
 }
 
+.expenseHistorySummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--colorBorder);
+  background: var(--colorSurfaceSoft);
+}
+
+.expenseHistorySummaryInfo {
+  min-width: 0;
+}
+
 .expenseHistoryTableTitle {
   margin: 0;
-  padding: 16px 20px;
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
   color: var(--colorTextPrimary);
-  border-bottom: 1px solid var(--colorBorder);
-  background: var(--colorSurfaceSoft);
+}
+
+.expenseHistorySummaryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--colorTextSecondary);
+}
+
+.expenseHistorySummaryEmployee,
+.expenseHistorySummaryAmount {
+  font-weight: var(--fw-semibold);
+  color: var(--colorTextPrimary);
+}
+
+.expenseHistoryLoading {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--colorTextMuted);
 }
 
 .expenseHistoryEmpty {
@@ -187,12 +190,9 @@
     font-size: var(--fs-3xl);
   }
 
-  .expenseHistorySearchInputWrapper {
+  .expenseHistorySummary {
     flex-direction: column;
-  }
-
-  .expenseHistorySearchBtn {
-    width: 100%;
-    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
   }
 }

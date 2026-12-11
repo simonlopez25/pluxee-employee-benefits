@@ -54,7 +54,15 @@ const renderPage = () =>
 
 beforeEach(() => {
   vi.resetAllMocks()
-  useMyExpenses.mockReturnValue({ expenses: [], error: '', loading: false })
+  useMyExpenses.mockReturnValue({
+    expenses: [],
+    total: 0,
+    page: 1,
+    size: 20,
+    error: '',
+    loading: false,
+    handlePageChange: vi.fn(),
+  })
 })
 
 afterEach(() => {
@@ -177,6 +185,57 @@ describe('EmployeeExpensesPage', () => {
     await user.click(await screen.findByRole('option', { name: 'Aprobado' }))
 
     expect(screen.getByText('Ningún gasto coincide con los filtros.')).toBeInTheDocument()
+  })
+
+  it('muestra la paginación cuando hay más de una página', () => {
+    const handlePageChange = vi.fn()
+    useMyExpenses.mockReturnValue({
+      expenses: EXPENSES,
+      total: 45,
+      page: 1,
+      size: 20,
+      error: '',
+      loading: false,
+      handlePageChange,
+    })
+    renderPage()
+
+    expect(screen.getByText('Mostrando 1 a 20 de 45 resultados')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Página 2' })).toBeInTheDocument()
+  })
+
+  it('oculta la paginación cuando todo cabe en una sola página', () => {
+    useMyExpenses.mockReturnValue({
+      expenses: EXPENSES,
+      total: 3,
+      page: 1,
+      size: 20,
+      error: '',
+      loading: false,
+      handlePageChange: vi.fn(),
+    })
+    renderPage()
+
+    expect(screen.queryByRole('navigation', { name: 'Paginación' })).not.toBeInTheDocument()
+  })
+
+  it('cambia de página al pulsar en la paginación', async () => {
+    const user = userEvent.setup()
+    const handlePageChange = vi.fn()
+    useMyExpenses.mockReturnValue({
+      expenses: EXPENSES,
+      total: 45,
+      page: 1,
+      size: 20,
+      error: '',
+      loading: false,
+      handlePageChange,
+    })
+    renderPage()
+
+    await user.click(screen.getByRole('button', { name: 'Página 2' }))
+
+    expect(handlePageChange).toHaveBeenCalledWith(2)
   })
 
   it('navega al formulario de nuevo gasto', async () => {

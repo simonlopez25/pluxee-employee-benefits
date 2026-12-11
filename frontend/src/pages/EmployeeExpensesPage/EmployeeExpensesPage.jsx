@@ -3,21 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { Badge } from '../../components/atoms/Badge/Badge'
 import { Button } from '../../components/atoms/Button/Button'
 import { CustomSelect } from '../../components/molecules/CustomSelect/CustomSelect'
+import { Pagination } from '../../components/molecules/Pagination/Pagination'
 import { useMyExpenses } from '../../hooks/useMyExpenses'
+import { EXPENSE_STATUS_OPTIONS, getExpenseStatus } from '../../utils/expenseStatus'
 import './EmployeeExpensesPage.css'
-
-const STATUS_OPTIONS = [
-  { value: '', label: 'Todos' },
-  { value: 'PENDING', label: 'Pendiente' },
-  { value: 'APPROVED', label: 'Aprobado' },
-  { value: 'REJECTED', label: 'Rechazado' },
-]
-
-const STATUS_BADGE = {
-  PENDING: { label: 'Pendiente', variant: 'basic' },
-  APPROVED: { label: 'Aprobado', variant: 'active' },
-  REJECTED: { label: 'Rechazado', variant: 'danger' },
-}
 
 const formatEuros = (value) =>
   `${Number(value).toLocaleString('es-ES', {
@@ -36,10 +25,12 @@ export function EmployeeExpensesPage() {
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
 
-  const { expenses, error, loading } = useMyExpenses(
+  const { expenses, total, page, size, error, loading, handlePageChange } = useMyExpenses(
     { status, dateFrom, dateTo },
     'No se pudo cargar tu historial de gastos.'
   )
+
+  const totalPages = Math.ceil((total || 0) / (size || 20)) || 1
 
   const hasFilters = Boolean(status || dateFrom || dateTo)
 
@@ -71,7 +62,7 @@ export function EmployeeExpensesPage() {
               id="historyStatus"
               value={status}
               onChange={setStatus}
-              options={STATUS_OPTIONS}
+              options={EXPENSE_STATUS_OPTIONS}
               placeholder="Todos"
             />
           </div>
@@ -128,10 +119,7 @@ export function EmployeeExpensesPage() {
           {!loading &&
             !error &&
             expenses.map((expense) => {
-              const badge = STATUS_BADGE[expense.status] || {
-                label: expense.status,
-                variant: 'default',
-              }
+              const badge = getExpenseStatus(expense.status)
               return (
                 <article key={expense.id} className="employee-expenses__card">
                   <div className="employee-expenses__card-head">
@@ -152,6 +140,18 @@ export function EmployeeExpensesPage() {
               )
             })}
         </div>
+
+        {!loading && !error && expenses.length > 0 && totalPages > 1 && (
+          <div className="employee-expenses__pagination">
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              size={size}
+              total={total}
+            />
+          </div>
+        )}
       </div>
     </div>
   )

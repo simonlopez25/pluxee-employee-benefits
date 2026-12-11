@@ -4,7 +4,7 @@ from datetime import UTC, date, datetime
 from decimal import ROUND_HALF_UP, Decimal
 
 from fastapi import UploadFile
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.constants import UserRole
@@ -21,7 +21,9 @@ from app.models import (
 from app.schemas.expense import (
     ExpenseDetailResponse,
     ExpenseHistoryItemResponse,
+    ExpenseHistoryListResponse,
     ExpenseHistoryResponse,
+    ExpenseListPageResponse,
     ExpenseListResponse,
     ExpenseReject,
     ExpenseResponse,
@@ -42,6 +44,7 @@ INVALID_DATE_RANGE = "La fecha de inicio no puede ser posterior a la fecha final
 EXPENSE_ALREADY_REVIEWED = "El gasto ya ha sido revisado"
 REJECTION_REASON_REQUIRED = "El motivo de rechazo es obligatorio"
 UNAUTHORIZED_ACTION = "No tienes permisos para esta acción"
+ATTACHMENT_NOT_FOUND = "El justificante no existe"
 
 
 def _check_period(expense_date: date, period: date | None) -> None:
@@ -189,7 +192,28 @@ def list_expenses(
     *,
     status_filter: str | None = None,
     user_id_filter: int | None = None,
-) -> list[ExpenseListResponse]:
+    page: int = 1,
+    size: int = 10,
+) -> ExpenseListPageResponse:
+    base_filters = []
+    if user.role == UserRole.EMPLOYEE.value:
+        base_filters.append(Expense.user_id == user.id)
+    elif user_id_filter is not None:
+        base_filters.append(Expense.user_id == user_id_filter)
+
+    filters = [*base_filters]
+    if status_filter:
+        filters.append(Expense.status == status_filter)
+
+    count_rows = db.execute(
+        select(Expense.status, func.count()).where(*base_filters).group_by(Expense.status)
+    ).all()
+    counts = {"PENDING": 0, "APPROVED": 0, "REJECTED": 0}
+    counts.update(dict(count_rows))
+    counts["ALL"] = sum(row_count for _, row_count in count_rows)
+
+    total = db.execute(select(func.count()).select_from(Expense).where(*filters)).scalar_one()
+
     statement = (
         select(
             Expense,
@@ -198,20 +222,21 @@ def list_expenses(
         )
         .join(Benefit, Expense.benefit_id == Benefit.id)
         .join(User, Expense.user_id == User.id)
+        .where(*filters)
+        .order_by(Expense.created_at.desc(), Expense.id.desc())
+        .offset((page - 1) * size)
+        .limit(size)
     )
 
-    if user.role == UserRole.EMPLOYEE.value:
-        statement = statement.where(Expense.user_id == user.id)
-    elif user_id_filter is not None:
-        statement = statement.where(Expense.user_id == user_id_filter)
+    items = [to_list_response(row) for row in db.execute(statement)]
 
-    if status_filter:
-        statement = statement.where(Expense.status == status_filter)
-
-    statement = statement.order_by(Expense.created_at.desc())
-
-    rows = db.execute(statement).all()
-    return [to_list_response(row) for row in rows]
+    return ExpenseListPageResponse(
+        items=items,
+        total=total,
+        page=page,
+        size=size,
+        counts=counts,
+    )
 
 
 def get_expense(db: Session, expense_id: int, user: User) -> ExpenseDetailResponse:
@@ -313,7 +338,11 @@ def get_expense_history(db: Session, expense_id: int) -> list[ExpenseHistoryResp
     _get_expense_or_404(db, expense_id)
 
     statement = (
-        select(ExpenseHistory, User.full_name.label("actor_full_name"))
+        select(
+            ExpenseHistory,
+            User.full_name.label("actor_full_name"),
+            User.role.label("actor_role"),
+        )
         .join(User, ExpenseHistory.actor_id == User.id)
         .where(ExpenseHistory.expense_id == expense_id)
         .order_by(ExpenseHistory.created_at.desc())
@@ -330,6 +359,7 @@ def get_expense_history(db: Session, expense_id: int) -> list[ExpenseHistoryResp
             reason=row.ExpenseHistory.reason,
             created_at=row.ExpenseHistory.created_at,
             actor_full_name=row.actor_full_name,
+            actor_role=row.actor_role,
         )
         for row in rows
     ]
@@ -372,8 +402,6 @@ def update_expense(
         new_amount = update_data.get("amount", expense.amount)
         new_expense_date = update_data.get("expense_date", expense.expense_date)
 
-        # Remove current allocations in the uncommitted transaction so balance
-        # calculation reflects all other expenses when splitting the updated amount.
         db.execute(
             delete(ExpenseAllocation).where(ExpenseAllocation.expense_id == expense_id)
         )
@@ -405,6 +433,17 @@ def update_expense(
     db.commit()
     db.refresh(expense)
     return to_response(expense, db)
+
+
+def get_attachment(db: Session, expense_id: int, attachment_id: int, user: User) -> Attachment:
+    expense = _get_expense_or_404(db, expense_id)
+    if user.role == UserRole.EMPLOYEE.value and expense.user_id != user.id:
+        raise AppError(UNAUTHORIZED_ACTION, status_code=403, code="forbidden")
+
+    attachment = db.get(Attachment, attachment_id)
+    if attachment is None or attachment.expense_id != expense_id:
+        raise NotFoundError(ATTACHMENT_NOT_FOUND)
+    return attachment
 
 
 def _get_expense_or_404(db: Session, expense_id: int) -> Expense:
@@ -453,24 +492,32 @@ def list_my_expenses(
     status_filter: str | None = None,
     date_from: date | None = None,
     date_to: date | None = None,
-) -> list[ExpenseHistoryItemResponse]:
+    page: int = 1,
+    size: int = 20,
+) -> ExpenseHistoryListResponse:
     if date_from is not None and date_to is not None and date_from > date_to:
         raise ValidationError(INVALID_DATE_RANGE)
+
+    filters = [Expense.user_id == user_id]
+    if status_filter is not None:
+        filters.append(Expense.status == status_filter)
+    if date_from is not None:
+        filters.append(Expense.expense_date >= date_from)
+    if date_to is not None:
+        filters.append(Expense.expense_date <= date_to)
+
+    total = db.execute(select(func.count()).select_from(Expense).where(*filters)).scalar_one()
 
     statement = (
         select(Expense, Benefit.name.label("benefit_name"))
         .join(Benefit, Benefit.id == Expense.benefit_id)
-        .where(Expense.user_id == user_id)
+        .where(*filters)
+        .order_by(Expense.expense_date.desc(), Expense.id.desc())
+        .offset((page - 1) * size)
+        .limit(size)
     )
-    if status_filter is not None:
-        statement = statement.where(Expense.status == status_filter)
-    if date_from is not None:
-        statement = statement.where(Expense.expense_date >= date_from)
-    if date_to is not None:
-        statement = statement.where(Expense.expense_date <= date_to)
-    statement = statement.order_by(Expense.expense_date.desc(), Expense.id.desc())
 
-    return [
+    items = [
         ExpenseHistoryItemResponse(
             id=expense.id,
             benefit_id=expense.benefit_id,
@@ -484,6 +531,8 @@ def list_my_expenses(
         )
         for expense, benefit_name in db.execute(statement)
     ]
+
+    return ExpenseHistoryListResponse(items=items, total=total, page=page, size=size)
 
 
 def to_list_response(row: tuple) -> ExpenseListResponse:

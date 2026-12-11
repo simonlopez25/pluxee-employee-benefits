@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { formatEmployeeLabel, formatPackagesSummary } from './departmentCardFormatters'
+import {
+  formatBudgetLabel,
+  formatEmployeeLabel,
+  formatPackagesSummary,
+} from './departmentCardFormatters'
 
 describe('departmentCardFormatters', () => {
   it('formats employee counts with singular and plural', () => {
@@ -30,5 +34,11 @@ describe('departmentCardFormatters', () => {
       extraCount: 1,
       isEmpty: false,
     })
+  })
+
+  it('formats the monthly budget in euros or shows a fallback', () => {
+    expect(formatBudgetLabel({ allocatedAmount: '18000' })).toMatch(/^18\.000,00\s€$/)
+    expect(formatBudgetLabel({ amount: 950.5 }, 'EUR')).toMatch(/^950,50\s€$/)
+    expect(formatBudgetLabel(null)).toBe('Sin presupuesto')
   })
 })

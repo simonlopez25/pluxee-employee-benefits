@@ -10,8 +10,8 @@ import { BudgetsPage } from '../pages/BudgetsPage/BudgetsPage'
 import { DashboardPage } from '../pages/DashboardPage/DashboardPage'
 import { GroupsPage } from '../pages/GroupsPage/GroupsPage'
 import { EmployeesPage } from '../pages/EmployeesPage/EmployeesPage'
-import { PlaceholderPage } from '../pages/PlaceholderPage/PlaceholderPage'
 import { AssignmentsPage } from '../pages/AssignmentsPage/AssignmentsPage'
+import { ExpensesManagementPage } from '../pages/ExpensesManagementPage/ExpensesManagementPage'
 import { EmployeeHomePage } from '../pages/EmployeeHomePage/EmployeeHomePage'
 import { EmployeePackagesPage } from '../pages/EmployeePackagesPage/EmployeePackagesPage'
 import { ExpenseFormPage } from '../pages/ExpenseFormPage/ExpenseFormPage'
@@ -53,15 +53,7 @@ export function AppRoutes() {
           <Route path="/budgets" element={<BudgetsPage />} />
           <Route path="/catalog" element={<BenefitsCatalogPage />} />
           <Route path="/assignments" element={<AssignmentsPage />} />
-          <Route
-            path="/expenses"
-            element={
-              <PlaceholderPage
-                title="Gestión de gastos"
-                description="Aprobación y seguimiento de solicitudes de gastos."
-              />
-            }
-          />
+          <Route path="/expenses" element={<ExpensesManagementPage />} />
           <Route path="/expenses/history" element={<ExpenseHistoryPage />} />
           <Route path="/audit-logs" element={<AuditLogsPage />} />
         </Route>

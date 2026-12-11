@@ -23,8 +23,6 @@ class ExpenseReject(BaseModel):
 
 
 class AttachmentResponse(BaseModel):
-    """Justificante adjunto a un gasto."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={
@@ -46,8 +44,6 @@ class AttachmentResponse(BaseModel):
 
 
 class ExpenseResponse(BaseModel):
-    """Gasto registrado, pendiente de revisión por RR.HH."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={
@@ -90,8 +86,6 @@ class ExpenseResponse(BaseModel):
 
 
 class ExpenseHistoryItemResponse(BaseModel):
-    """Fila del historial de gastos del empleado, sin justificantes."""
-
     model_config = ConfigDict(
         from_attributes=True,
         json_schema_extra={
@@ -122,6 +116,13 @@ class ExpenseHistoryItemResponse(BaseModel):
     created_at: datetime = Field(description="Momento en que se registró")
 
 
+class ExpenseHistoryListResponse(BaseModel):
+    items: list[ExpenseHistoryItemResponse]
+    total: int
+    page: int
+    size: int
+
+
 class ExpenseDetailResponse(ExpenseResponse):
     benefit_name: str
     user_full_name: str
@@ -137,6 +138,10 @@ class ExpenseHistoryResponse(BaseModel):
     reason: str | None = None
     created_at: datetime
     actor_full_name: str
+    actor_role: str | None = Field(
+        default=None,
+        description="Rol de quien realizó la acción: ADMIN o EMPLOYEE",
+    )
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -155,3 +160,14 @@ class ExpenseListResponse(BaseModel):
     reviewed_by_id: int | None = None
     reviewed_at: datetime | None = None
     created_at: datetime
+
+
+class ExpenseListPageResponse(BaseModel):
+    items: list[ExpenseListResponse]
+    total: int
+    page: int
+    size: int
+    counts: dict[str, int] = Field(
+        default_factory=dict,
+        description="Gastos por estado (PENDING, APPROVED, REJECTED, ALL) con los filtros",
+    )
