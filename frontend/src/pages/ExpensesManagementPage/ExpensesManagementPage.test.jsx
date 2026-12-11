@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExpensesManagementPage } from './ExpensesManagementPage'
 import { useAuth } from '../../context/AuthContext'
@@ -60,6 +60,16 @@ function renderPage() {
     <MemoryRouter>
       <ExpensesManagementPage />
     </MemoryRouter>
+  )
+}
+
+function HistoryProbe() {
+  const location = useLocation()
+  return (
+    <p>
+      Ruta: {location.pathname}
+      {location.search}
+    </p>
   )
 }
 
@@ -213,6 +223,22 @@ describe('ExpensesManagementPage', () => {
     await act(async () => resolveRefetch(makePage([PENDING_EXPENSE, APPROVED_EXPENSE])))
 
     await waitFor(() => expect(screen.getAllByRole('button', { name: 'Aprobar' })[0]).toBeEnabled())
+  })
+
+  it('navega al historial del gasto desde la fila', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/expenses']}>
+        <Routes>
+          <Route path="/expenses" element={<ExpensesManagementPage />} />
+          <Route path="/expenses/history" element={<HistoryProbe />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Ver historial' }))
+
+    expect(await screen.findByText('Ruta: /expenses/history?expense_id=1')).toBeInTheDocument()
   })
 
   it('muestra la paginación y pide la página seleccionada', async () => {

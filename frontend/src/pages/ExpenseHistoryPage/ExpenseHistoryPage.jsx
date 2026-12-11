@@ -1,37 +1,126 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
 import { ExpenseHistoryTable } from '../../components/organisms/ExpenseHistoryTable/ExpenseHistoryTable'
+import { CustomSelect } from '../../components/molecules/CustomSelect/CustomSelect'
+import { Badge } from '../../components/atoms/Badge/Badge'
 import { Icon } from '../../components/atoms/Icon/Icon'
 import { Button } from '../../components/atoms/Button/Button'
-import { useAutoDismiss } from '../../hooks/useAutoDismiss'
 import { useExpenseHistory } from '../../hooks/useExpenseHistory'
+import { getExpense, getExpenses } from '../../services/expenseService'
+import { getExpenseStatus } from '../../utils/expenseStatus'
+import { formatCurrency } from '../../utils/format'
 import './ExpenseHistoryPage.css'
 
-export function ExpenseHistoryPage({ expenseId }) {
-  const [expenseIdState, setExpenseIdState] = useState(expenseId || '')
-  const [successMessage, setSuccessMessage] = useState(null)
-  const [errorMessage, setErrorMessage] = useState(null)
+const RECENT_EXPENSES_LIMIT = 50
 
-  const { items: history, isLoading, refetch } = useExpenseHistory(expenseIdState)
-
-  useAutoDismiss(successMessage, setSuccessMessage)
-
-  const handleExpenseIdChange = (e) => {
-    const value = e.target.value.replace(/\D/g, '')
-    setExpenseIdState(value)
+function toOption(expense) {
+  const expenseDate = expense.expense_date.split('-').reverse().join('/')
+  return {
+    value: String(expense.id),
+    label: `#${expense.id} · ${expense.user_full_name} · ${expense.benefit_name} · ${expenseDate} · ${formatCurrency(expense.amount)}`,
   }
+}
 
-  const handleSearch = () => {
-    if (!expenseIdState) {
-      setErrorMessage('Por favor, ingrese un ID de gasto')
-      return
+export function ExpenseHistoryPage({ expenseId }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const expenseIdState = String(expenseId || searchParams.get('expense_id') || '')
+
+  const [options, setOptions] = useState([])
+  const [areOptionsLoading, setAreOptionsLoading] = useState(true)
+  const [optionsError, setOptionsError] = useState(null)
+  const [detail, setDetail] = useState(null)
+  const [detailError, setDetailError] = useState(null)
+  const [retryTrigger, setRetryTrigger] = useState(0)
+
+  const {
+    items: history,
+    isLoading: isHistoryLoading,
+    errorMessage: historyError,
+    refetch,
+  } = useExpenseHistory(expenseIdState)
+
+  useEffect(() => {
+    let isCancelled = false
+
+    const loadOptions = async () => {
+      try {
+        const data = await getExpenses({ page: 1, size: RECENT_EXPENSES_LIMIT })
+        if (!isCancelled) {
+          setOptions((data.items || []).map(toOption))
+          setOptionsError(null)
+        }
+      } catch (error) {
+        if (!isCancelled) {
+          setOptionsError(error.message || 'No se pudieron cargar los gastos')
+        }
+      } finally {
+        if (!isCancelled) {
+          setAreOptionsLoading(false)
+        }
+      }
     }
-    refetch()
+
+    loadOptions()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [retryTrigger])
+
+  useEffect(() => {
+    if (!expenseIdState) {
+      return undefined
+    }
+
+    let isCancelled = false
+    const loadDetail = async () => {
+      try {
+        const data = await getExpense(expenseIdState)
+        if (isCancelled) return
+        setDetail(data)
+        setDetailError(null)
+        setOptions((current) =>
+          current.some((option) => option.value === String(data.id))
+            ? current
+            : [toOption(data), ...current]
+        )
+      } catch (error) {
+        if (!isCancelled) {
+          setDetail(null)
+          setDetailError(
+            error.status === 404
+              ? `No se encontró el gasto #${expenseIdState}`
+              : error.message || 'Error al cargar los datos del gasto'
+          )
+        }
+      }
+    }
+
+    loadDetail()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [expenseIdState, retryTrigger])
+
+  const handleExpenseChange = (value) => {
+    setDetailError(null)
+    setSearchParams(value ? { expense_id: value } : {}, { replace: true })
   }
 
   const handleRetry = () => {
+    setAreOptionsLoading(true)
+    setRetryTrigger((prev) => prev + 1)
     refetch()
   }
+
+  const selectedDetail = detail && String(detail.id) === expenseIdState ? detail : null
+  const alertMessage = detailError || historyError || optionsError
+  const status = selectedDetail ? getExpenseStatus(selectedDetail.status) : null
+  const expenseDate = selectedDetail
+    ? selectedDetail.expense_date.split('-').reverse().join('/')
+    : null
 
   return (
     <AdminLayout>
@@ -45,50 +134,37 @@ export function ExpenseHistoryPage({ expenseId }) {
 
         <div className="expenseHistorySearch">
           <div className="expenseHistorySearchField">
-            <label htmlFor="expenseIdInput" className="expenseHistorySearchLabel">
-              ID del gasto
+            <label htmlFor="expenseSelect" className="expenseHistorySearchLabel">
+              Gasto
             </label>
-            <div className="expenseHistorySearchInputWrapper">
-              <input
-                type="text"
-                id="expenseIdInput"
-                className="expenseHistorySearchInput"
-                value={expenseIdState}
-                onChange={handleExpenseIdChange}
-                placeholder="Ej: 123"
-                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              />
-              <Button
-                variant="primary"
-                onClick={handleSearch}
-                disabled={!expenseIdState || isLoading}
-                className="expenseHistorySearchBtn"
-              >
-                <Icon name="search" size={16} />
-                <span>Buscar</span>
-              </Button>
-            </div>
+            <CustomSelect
+              id="expenseSelect"
+              value={expenseIdState}
+              onChange={handleExpenseChange}
+              options={options}
+              disabled={areOptionsLoading && options.length === 0}
+              placeholder={
+                areOptionsLoading
+                  ? 'Cargando gastos…'
+                  : optionsError
+                    ? 'No se pudieron cargar los gastos'
+                    : options.length === 0
+                      ? 'No hay gastos disponibles'
+                      : 'Selecciona un gasto…'
+              }
+            />
+            {options.length > 0 && (
+              <p className="expenseHistorySearchHint">
+                Se muestran los {options.length} gastos más recientes.
+              </p>
+            )}
           </div>
         </div>
 
-        {successMessage && (
-          <div className="expenseHistoryAlert expenseHistoryAlertSuccess" role="status">
-            <Icon name="check" size={16} className="expenseHistoryAlertIcon" />
-            <span className="expenseHistoryAlertText">{successMessage}</span>
-            <button
-              type="button"
-              className="expenseHistoryAlertDismiss"
-              onClick={() => setSuccessMessage(null)}
-            >
-              <Icon name="close" size={14} />
-            </button>
-          </div>
-        )}
-
-        {errorMessage && (
+        {alertMessage && (
           <div className="expenseHistoryAlert expenseHistoryAlertError" role="alert">
             <Icon name="close" size={16} className="expenseHistoryAlertIcon" />
-            <span className="expenseHistoryAlertText">{errorMessage}</span>
+            <span className="expenseHistoryAlertText">{alertMessage}</span>
             <Button
               variant="outline"
               size="sm"
@@ -102,18 +178,46 @@ export function ExpenseHistoryPage({ expenseId }) {
 
         {expenseIdState && (
           <div className="expenseHistoryTableWrapper">
-            <h2 className="expenseHistoryTableTitle">Historial del gasto #{expenseIdState}</h2>
-            <ExpenseHistoryTable history={history} expenseId={expenseIdState} />
+            <div className="expenseHistorySummary">
+              <div className="expenseHistorySummaryInfo">
+                <h2 className="expenseHistoryTableTitle">Historial del gasto #{expenseIdState}</h2>
+                {selectedDetail && (
+                  <p className="expenseHistorySummaryMeta">
+                    <span className="expenseHistorySummaryEmployee">
+                      {selectedDetail.user_full_name}
+                    </span>
+                    <span>
+                      {selectedDetail.benefit_name} · {selectedDetail.description} · {expenseDate}
+                    </span>
+                    <span className="expenseHistorySummaryAmount">
+                      {formatCurrency(selectedDetail.amount)}
+                    </span>
+                  </p>
+                )}
+                {!selectedDetail && !detailError && (
+                  <p className="expenseHistorySummaryMeta">Cargando datos del gasto…</p>
+                )}
+              </div>
+              {selectedDetail && <Badge variant={status.variant}>{status.label}</Badge>}
+            </div>
+
+            {isHistoryLoading ? (
+              <p className="expenseHistoryLoading" role="status">
+                Cargando el historial…
+              </p>
+            ) : (
+              <ExpenseHistoryTable history={history} expenseId={expenseIdState} />
+            )}
           </div>
         )}
 
         {!expenseIdState && (
           <div className="expenseHistoryEmpty">
             <Icon name="info" size={64} className="expenseHistoryEmptyIcon" />
-            <h3 className="expenseHistoryEmptyTitle">Ingrese un ID de gasto</h3>
+            <h3 className="expenseHistoryEmptyTitle">Selecciona un gasto</h3>
             <p className="expenseHistoryEmptyText">
-              Escriba el ID del gasto en el campo superior y pulse Buscar para ver su historial de
-              estados.
+              Elige un gasto en el desplegable superior para ver sus cambios de estado, o entra
+              desde el botón «Ver historial» de la gestión de gastos.
             </p>
           </div>
         )}

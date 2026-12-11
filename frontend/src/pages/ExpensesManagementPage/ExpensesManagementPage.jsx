@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ExpenseRow } from '../../components/molecules/ExpenseRow/ExpenseRow'
 import { FilterTabs } from '../../components/molecules/FilterTabs/FilterTabs'
 import { Pagination } from '../../components/molecules/Pagination/Pagination'
@@ -18,6 +19,7 @@ const STATUS_TABS = [
 ]
 
 export function ExpensesManagementPage() {
+  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('PENDING')
   const {
     expenses,
@@ -123,6 +125,7 @@ export function ExpensesManagementPage() {
               onViewReceipt={setExpenseToView}
               onApprove={handleApprove}
               onReject={setExpenseToReject}
+              onViewHistory={(expense) => navigate(`/expenses/history?expense_id=${expense.id}`)}
             />
           ))}
         </ul>
