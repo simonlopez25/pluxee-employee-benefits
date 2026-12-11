@@ -228,14 +228,14 @@ def test_deactivate_already_inactive_department_returns_409() -> None:
 
 
 def test_deactivate_department_with_active_employees_returns_409() -> None:
-    ventas = _department_by_name("Ventas")
-    assert ventas["employee_count"] > 0
+    departments = client.get("/api/departments", params={"is_active": True}).json()
+    staffed = next(department for department in departments if department["employee_count"] > 0)
 
-    response = client.patch(f"/api/departments/{ventas['id']}/deactivate")
+    response = client.patch(f"/api/departments/{staffed['id']}/deactivate")
 
     assert response.status_code == 409
     assert "empleados activos" in response.json()["error"]["message"]
-    assert _department_by_name("Ventas")["is_active"] is True
+    assert _department_by_name(staffed["name"])["is_active"] is True
 
 
 def test_reactivate_department_and_reject_when_already_active() -> None:
@@ -262,6 +262,8 @@ def test_change_status_of_missing_department_returns_404() -> None:
 
 
 def test_employee_cannot_change_department_status(real_auth, employee_headers) -> None:
-    response = client.patch("/api/departments/1/deactivate", headers=employee_headers)
+    missing_id = _nonexistent_department_id()
+
+    response = client.patch(f"/api/departments/{missing_id}/deactivate", headers=employee_headers)
 
     assert response.status_code == 403
