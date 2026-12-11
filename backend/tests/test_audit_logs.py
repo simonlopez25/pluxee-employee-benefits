@@ -45,7 +45,6 @@ _PDF_BYTES = b"%PDF-1.4\n4 0 obj\n<<>>\nendobj\n%%EOF\n"
 
 @pytest.fixture()
 def seeded_admin_user() -> User:
-    """Obtiene el usuario ADMIN sembrado en la BD."""
     with SessionLocal() as db:
         user = db.scalar(
             select(User).where(User.role == "ADMIN", User.is_active.is_(True)).limit(1)
@@ -56,7 +55,6 @@ def seeded_admin_user() -> User:
 
 @pytest.fixture()
 def admin_headers_seeded(seeded_admin_user: User) -> dict[str, str]:
-    """Crea cabeceras de autorización para el admin sembrado."""
     token = create_access_token(seeded_admin_user.id, seeded_admin_user.role)
     return {"Authorization": f"Bearer {token}"}
 
@@ -277,7 +275,6 @@ def test_audit_log_detail_requires_admin(
 def test_create_user_creates_audit_log(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Crear un usuario genera un AuditLog con action=CREATE y after con los datos."""
     unique_email = f"test-audit-{uuid.uuid4().hex[:8]}@pluxee.test"
     initial_logs = _get_audit_logs(entity_type="User", action="CREATE")
 
@@ -318,7 +315,6 @@ def test_update_user_creates_audit_log(
     seeded_admin_user: User,
     employee_user: User,
 ) -> None:
-    """Actualizar un usuario genera un AuditLog con action=UPDATE y before/after."""
     initial_logs = _get_audit_logs(entity_type="User", action="UPDATE")
 
     response = client.patch(
@@ -349,7 +345,6 @@ def test_deactivate_user_creates_audit_log(
     seeded_admin_user: User,
     employee_user: User,
 ) -> None:
-    """Desactivar un usuario genera un AuditLog con action=DEACTIVATE."""
     initial_logs = _get_audit_logs(entity_type="User", action="DEACTIVATE")
 
     response = client.patch(
@@ -378,7 +373,6 @@ def test_reactivate_user_creates_audit_log(
     seeded_admin_user: User,
     user_factory,
 ) -> None:
-    """Reactivar un usuario genera un AuditLog con action=REACTIVATE."""
     inactive = user_factory(EMPLOYEE_EMAIL, is_active=False)
     initial_logs = _get_audit_logs(entity_type="User", action="REACTIVATE")
 
@@ -405,7 +399,6 @@ def test_reactivate_user_creates_audit_log(
 def test_create_global_budget_creates_audit_log(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Crear un presupuesto global genera un AuditLog con action=CREATE."""
     period = TEST_BUDGET_PERIODS[0]
     initial_logs = _get_audit_logs(entity_type="GlobalBudget", action="CREATE")
 
@@ -432,7 +425,6 @@ def test_create_global_budget_creates_audit_log(
 def test_update_global_budget_creates_audit_log(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Actualizar un presupuesto global genera un AuditLog con action=UPDATE."""
     period = TEST_BUDGET_PERIODS[1]
     client.put(
         "/api/budgets/global",
@@ -464,7 +456,6 @@ def test_update_global_budget_creates_audit_log(
 def test_create_department_budget_creates_audit_log(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Crear un presupuesto de departamento genera un AuditLog con action=CREATE."""
     period = TEST_BUDGET_PERIODS[2]
     client.put(
         "/api/budgets/global",
@@ -498,7 +489,6 @@ def test_create_department_budget_creates_audit_log(
 def test_update_department_budget_creates_audit_log(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Actualizar un presupuesto de departamento genera un AuditLog con action=UPDATE."""
     period = TEST_BUDGET_PERIODS[3]
     client.put(
         "/api/budgets/global",
@@ -533,7 +523,6 @@ def test_update_department_budget_creates_audit_log(
 
 
 def test_create_expense_creates_initial_history(client: TestClient) -> None:
-    """Crear un gasto genera ExpenseHistory inicial con previous_status=None y PENDING."""
     user, benefit = _create_expense_scenario("Create")
 
     expense_id = _post_expense(client, user, benefit)
@@ -551,7 +540,6 @@ def test_create_expense_creates_initial_history(client: TestClient) -> None:
 def test_approve_expense_creates_history_transition(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Aprobar un gasto genera ExpenseHistory con transición PENDING -> APPROVED."""
     user, benefit = _create_expense_scenario("Approve")
     expense_id = _post_expense(client, user, benefit)
 
@@ -579,7 +567,6 @@ def test_approve_expense_creates_history_transition(
 def test_reject_expense_creates_history_transition(
     client: TestClient, admin_headers_seeded: dict[str, str], seeded_admin_user: User
 ) -> None:
-    """Rechazar un gasto genera ExpenseHistory con transición PENDING -> REJECTED."""
     user, benefit = _create_expense_scenario("Reject")
     expense_id = _post_expense(client, user, benefit)
 
@@ -607,7 +594,6 @@ def test_reject_expense_creates_history_transition(
 def test_employee_cannot_access_audit_logs(
     client: TestClient, employee_headers: dict[str, str]
 ) -> None:
-    """Un empleado no puede acceder a los logs de auditoría (403)."""
     response = client.get("/api/audit-logs", headers=employee_headers)
     assert response.status_code == 403
     assert response.json()["error"]["code"] == "forbidden_role"

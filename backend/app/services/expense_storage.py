@@ -22,11 +22,6 @@ class StoredFile:
 
 
 async def collect(files: list[UploadFile]) -> list[StoredFile]:
-    """Valida los justificantes y devuelve su contenido en memoria.
-
-    El contenido se guarda después en la base de datos, nunca en disco: en
-    Vercel el sistema de archivos de la función es de solo lectura.
-    """
     if not files:
         raise ValidationError("Adjunta al menos un justificante")
     if len(files) > settings.upload_max_files:

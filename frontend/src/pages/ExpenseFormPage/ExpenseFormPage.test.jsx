@@ -78,16 +78,13 @@ describe('ExpenseFormPage', () => {
     createExpense.mockResolvedValue({ id: 7 })
     const { container } = render(<ExpenseFormPage />)
 
-    // Seleccionar beneficio (CustomSelect)
     await user.click(screen.getByRole('combobox'))
     await user.click(await screen.findByRole('option', { name: 'Comida' }))
 
-    // Rellenar campos
     fireEvent.change(screen.getByLabelText(/Importe/), { target: { value: '10' } })
     fireEvent.change(screen.getByLabelText('Fecha'), { target: { value: '2026-12-07' } })
     fireEvent.change(screen.getByLabelText('Comercio'), { target: { value: 'Prueba' } })
 
-    // Adjuntar justificante
     const fileInput = container.querySelector('#expenseFiles')
     const file = new File(['ticket'], 'ticket.pdf', { type: 'application/pdf' })
     await user.upload(fileInput, file)
@@ -111,7 +108,6 @@ describe('ExpenseFormPage', () => {
     expect(
       await screen.findByText('Gasto registrado. Pendiente de revisión por RR.HH.')
     ).toBeInTheDocument()
-    // formulario reseteado
     expect(screen.getByLabelText('Comercio')).toHaveValue('')
   })
 

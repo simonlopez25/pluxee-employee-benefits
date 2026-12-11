@@ -1,18 +1,12 @@
 import { formatDate } from '../../../utils/dates'
+import { getExpenseStatus } from '../../../utils/expenseStatus'
 import { Badge } from '../../atoms/Badge/Badge'
 import { DataTable } from '../../molecules/DataTable/DataTable'
 import './ExpenseHistoryTable.css'
 
-const STATUS_VARIANTS = {
-  PENDING: 'default',
-  APPROVED: 'active',
-  REJECTED: 'inactive',
-}
-
-const STATUS_LABELS = {
-  PENDING: 'Pendiente',
-  APPROVED: 'Aprobado',
-  REJECTED: 'Rechazado',
+const renderStatus = (value) => {
+  const status = getExpenseStatus(value)
+  return <Badge variant={status.variant}>{status.label}</Badge>
 }
 
 export function ExpenseHistoryTable({ history, expenseId }) {
@@ -27,17 +21,13 @@ export function ExpenseHistoryTable({ history, expenseId }) {
       key: 'previous_status',
       header: 'Estado anterior',
       width: '140px',
-      render: (value) => (
-        <Badge variant={STATUS_VARIANTS[value] || 'default'}>{STATUS_LABELS[value] || value}</Badge>
-      ),
+      render: renderStatus,
     },
     {
       key: 'new_status',
       header: 'Estado nuevo',
       width: '140px',
-      render: (value) => (
-        <Badge variant={STATUS_VARIANTS[value] || 'default'}>{STATUS_LABELS[value] || value}</Badge>
-      ),
+      render: renderStatus,
     },
     {
       key: 'actor_full_name',
