@@ -338,7 +338,11 @@ def get_expense_history(db: Session, expense_id: int) -> list[ExpenseHistoryResp
     _get_expense_or_404(db, expense_id)
 
     statement = (
-        select(ExpenseHistory, User.full_name.label("actor_full_name"))
+        select(
+            ExpenseHistory,
+            User.full_name.label("actor_full_name"),
+            User.role.label("actor_role"),
+        )
         .join(User, ExpenseHistory.actor_id == User.id)
         .where(ExpenseHistory.expense_id == expense_id)
         .order_by(ExpenseHistory.created_at.desc())
@@ -355,6 +359,7 @@ def get_expense_history(db: Session, expense_id: int) -> list[ExpenseHistoryResp
             reason=row.ExpenseHistory.reason,
             created_at=row.ExpenseHistory.created_at,
             actor_full_name=row.actor_full_name,
+            actor_role=row.actor_role,
         )
         for row in rows
     ]

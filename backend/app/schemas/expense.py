@@ -138,6 +138,10 @@ class ExpenseHistoryResponse(BaseModel):
     reason: str | None = None
     created_at: datetime
     actor_full_name: str
+    actor_role: str | None = Field(
+        default=None,
+        description="Rol de quien realizó la acción: ADMIN o EMPLOYEE",
+    )
 
     model_config = ConfigDict(from_attributes=True)
 
