@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Badge } from '../../components/atoms/Badge/Badge'
 import { Button } from '../../components/atoms/Button/Button'
 import { CustomSelect } from '../../components/molecules/CustomSelect/CustomSelect'
+import { Pagination } from '../../components/molecules/Pagination/Pagination'
 import { useMyExpenses } from '../../hooks/useMyExpenses'
 import { EXPENSE_STATUS_OPTIONS, getExpenseStatus } from '../../utils/expenseStatus'
 import './EmployeeExpensesPage.css'
@@ -24,10 +25,12 @@ export function EmployeeExpensesPage() {
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
 
-  const { expenses, error, loading } = useMyExpenses(
+  const { expenses, total, page, size, error, loading, handlePageChange } = useMyExpenses(
     { status, dateFrom, dateTo },
     'No se pudo cargar tu historial de gastos.'
   )
+
+  const totalPages = Math.ceil((total || 0) / (size || 20)) || 1
 
   const hasFilters = Boolean(status || dateFrom || dateTo)
 
@@ -137,6 +140,18 @@ export function EmployeeExpensesPage() {
               )
             })}
         </div>
+
+        {!loading && !error && expenses.length > 0 && totalPages > 1 && (
+          <div className="employee-expenses__pagination">
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              size={size}
+              total={total}
+            />
+          </div>
+        )}
       </div>
     </div>
   )

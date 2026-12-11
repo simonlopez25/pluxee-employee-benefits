@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ExpenseRow } from '../../components/molecules/ExpenseRow/ExpenseRow'
 import { FilterTabs } from '../../components/molecules/FilterTabs/FilterTabs'
+import { Pagination } from '../../components/molecules/Pagination/Pagination'
 import { ReceiptViewerModal } from '../../components/organisms/ReceiptViewerModal/ReceiptViewerModal'
 import { RejectExpenseModal } from '../../components/organisms/RejectExpenseModal/RejectExpenseModal'
 import { AdminLayout } from '../../components/templates/AdminLayout/AdminLayout'
@@ -17,8 +18,19 @@ const STATUS_TABS = [
 ]
 
 export function ExpensesManagementPage() {
-  const { expenses, isLoading, isRefreshing, errorMessage, refetch } = useExpenses()
   const [activeTab, setActiveTab] = useState('PENDING')
+  const {
+    expenses,
+    total,
+    page,
+    size,
+    counts,
+    isLoading,
+    isRefreshing,
+    errorMessage,
+    refetch,
+    handlePageChange,
+  } = useExpenses(activeTab === 'ALL' ? '' : activeTab)
   const [isSaving, setIsSaving] = useState(false)
   const [actionError, setActionError] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
@@ -28,15 +40,7 @@ export function ExpensesManagementPage() {
 
   const isBusy = isSaving || isRefreshing
 
-  const counts = {
-    PENDING: expenses.filter((item) => item.status === 'PENDING').length,
-    APPROVED: expenses.filter((item) => item.status === 'APPROVED').length,
-    REJECTED: expenses.filter((item) => item.status === 'REJECTED').length,
-    ALL: expenses.length,
-  }
-
-  const visibleExpenses =
-    activeTab === 'ALL' ? expenses : expenses.filter((item) => item.status === activeTab)
+  const totalPages = Math.ceil((total || 0) / (size || 10)) || 1
 
   const handleApprove = async (expense) => {
     setIsSaving(true)
@@ -106,12 +110,12 @@ export function ExpensesManagementPage() {
           </p>
         )}
         {errorMessage && <p role="alert">{errorMessage}</p>}
-        {!isLoading && !isRefreshing && !errorMessage && visibleExpenses.length === 0 && (
+        {!isLoading && !isRefreshing && !errorMessage && expenses.length === 0 && (
           <p>No hay gastos en este estado.</p>
         )}
 
         <ul className="expensesPageList">
-          {visibleExpenses.map((expense) => (
+          {expenses.map((expense) => (
             <ExpenseRow
               key={expense.id}
               expense={expense}
@@ -122,6 +126,16 @@ export function ExpensesManagementPage() {
             />
           ))}
         </ul>
+
+        {!isLoading && !errorMessage && totalPages > 1 && (
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            size={size}
+            total={total}
+          />
+        )}
       </div>
 
       {expenseToReject && (
