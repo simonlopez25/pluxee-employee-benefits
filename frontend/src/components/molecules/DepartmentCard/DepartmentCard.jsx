@@ -66,7 +66,7 @@ export function DepartmentCard({ department, onEdit, onToggleStatus }) {
           size="sm"
           onClick={() => onToggleStatus(department)}
         >
-          {isActive ? 'Desactivar' : 'Activar'}
+          {isActive ? 'Desactivar' : 'Reactivar'}
         </Button>
       </footer>
     </article>
