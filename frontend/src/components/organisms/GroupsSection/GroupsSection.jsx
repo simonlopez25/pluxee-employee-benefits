@@ -3,8 +3,10 @@ import { Button } from '../../atoms/Button/Button'
 import { Icon } from '../../atoms/Icon/Icon'
 import { DepartmentCard } from '../../molecules/DepartmentCard/DepartmentCard'
 import { DepartmentFormModal } from '../DepartmentFormModal/DepartmentFormModal'
+import { DepartmentStatusModal } from '../DepartmentStatusModal/DepartmentStatusModal'
 import { createDepartment, updateDepartment } from '../../../services/departmentService'
 import { useAutoDismiss } from '../../../hooks/useAutoDismiss'
+import { useDepartmentStatus } from '../../../hooks/useDepartmentStatus'
 import { useDepartments } from '../../../hooks/useDepartments'
 import './GroupsSection.css'
 
@@ -16,6 +18,20 @@ export function GroupsSection() {
   const [editingDepartment, setEditingDepartment] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [modalApiError, setModalApiError] = useState(null)
+
+  const {
+    targetDepartment,
+    isChangingStatus,
+    statusError,
+    openStatusModal,
+    closeStatusModal,
+    confirmStatusChange,
+  } = useDepartmentStatus({
+    onSuccess: (message) => {
+      setSuccessMessage(message)
+      refetch()
+    },
+  })
 
   useAutoDismiss(successMessage, setSuccessMessage)
 
@@ -140,6 +156,7 @@ export function GroupsSection() {
               key={department.id}
               department={department}
               onEdit={handleOpenEditModal}
+              onToggleStatus={openStatusModal}
             />
           ))}
         </div>
@@ -170,6 +187,14 @@ export function GroupsSection() {
         initialData={editingDepartment}
         isSubmitting={isSubmitting}
         apiError={modalApiError}
+      />
+
+      <DepartmentStatusModal
+        department={targetDepartment}
+        onClose={closeStatusModal}
+        onConfirm={confirmStatusChange}
+        isSubmitting={isChangingStatus}
+        apiError={statusError}
       />
     </section>
   )
