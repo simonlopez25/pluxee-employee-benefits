@@ -422,6 +422,8 @@ La API expone documentación interactiva al arrancar el backend:
 ---
 
 
+<a id="equipo"></a>
+
 ## 👩‍💻 Equipo de desarrollo
 
 <table align="center">
@@ -475,6 +477,8 @@ La API expone documentación interactiva al arrancar el backend:
 </table>
 
 ---
+
+<a id="licencia"></a>
 
 <div align="center">
   <sub>
