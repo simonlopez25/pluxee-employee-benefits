@@ -1,0 +1,194 @@
+.auditLogModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.auditLogModalContainer {
+  background: var(--color-surface, #fff);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  animation: slideUp 0.25s ease-out;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auditLogModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border, #e0e0e0);
+  background: var(--color-background-secondary, #fafafa);
+}
+
+.auditLogModalTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #1a1a1a);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auditLogModalTitle::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.auditLogModalClose {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-text-secondary, #666);
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.auditLogModalClose:hover {
+  background: var(--color-background-hover, #e8e8e8);
+  color: var(--color-text-primary, #1a1a1a);
+}
+
+.auditLogModalBody {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  background: var(--color-background, #fdfdfd);
+}
+
+.auditLogSection {
+  margin-bottom: 28px;
+}
+
+.auditLogSection:last-child {
+  margin-bottom: 0;
+}
+
+.auditLogSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auditLogSectionTitle.before {
+  color: #c62828;
+}
+
+.auditLogSectionTitle.after {
+  color: #2e7d32;
+}
+
+.auditLogSectionIcon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.auditLogSectionIcon.before {
+  background: #ef5350;
+  box-shadow: 0 0 8px rgba(239, 83, 80, 0.4);
+}
+
+.auditLogSectionIcon.after {
+  background: #66bb6a;
+  box-shadow: 0 0 8px rgba(102, 187, 106, 0.4);
+}
+
+.auditLogJsonContainer {
+  background: #1e1e1e;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: auto;
+  max-height: 380px;
+  border: 1px solid #333;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.auditLogEmpty {
+  text-align: center;
+  color: var(--color-text-secondary, #666);
+  padding: 48px 24px;
+  margin: 0;
+  font-style: italic;
+}
+
+.auditLogModalFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border, #e0e0e0);
+  background: var(--color-background-secondary, #fafafa);
+  gap: 12px;
+}
+
+.json-pre {
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+
+.json-key { color: #9cdcfe; font-weight: 500; }
+.json-string { color: #ce9178; }
+.json-number { color: #b5cea8; }
+.json-boolean { color: #569cd6; font-weight: 500; }
+.json-null { color: #569cd6; font-style: italic; }
+.json-undefined { color: #569cd6; font-style: italic; }
+.json-brackets { color: #d4d4d4; }
+.json-colon { color: #d4d4d4; }
+.json-comma { color: #d4d4d4; }
+.json-array-item { display: inline; }
+.json-object-item { display: inline; }
+
+@media (max-width: 768px) {
+  .auditLogModalContainer {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    height: 100vh;
+  }
+  .auditLogModalBody {
+    padding: 16px;
+  }
+  .json-pre {
+    font-size: 0.75rem;
+  }
+}

@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { formatDate } from '../../../utils/dates'
 import { Badge } from '../../atoms/Badge/Badge'
 import { Icon } from '../../atoms/Icon/Icon'
 import { DataTable } from '../../molecules/DataTable/DataTable'
+import { AuditLogDetailModal } from '../AuditLogDetailModal/AuditLogDetailModal'
 import './AuditLogsTable.css'
 
 const ACTION_VARIANTS = {
@@ -34,6 +36,8 @@ const ENTITY_TYPE_LABELS = {
 }
 
 export function AuditLogsTable({ logs }) {
+  const [selectedDetail, setSelectedDetail] = useState(null)
+
   const columns = [
     {
       key: 'created_at',
@@ -72,19 +76,17 @@ export function AuditLogsTable({ logs }) {
       key: 'detail',
       header: 'Detalle',
       render: (value) => (
-        <button type="button" className="auditLogsDetailBtn" onClick={() => showDetailModal(value)}>
+        <button
+          type="button"
+          className="auditLogsDetailBtn"
+          onClick={() => setSelectedDetail(value)}
+        >
           <Icon name="info" size={14} />
           <span>Ver</span>
         </button>
       ),
     },
   ]
-
-  const showDetailModal = (detail) => {
-    const before = detail?.before ? JSON.stringify(detail.before, null, 2) : '—'
-    const after = detail?.after ? JSON.stringify(detail.after, null, 2) : '—'
-    alert(`Antes:\n${before}\n\nDespués:\n${after}`)
-  }
 
   return (
     <div className="auditLogsTableContainer">
@@ -94,6 +96,9 @@ export function AuditLogsTable({ logs }) {
         emptyMessage="No hay logs de auditoría disponibles"
         rowKey="id"
       />
+      {selectedDetail && (
+        <AuditLogDetailModal detail={selectedDetail} onClose={() => setSelectedDetail(null)} />
+      )}
     </div>
   )
 }

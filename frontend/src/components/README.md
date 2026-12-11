@@ -104,10 +104,19 @@ components/
 │   ├── PackageFormModal/
 │   │   ├── PackageFormModal.jsx
 │   │   └── PackageFormModal.css
-│   └── PackagesSection/
-│       ├── PackagesSection.jsx
-│       └── PackagesSection.css
-└── templates/
+ │   └── PackagesSection/
+ │       ├── PackagesSection.jsx
+ │       └── PackagesSection.css
+ │   ├── AuditLogDetailModal/
+ │   │   ├── AuditLogDetailModal.jsx
+ │   │   └── AuditLogDetailModal.css
+ │   ├── ReceiptViewerModal/
+ │   │   ├── ReceiptViewerModal.jsx
+ │   │   └── ReceiptViewerModal.css
+ │   └── RejectExpenseModal/
+ │       ├── RejectExpenseModal.jsx
+ │       └── RejectExpenseModal.css
+ └── templates/
     ├── AdminLayout/
     │   ├── AdminLayout.jsx
     │   └── AdminLayout.css
@@ -122,7 +131,7 @@ components/
 | --------------------- | ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Atoms**             | `atoms/`      | Bloques indivisibles sin dependencias internas.                | `Badge`, `Button`, `Icon`                                                                                                                                                                                                                                                                                                                                                            |
 | **Molecules**         | `molecules/`  | Combinación simple de átomos con un propósito visual concreto. | `BenefitBalanceRow`, `BenefitCard`, `DepartmentCard`, `FilterTabs`, `MonthSelector`, `ProgressBar`                                                                                                                                                                                                                                                                                   |
-| **Organisms**         | `organisms/`  | Secciones complejas con interacción y lógica de estado.        | `AdminSidebar`, `BenefitFormModal`, `BenefitsCatalogSection`, `BenefitTotalsSummary`, `DeactivateConfirmModal`, `DepartmentBudgetModal`, `DepartmentBudgetsTable`, `DepartmentFormModal`, `EmployeeBalanceSummary`, `EmployeeFormModal`, `EmployeeSidebar`, `GlobalBudgetModal`, `GlobalBudgetSummary`, `GroupsSection`, `PackageBalanceCard`, `PackageFormModal`, `PackagesSection` |
+| **Organisms**         | `organisms/`  | Secciones complejas con interacción y lógica de estado.        | `AdminSidebar`, `AuditLogDetailModal`, `BenefitFormModal`, `BenefitsCatalogSection`, `BenefitTotalsSummary`, `DeactivateConfirmModal`, `DepartmentBudgetModal`, `DepartmentBudgetsTable`, `DepartmentFormModal`, `EmployeeBalanceSummary`, `EmployeeFormModal`, `EmployeeSidebar`, `GlobalBudgetModal`, `GlobalBudgetSummary`, `GroupsSection`, `PackageBalanceCard`, `PackageFormModal`, `PackagesSection`, `ReceiptViewerModal`, `RejectExpenseModal` |
 | **Templates**         | `templates/`  | Layouts estructurales sin datos de negocio.                    | `AdminLayout`, `EmployeeLayout`                                                                                                                                                                                                                                                                                                                                                      |
 | **Components (raíz)** | `components/` | Componentes de nivel raíz, sin carpeta propia.                 | `ChangePasswordForm`, `PasswordChangeGuard`, `ProtectedRoute`                                                                                                                                                                                                                                                                                                                        |
 | **Pages**             | `pages/`      | Páginas enlazadas al router que orquestan datos y secciones.   | `BenefitsCatalogPage`, `BudgetsPage`, `EmployeeHomePage`, `EmployeePackagesPage`, `EmployeesPage`, `GroupsPage`, `Login`, `PlaceholderPage`, `Profile`                                                                                                                                                                                                                               |
