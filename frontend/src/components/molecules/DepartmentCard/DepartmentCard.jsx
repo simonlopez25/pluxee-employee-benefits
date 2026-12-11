@@ -8,7 +8,7 @@ import {
 } from './departmentCardFormatters'
 import './DepartmentCard.css'
 
-export function DepartmentCard({ department, onEdit }) {
+export function DepartmentCard({ department, onEdit, onToggleStatus }) {
   const {
     name,
     currency,
@@ -60,6 +60,13 @@ export function DepartmentCard({ department, onEdit }) {
           icon={<Icon name="edit" size={14} />}
         >
           Editar
+        </Button>
+        <Button
+          variant={isActive ? 'ghost' : 'secondary'}
+          size="sm"
+          onClick={() => onToggleStatus(department)}
+        >
+          {isActive ? 'Desactivar' : 'Activar'}
         </Button>
       </footer>
     </article>
